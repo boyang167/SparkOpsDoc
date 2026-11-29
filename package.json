@@ -1,0 +1,20 @@
+{
+  "name": "spark-ops-agent-doc",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SparkOps Agent 用户使用手册 · GitHub Pages 文档站",
+  "scripts": {
+    "sync:guide": "node scripts/prepare-guide.mjs",
+    "dev": "npm run sync:guide && astro dev",
+    "build": "npm run sync:guide && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "katex": "^0.19.1",
+    "marked": "^15.0.0",
+    "mermaid": "^12.2.0"
+  }
+}

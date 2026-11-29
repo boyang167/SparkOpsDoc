@@ -1,0 +1,53 @@
+---
+import type { GuideChapter } from '../lib/guide';
+import { chapterNumberLabel } from '../lib/guide';
+
+interface Props {
+  chapters: GuideChapter[];
+  currentSlug?: string;
+}
+
+const { chapters, currentSlug } = Astro.props;
+const items = chapters.filter((chapter) => chapter.number > 0);
+const current = items.find((chapter) => chapter.slug === currentSlug);
+const expandOnMobile = current?.number === 0 || current === undefined;
+---
+<nav class="doc-sidebar" aria-label="章节目录">
+  <div class="doc-sidebar__toggle">
+    <input
+      type="checkbox"
+      id="doc-nav-toggle"
+      class="doc-sidebar__toggle-input"
+      checked={expandOnMobile}
+    />
+    <label class="doc-sidebar__toggle-label" for="doc-nav-toggle">
+      <span>章节目录</span>
+      {
+        current && (
+          <span class="doc-sidebar__toggle-current">
+            {chapterNumberLabel(current.number)} · {current.title}
+          </span>
+        )
+      }
+      <span class="doc-sidebar__toggle-icon" aria-hidden="true" />
+    </label>
+  </div>
+
+  <p class="doc-sidebar__title">全部章节</p>
+  <ul class="doc-nav">
+    {
+      items.map((chapter) => (
+        <li>
+          <a
+            class:list={['doc-nav__link', { 'is-active': chapter.slug === currentSlug }]}
+            href={chapter.href}
+            aria-current={chapter.slug === currentSlug ? 'page' : undefined}
+          >
+            <span class="doc-nav__num">{chapterNumberLabel(chapter.number)}</span>
+            <span>{chapter.title}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

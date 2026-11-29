@@ -1,0 +1,65 @@
+---
+import type { TocItem } from '../lib/markdown-toc';
+
+interface Props {
+  items: TocItem[];
+}
+
+const { items } = Astro.props;
+---
+<aside class="doc-toc" aria-label="本页目录">
+  <p class="doc-toc__title">本页目录</p>
+  <nav>
+    {
+      items.map((item) => (
+        <a
+          class:list={['toc-link', { 'toc-link--3': item.depth >= 3 }]}
+          href={`#${item.id}`}
+          data-toc-id={item.id}
+        >
+          {item.text}
+        </a>
+      ))
+    }
+  </nav>
+</aside>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc-link')];
+  if (links.length > 0) {
+    const linkById = new Map(links.map((link) => [decodeURIComponent(link.hash.slice(1)), link]));
+    const headings = [...document.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]')].filter((heading) =>
+      linkById.has(heading.id),
+    );
+
+    const setActive = (id: string) => {
+      links.forEach((link) => {
+        const active = decodeURIComponent(link.hash.slice(1)) === id;
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    if (headings.length > 0) {
+      setActive(headings[0].id);
+      const sync = () => {
+        const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        const current = atEnd
+          ? headings[headings.length - 1]
+          : headings.reduce(
+              (active, heading) => (heading.getBoundingClientRect().top <= 120 ? heading : active),
+              headings[0],
+            );
+        setActive(current.id);
+      };
+      sync();
+      const observer = new IntersectionObserver(sync, {
+        rootMargin: '-100px 0px -68% 0px',
+        threshold: [0, 1],
+      });
+      headings.forEach((heading) => observer.observe(heading));
+      window.addEventListener('scroll', sync, { passive: true });
+    }
+  }
+</script>

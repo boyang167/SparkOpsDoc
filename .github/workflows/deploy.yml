@@ -1,0 +1,55 @@
+name: Deploy guide site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify build output
+        run: |
+          test -f dist/index.html
+          test -f dist/guide/01-overview/index.html || (echo "::error::Missing chapter pages" && exit 1)
+          find dist/guide-images -name '*.png' | head -n 3
+          IMG_COUNT="$(find dist/guide-images -name '*.png' | wc -l | tr -d ' ')"
+          echo "guide images: $IMG_COUNT"
+          if [ "$IMG_COUNT" -lt 30 ]; then
+            echo "::error::Expected at least 30 guide images, got $IMG_COUNT"
+            exit 1
+          fi
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          force_orphan: true
+          enable_jekyll: false
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com

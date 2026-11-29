@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getGuideChapters, getGuideOutline, chapterNumberLabel } from '../lib/guide';
+
+const allChapters = await getGuideChapters();
+const chapters = await getGuideOutline();
+const preface = allChapters.find((chapter) => chapter.number === 0);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const firstChapter = chapters[0];
+
+const consoles = [
+  { name: '业务控制台', path: '/dashboard', who: '所有已登录用户', what: '项目、产品、发布、运行、文件' },
+  { name: '管理控制台', path: '/admin/*', who: '超级管理员 / governance:admin', what: '成员、角色、策略、操作日志' },
+  { name: '平台运营中心', path: '/platform/*', who: '仅超级管理员', what: '全平台账号、集群接入、插件、SSO' },
+];
+---
+<BaseLayout title="SparkOps Agent 用户使用手册">
+  <section class="hero wrap">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">SparkOps Agent · Documentation</p>
+        <h1>用户使用手册</h1>
+        <p class="hero-lead">
+          面向日常使用者：研发、运维、审核人、工作区管理员与平台管理员。按「我该在哪里、点哪个按钮、字段怎么填、状态是什么意思」组织，配合真实界面截图编写。
+        </p>
+        <div class="hero-facts">
+          <span class="fact">15 个章节</span>
+          <span class="fact">30+ 界面截图</span>
+          <span class="fact">路由与状态对照</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button button--primary" href={firstChapter ? firstChapter.href : `${base}/`}>
+            从第 1 章开始读
+          </a>
+          <a class="button button--secondary" href={`${base}/guide/02-quick-start/`}>十分钟跑通第一条链路</a>
+        </div>
+        {
+          preface && (
+            <p class="hero-note">
+              <a href={preface.href}>阅读手册说明 ↗</a>
+              <span class="muted">默认访问 http://&lt;主机&gt;:3000 · 后端 API 文档 :8080/api/docs</span>
+            </p>
+          )
+        }
+      </div>
+
+      <aside class="hero-panel">
+        <h2>三个控制台</h2>
+        <dl class="console-list">
+          {
+            consoles.map((item) => (
+              <div class="console-item">
+                <dt>
+                  {item.name}
+                  <span class="console-path">{item.path}</span>
+                </dt>
+                <dd>
+                  {item.who} · {item.what}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section wrap" id="chapters">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Chapters</p>
+        <h2>章节目录</h2>
+      </div>
+      <p class="muted" style="margin:0;font-size:12.5px;">共 {chapters.length} 章 · 按使用路径排序</p>
+    </div>
+
+    <div class="chapter-grid">
+      {
+        chapters.map((chapter) => (
+          <a class="chapter-card" href={chapter.href}>
+            <div class="chapter-card__top">
+              <span class="chapter-card__num">{chapterNumberLabel(chapter.number)}</span>
+              <span class="chapter-card__icon" aria-hidden="true">{chapter.icon}</span>
+            </div>
+            <span class="chapter-card__title">{chapter.title}</span>
+            <p class="chapter-card__desc">{chapter.description}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
