@@ -7,6 +7,7 @@
   "scripts": {
     "sync:guide": "node scripts/prepare-guide.mjs",
     "test:guide": "node --test scripts/guide-chapters.test.mjs",
+    "test:homepage": "node --test scripts/homepage.test.mjs",
     "dev": "npm run sync:guide && astro dev",
     "build": "npm run sync:guide && astro build",
     "preview": "astro preview",

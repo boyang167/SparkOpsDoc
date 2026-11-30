@@ -9,84 +9,181 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const firstChapter = chapters[0];
 
 const consoles = [
-  { name: '业务控制台', path: '/dashboard', who: '所有已登录用户', what: '项目、产品、发布、运行、文件' },
-  { name: '管理控制台', path: '/admin/*', who: '超级管理员 / governance:admin', what: '成员、角色、策略、操作日志' },
-  { name: '平台运营中心', path: '/platform/*', who: '仅超级管理员', what: '全平台账号、集群接入、插件、SSO' },
+  { index: '01', name: '业务控制台', path: '/dashboard', meta: '项目 · 产品 · 发布 · 运行 · 文件', tone: 'cyan' },
+  { index: '02', name: '管理控制台', path: '/admin/*', meta: '成员 · 角色 · 策略 · 审计', tone: 'blue' },
+  { index: '03', name: '平台运营中心', path: '/platform/*', meta: '集群 · 插件 · SSO · 许可证', tone: 'violet' },
 ];
+
+const capabilities = [
+  { icon: '⌘', name: '多租户控制面', detail: '组织、工作区与权限边界' },
+  { icon: '◇', name: 'Agent 与知识库', detail: '配置、调试与检索链路' },
+  { icon: '⎈', name: 'Kubernetes', detail: '集群、工作负载与运维工具' },
+  { icon: '↗', name: '交付与发布', detail: '构建、迭代与发布计划' },
+  { icon: '▤', name: '文件治理', detail: '数据面、控制面与治理面' },
+  { icon: '◎', name: '可观测性', detail: '监控、日志、审计与通知' },
+];
+
+const groupDefinitions = [
+  { index: '01', title: '快速入门', description: '先理解平台边界，再完成首次登录与日常工作台操作。', from: 1, to: 3 },
+  { index: '02', title: '研发与交付', description: '从项目、Agent 和产品规划，一路走到构建与运行。', from: 4, to: 7 },
+  { index: '03', title: '运行与治理', description: '管理 Kubernetes、文件、集成配置与可观测数据。', from: 8, to: 11 },
+  { index: '04', title: '管理与参考', description: '覆盖工作区管理、平台运营、排障与术语速查。', from: 12, to: 16 },
+];
+
+const chapterGroups = groupDefinitions.map((group) => ({
+  ...group,
+  chapters: chapters.filter((chapter) => chapter.number >= group.from && chapter.number <= group.to),
+}));
 ---
 <BaseLayout title="SparkOps Agent 用户使用手册">
-  <section class="hero wrap">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">SparkOps Agent · Documentation</p>
-        <h1>用户使用手册</h1>
-        <p class="hero-lead">
-          面向日常使用者：研发、运维、审核人、工作区管理员与平台管理员。按「我该在哪里、点哪个按钮、字段怎么填、状态是什么意思」组织，配合真实界面截图编写。
-        </p>
-        <div class="hero-facts">
-          <span class="fact">15 个章节</span>
-          <span class="fact">30+ 界面截图</span>
-          <span class="fact">路由与状态对照</span>
-        </div>
-        <div class="hero-actions">
-          <a class="button button--primary" href={firstChapter ? firstChapter.href : `${base}/`}>
-            从第 1 章开始读
-          </a>
-          <a class="button button--secondary" href={`${base}/guide/02-quick-start/`}>十分钟跑通第一条链路</a>
-        </div>
-        {
-          preface && (
-            <p class="hero-note">
-              <a href={preface.href}>阅读手册说明 ↗</a>
-              <span class="muted">默认访问 http://&lt;主机&gt;:3000 · 后端 API 文档 :8080/api/docs</span>
-            </p>
-          )
-        }
-      </div>
+  <div class="home" data-home="premium">
+    <section class="home-hero">
+      <div class="home-hero__grid" aria-hidden="true"></div>
+      <div class="home-hero__glow home-hero__glow--one" aria-hidden="true"></div>
+      <div class="home-hero__glow home-hero__glow--two" aria-hidden="true"></div>
 
-      <aside class="hero-panel">
-        <h2>三个控制台</h2>
-        <dl class="console-list">
+      <div class="wrap home-hero__inner">
+        <div class="home-hero__copy">
+          <div class="home-kicker">
+            <span class="home-kicker__pulse" aria-hidden="true"></span>
+            SparkOps Agent · Documentation
+          </div>
+          <h1>从项目到集群，<br /><span>把交付与运行讲清楚。</span></h1>
+          <p class="home-hero__lead">
+            面向研发、运维、审核人与平台管理员的完整操作手册。以真实界面为依据，把入口、字段、状态、权限和风险放在同一条阅读路径中。
+          </p>
+
+          <div class="home-hero__actions">
+            <a class="home-button home-button--primary" href={firstChapter ? firstChapter.href : `${base}/`}>
+              <span>开始阅读</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="home-button home-button--ghost" href={`${base}/guide/02-quick-start/`}>十分钟快速开始</a>
+          </div>
+
+          <div class="home-stats" aria-label="手册数据">
+            <div><strong>{chapters.length}</strong><span>完整章节</span></div>
+            <div><strong>03</strong><span>控制台层级</span></div>
+            <div><strong>19</strong><span>K8s 功能入口</span></div>
+          </div>
+
           {
-            consoles.map((item) => (
-              <div class="console-item">
-                <dt>
-                  {item.name}
-                  <span class="console-path">{item.path}</span>
-                </dt>
-                <dd>
-                  {item.who} · {item.what}
-                </dd>
-              </div>
-            ))
+            preface && (
+              <p class="home-preface">
+                <a href={preface.href}>阅读手册说明</a>
+                <span aria-hidden="true">·</span>
+                <span>持续按当前产品界面更新</span>
+              </p>
+            )
           }
-        </dl>
-      </aside>
-    </div>
-  </section>
+        </div>
 
-  <section class="section wrap" id="chapters">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Chapters</p>
-        <h2>章节目录</h2>
-      </div>
-      <p class="muted" style="margin:0;font-size:12.5px;">共 {chapters.length} 章 · 按使用路径排序</p>
-    </div>
-
-    <div class="chapter-grid">
-      {
-        chapters.map((chapter) => (
-          <a class="chapter-card" href={chapter.href}>
-            <div class="chapter-card__top">
-              <span class="chapter-card__num">{chapterNumberLabel(chapter.number)}</span>
-              <span class="chapter-card__icon" aria-hidden="true">{chapter.icon}</span>
+        <aside class="platform-map" data-platform-map aria-label="SparkOps 平台能力地图">
+          <div class="platform-map__header">
+            <div>
+              <span class="platform-map__eyebrow">Platform map</span>
+              <h2>SparkOps Control Plane</h2>
             </div>
-            <span class="chapter-card__title">{chapter.title}</span>
-            <p class="chapter-card__desc">{chapter.description}</p>
-          </a>
+            <span class="platform-map__status"><i aria-hidden="true"></i> Guide online</span>
+          </div>
+
+          <div class="platform-map__core">
+            <span class="platform-map__orbit platform-map__orbit--outer" aria-hidden="true"></span>
+            <span class="platform-map__orbit platform-map__orbit--inner" aria-hidden="true"></span>
+            <span class="platform-map__mark" aria-hidden="true">S</span>
+            <div>
+              <strong>统一控制面</strong>
+              <span>Identity · Delivery · Runtime</span>
+            </div>
+          </div>
+
+          <div class="platform-map__stack">
+            {
+              consoles.map((item) => (
+                <div class={`platform-node platform-node--${item.tone}`}>
+                  <span class="platform-node__index">{item.index}</span>
+                  <div>
+                    <strong>{item.name}</strong>
+                    <span>{item.meta}</span>
+                  </div>
+                  <code>{item.path}</code>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="platform-map__footer">
+            <span><i class="signal signal--cyan" aria-hidden="true"></i>业务交付</span>
+            <span><i class="signal signal--blue" aria-hidden="true"></i>组织治理</span>
+            <span><i class="signal signal--violet" aria-hidden="true"></i>平台运营</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="capability-band wrap" data-capability-band aria-label="核心能力">
+      {
+        capabilities.map((item) => (
+          <div class="capability">
+            <span class="capability__icon" aria-hidden="true">{item.icon}</span>
+            <div>
+              <strong>{item.name}</strong>
+              <span>{item.detail}</span>
+            </div>
+          </div>
         ))
       }
-    </div>
-  </section>
+    </section>
+
+    <section class="home-chapters wrap" id="chapters">
+      <div class="home-section-head">
+        <div>
+          <p class="eyebrow">Reading paths</p>
+          <h2>沿着任务路径阅读</h2>
+        </div>
+        <p>共 {chapters.length} 章，从第一次登录到平台级治理。</p>
+      </div>
+
+      <div class="chapter-groups">
+        {
+          chapterGroups.map((group) => (
+            <section class="chapter-group">
+              <header class="chapter-group__header">
+                <span>{group.index}</span>
+                <div>
+                  <h3>{group.title}</h3>
+                  <p>{group.description}</p>
+                </div>
+              </header>
+
+              <div class="chapter-group__grid">
+                {
+                  group.chapters.map((chapter) => {
+                    const featured = chapter.number === 8;
+                    return (
+                      <a
+                        class:list={['chapter-card', { 'chapter-card--featured': featured }]}
+                        href={chapter.href}
+                        data-chapter-card
+                        data-featured-chapter={featured ? '08' : undefined}
+                      >
+                        <div class="chapter-card__top">
+                          <span class="chapter-card__num">{chapterNumberLabel(chapter.number)}</span>
+                          {featured && <span class="chapter-card__badge">Featured · 19 个功能入口</span>}
+                          <span class="chapter-card__icon" aria-hidden="true">{chapter.icon}</span>
+                        </div>
+                        <span class="chapter-card__title">{chapter.title}</span>
+                        <p class="chapter-card__desc">{chapter.description}</p>
+                        <span class="chapter-card__link">阅读本章 <i aria-hidden="true">→</i></span>
+                      </a>
+                    );
+                  })
+                }
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </section>
+  </div>
 </BaseLayout>
