@@ -55,34 +55,9 @@
 
 Kubernetes 插件通过 BFF 访问已接入集群。使用前先在页面右上选择集群；没有可用集群时，页面会提示先接入或选择集群。
 
-工作负载页可按命名空间查看以下资源：
-
-- Pods
-- Deployments
-- DaemonSets
-- StatefulSets
-- Jobs
-- CronJobs
-
 ![Kubernetes 工作负载 · 已接入集群](/guide-images/guide-k8s-workloads-current.png)
 
-工作负载视图反映所选集群接口返回的资源，是核对集群实际状态的入口。页面还提供 YAML、编辑、删除等资源操作；Pod 可按权限使用文件浏览、终端、日志和监控。写操作和终端操作需要相应管理权限。
-
-Kubernetes 插件还包括：
-
-| 页面 | 主要用途 |
-| --- | --- |
-| 集群管理 | 接入、修改和删除集群，配置授权 |
-| 命名空间 | 查看和管理 Namespace |
-| 节点管理 | 查看节点、调度、排空、Shell、监控、标签与污点 |
-| 配置管理 | ConfigMap、Secret、ResourceQuota、LimitRange、HPA、PDB |
-| 存储管理 | PVC、PV、StorageClass |
-| 网络管理 | Service、Ingress、Endpoint、NetworkPolicy |
-| 访问控制 | ServiceAccount、Role、RoleBinding 等 |
-| Velero 备份 | Backup、Restore、Schedule |
-| 终端审计 | 查看和回放终端记录 |
-
-删除等危险操作会再次确认。Secret 和集群写操作是否可见，以当前账号权限为准。
+工作负载视图反映所选集群接口返回的资源，是核对真实集群状态的入口，与本章前述 Mock 运行实例不同。完整的集群、工作负载、网络、存储、安全、运维与扩展能力说明见 [第 8 章《Kubernetes 插件》](/guide/08-kubernetes-plugin/)。
 
 ## 7.5 交付实验页面
 

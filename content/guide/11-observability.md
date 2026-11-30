@@ -1,7 +1,7 @@
 ---
-number: 10
+number: 11
 title: "观测与通知"
-slug: "10-observability"
+slug: "11-observability"
 icon: "◎"
 description: "监控概览、日志查看器、操作日志、审计、服务器状态与站内信。"
 ---

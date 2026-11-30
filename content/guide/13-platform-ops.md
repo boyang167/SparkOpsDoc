@@ -1,7 +1,7 @@
 ---
-number: 12
+number: 13
 title: "平台运营中心"
-slug: "12-platform-ops"
+slug: "13-platform-ops"
 icon: "⬡"
 description: "平台配置要点与接入新集群的标准流程。"
 ---

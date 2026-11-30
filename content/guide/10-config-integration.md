@@ -1,7 +1,7 @@
 ---
-number: 9
+number: 10
 title: "配置与集成"
-slug: "09-config-integration"
+slug: "10-config-integration"
 icon: "⚙"
 description: "密钥管理、Webhook 触发构建与 MCP 集成（Cursor 等 AI 客户端）。"
 ---

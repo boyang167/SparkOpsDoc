@@ -1,7 +1,7 @@
 ---
-number: 15
+number: 16
 title: "附录"
-slug: "15-appendix"
+slug: "16-appendix"
 icon: "⊞"
 description: "路由索引、状态枚举中文对照与需要管理员确认的提示。"
 ---

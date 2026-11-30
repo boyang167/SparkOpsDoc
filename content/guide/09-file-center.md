@@ -1,7 +1,7 @@
 ---
-number: 8
+number: 9
 title: "文件中心"
-slug: "08-file-center"
+slug: "09-file-center"
 icon: "▤"
 description: "文件浏览、回收站、传输中心、统一检索与治理面。"
 ---

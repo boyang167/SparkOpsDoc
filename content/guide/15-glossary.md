@@ -1,7 +1,7 @@
 ---
-number: 14
+number: 15
 title: "术语表"
-slug: "14-glossary"
+slug: "15-glossary"
 icon: "≡"
 description: "平台术语与概念速查。"
 ---

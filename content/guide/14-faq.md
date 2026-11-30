@@ -1,7 +1,7 @@
 ---
-number: 13
+number: 14
 title: "常见问题"
-slug: "13-faq"
+slug: "14-faq"
 icon: "?"
 description: "使用过程中最常见的疑问与排查路径。"
 ---
