@@ -6,6 +6,7 @@
   "description": "SparkOps Agent 用户使用手册 · GitHub Pages 文档站",
   "scripts": {
     "sync:guide": "node scripts/prepare-guide.mjs",
+    "test:guide": "node --test scripts/guide-chapters.test.mjs",
     "dev": "npm run sync:guide && astro dev",
     "build": "npm run sync:guide && astro build",
     "preview": "astro preview",
