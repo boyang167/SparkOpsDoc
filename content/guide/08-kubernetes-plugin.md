@@ -315,6 +315,4 @@ KubeVela 页面按 Namespace 查询 `Application` 资源，可通过名称、命
 
 Velaux 通过 SparkOps BFF 同源代理在隔离 iframe 中打开，不向浏览器暴露后端地址或密钥。平台需要先把当前集群关联到已安装 Velaux 插件的 KubeVela 环境，建议使用 KubeVela 1.9 或更高版本。
 
-![Kubernetes Velaux · 当前代理不可达状态](/guide-images/guide-kubernetes-plugin-velaux.png)
-
 截至 2026-11-30，当前演示环境的 iframe 无法正确重定向，代理目标不可达。应由平台管理员检查集群关联、Velaux 服务和 BFF 代理配置；不要通过在文档中公开后端 URL 或凭据来绕过同源代理。

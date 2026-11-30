@@ -1,8 +1,8 @@
 export const CHAPTER_META = [
-  { slug: '01-overview', icon: '◈', description: '多租户 Agent 控制面、三个控制台、角色权限与工作区开关。' },
-  { slug: '02-quick-start', icon: '▸', description: '登录、注册、创建组织与工作区，以及十分钟跑通第一条链路。' },
-  { slug: '03-workbench', icon: '⌂', description: '工作台指标条、主区面板、业务空间与 /dashboard 的区别。' },
-  { slug: '04-projects', icon: '⌁', description: '项目生命周期、创建与审核、工作台、发布回滚、运行环境与配置。' },
+  { slug: '01-overview', icon: '◈', description: '从平台能力、控制台边界到角色权限与工作区状态，快速建立完整认知。' },
+  { slug: '02-quick-start', icon: '▸', description: '从首次登录、组织初始化到成功部署，用一条任务路径完成平台入门。' },
+  { slug: '03-workbench', icon: '⌂', description: '用一分钟完成日常巡检：看指标、处理待办、跟进迭代并确认业务空间。' },
+  { slug: '04-projects', icon: '⌁', description: '按项目状态完成创建、审核、发布、运维与归档的全生命周期操作。' },
   { slug: '05-agents-knowledge', icon: '◇', description: '智能体生命周期、新建配置、对话调试与知识库检索。' },
   { slug: '06-products-releases', icon: '▦', description: '产品、迭代与工作项、工作流、发布计划与兼容页面说明。' },
   { slug: '07-delivery-runtime', icon: '⬢', description: '构建中心、定时构建、运行实例与 Kubernetes 插件入口。' },
