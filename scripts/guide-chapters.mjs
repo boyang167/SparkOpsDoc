@@ -4,7 +4,7 @@ export const CHAPTER_META = [
   { slug: '03-workbench', icon: '⌂', description: '用一分钟完成日常巡检：看指标、处理待办、跟进迭代并确认业务空间。' },
   { slug: '04-projects', icon: '⌁', description: '按项目状态完成创建、审核、发布、运维与归档的全生命周期操作。' },
   { slug: '05-agents-knowledge', icon: '◇', description: '智能体生命周期、新建配置、对话调试与知识库检索。' },
-  { slug: '06-products-releases', icon: '▦', description: '产品、迭代与工作项、工作流、发布计划与兼容页面说明。' },
+  { slug: '06-products-releases', icon: '▦', description: '从产品建模、迭代与工作项到工作流、发布计划和交付版本的完整协作路径。' },
   { slug: '07-delivery-runtime', icon: '⬢', description: '构建中心、定时构建、运行实例与 Kubernetes 插件入口。' },
   { slug: '08-kubernetes-plugin', icon: '⎈', description: 'Kubernetes 集群、工作负载、网络、存储、安全、运维与扩展能力。' },
   { slug: '09-file-center', icon: '▤', description: '文件浏览、回收站、传输中心、统一检索与治理面。' },

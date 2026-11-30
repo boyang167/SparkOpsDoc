@@ -10,6 +10,7 @@
     "test:homepage": "node --test scripts/homepage.test.mjs",
     "test:overview": "node --test scripts/overview-content.test.mjs",
     "test:core-guide": "node --test scripts/core-guide-content.test.mjs",
+    "test:products-releases": "node --test scripts/products-releases-content.test.mjs",
     "dev": "npm run sync:guide && astro dev",
     "build": "npm run sync:guide && astro build",
     "preview": "astro preview",
