@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildChapterPlan } from './guide-chapters.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE_ROOT = process.env.GUIDE_SRC_DIR ?? 'A:/21-Agent/SparkOpsAgent/docs';
@@ -23,25 +24,6 @@ const LOCAL_SOURCE_MD = path.join(root, 'content', 'source', 'user_guide.md');
 const GUIDE_DIR = path.join(root, 'content', 'guide');
 const OVERRIDE_DIR = path.join(root, 'content', 'overrides');
 const IMAGE_OUT_DIR = path.join(root, 'public', 'guide-images');
-
-/** 章节顺序 → slug / 图标 / 一句话摘要（与正文标题按序号对齐） */
-const CHAPTER_META = [
-  { slug: '01-overview', icon: '◈', description: '多租户 Agent 控制面、三个控制台、角色权限与工作区开关。' },
-  { slug: '02-quick-start', icon: '▸', description: '登录、注册、创建组织与工作区，以及十分钟跑通第一条链路。' },
-  { slug: '03-workbench', icon: '⌂', description: '工作台指标条、主区面板、业务空间与 /dashboard 的区别。' },
-  { slug: '04-projects', icon: '⌁', description: '项目生命周期、创建与审核、工作台、发布回滚、运行环境与配置。' },
-  { slug: '05-agents-knowledge', icon: '◇', description: '智能体生命周期、新建配置、对话调试与知识库检索。' },
-  { slug: '06-products-releases', icon: '▦', description: '产品、迭代与工作项、工作流、发布计划与兼容页面说明。' },
-  { slug: '07-delivery-runtime', icon: '⬢', description: '构建中心、定时构建、运行实例与 Kubernetes 插件页面。' },
-  { slug: '08-file-center', icon: '▤', description: '文件浏览、回收站、传输中心、统一检索与治理面。' },
-  { slug: '09-config-integration', icon: '⚙', description: '密钥管理、Webhook 触发构建与 MCP 集成（Cursor 等 AI 客户端）。' },
-  { slug: '10-observability', icon: '◎', description: '监控概览、日志查看器、操作日志、审计、服务器状态与站内信。' },
-  { slug: '11-admin-console', icon: '⌗', description: '成员、角色、API Token、菜单/接口/数据策略与插件管理。' },
-  { slug: '12-platform-ops', icon: '⬡', description: '平台配置要点与接入新集群的标准流程。' },
-  { slug: '13-faq', icon: '?', description: '使用过程中最常见的疑问与排查路径。' },
-  { slug: '14-glossary', icon: '≡', description: '平台术语与概念速查。' },
-  { slug: '15-appendix', icon: '⊞', description: '路由索引、状态枚举中文对照与需要管理员确认的提示。' },
-];
 
 function readSource() {
   if (fs.existsSync(SOURCE_MD)) {
@@ -157,21 +139,27 @@ function main() {
   fs.rmSync(GUIDE_DIR, { recursive: true, force: true });
   fs.mkdirSync(GUIDE_DIR, { recursive: true });
 
+  const sourceChapters = body.map((chapter, i) => {
+    const parsed = parseTitle(chapter.title ?? `第 ${i + 1} 章`, i);
+    return {
+      sourceNumber: parsed.number,
+      title: parsed.title,
+      lines: chapter.lines,
+    };
+  });
+  const chapterPlan = buildChapterPlan(sourceChapters);
   const manifest = [];
   let overridden = 0;
-  body.forEach((chapter, i) => {
-    const { number, title } = parseTitle(chapter.title ?? `第 ${i + 1} 章`, i);
-    const meta = CHAPTER_META[number - 1] ?? {
-      slug: `${String(number).padStart(2, '0')}-chapter`,
-      icon: '•',
-      description: '',
-    };
-
+  chapterPlan.forEach((chapter) => {
+    const { number, title, slug, icon, description } = chapter;
     // 覆盖层优先：手工补充/修订的章节放在 content/overrides/<slug>.md，整章替换上游生成结果
-    const overridePath = path.join(OVERRIDE_DIR, `${meta.slug}.md`);
+    const overridePath = path.join(OVERRIDE_DIR, `${slug}.md`);
     const override = fs.existsSync(overridePath)
       ? fs.readFileSync(overridePath, 'utf8').replace(/^---[\s\S]*?\n---\s*\n/, '').trim()
       : null;
+    if (chapter.kind === 'local' && override === null) {
+      throw new Error(`本地章节缺少覆盖层：${path.relative(root, overridePath)}`);
+    }
     if (override !== null) overridden += 1;
 
     const content = override ?? demoteHeadings(chapter.lines.join('\n')).trim();
@@ -179,17 +167,17 @@ function main() {
       '---',
       `number: ${number}`,
       `title: ${JSON.stringify(title)}`,
-      `slug: ${JSON.stringify(meta.slug)}`,
-      `icon: ${JSON.stringify(meta.icon)}`,
-      `description: ${JSON.stringify(meta.description)}`,
+      `slug: ${JSON.stringify(slug)}`,
+      `icon: ${JSON.stringify(icon)}`,
+      `description: ${JSON.stringify(description)}`,
       '---',
       '',
       content,
       '',
     ].join('\n');
 
-    fs.writeFileSync(path.join(GUIDE_DIR, `${meta.slug}.md`), frontmatter, 'utf8');
-    manifest.push({ number, title, slug: meta.slug });
+    fs.writeFileSync(path.join(GUIDE_DIR, `${slug}.md`), frontmatter, 'utf8');
+    manifest.push({ number, title, slug });
   });
 
   const preface = demoteHeadings(preamble.replace(/^# .*$/m, '').replace(/^---\s*$/gm, '')).trim();
