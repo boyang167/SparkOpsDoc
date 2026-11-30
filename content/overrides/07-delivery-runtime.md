@@ -57,7 +57,7 @@ Kubernetes 插件通过 BFF 访问已接入集群。使用前先在页面右上�
 
 ![Kubernetes 工作负载 · 已接入集群](/guide-images/guide-k8s-workloads-current.png)
 
-工作负载视图反映所选集群接口返回的资源，是核对真实集群状态的入口，与本章前述 Mock 运行实例不同。完整的集群、工作负载、网络、存储、安全、运维与扩展能力说明见 [第 8 章《Kubernetes 插件》](/guide/08-kubernetes-plugin/)。
+工作负载视图反映所选集群接口返回的资源，是核对真实集群状态的入口，与本章前述 Mock 运行实例不同。完整的集群、工作负载、网络、存储、安全、运维与扩展能力说明见 [第 8 章《Kubernetes 插件》](../08-kubernetes-plugin/)。
 
 ## 7.5 交付实验页面
 
