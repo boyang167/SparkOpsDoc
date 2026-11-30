@@ -6,94 +6,102 @@ icon: "⚙"
 description: "密钥管理、Webhook 触发构建与 MCP 集成（Cursor 等 AI 客户端）。"
 ---
 
-## 9.1 密钥管理
+配置与集成包括服务连接配置、外部 Webhook 和 MCP 客户端接入。涉及密钥或 Token 时，只记录配置方法，不要把真实值写入文档、代码仓库或截图。
 
-地址：`/config/secrets`（标题「服务连接配置管理」）。
+## 9.1 服务连接配置管理
 
-支持的服务类型：GitLab、GitHub、Jenkins、Harbor、Docker Registry、Kubernetes、Nexus、SonarQube、Prometheus、Grafana、其他。
+地址：`/config/secrets`，页面实际标题为「服务连接配置管理」。
 
-创建配置弹窗三个分区：
+这里统一管理 GitLab、GitHub、Jenkins、Harbor、Docker Registry、Kubernetes、Nexus、SonarQube、Prometheus、Grafana 等服务的连接和认证信息。可按配置名称、服务类型和状态筛选，也可创建、查看、编辑、测试或删除配置。
 
-| 分区 | 字段 |
-| --- | --- |
-| 基本信息 | 配置名称（3–100 字符，创建后不可改）、显示名称、服务类型、服务地址、配置描述 |
-| 认证信息 | 按类型变化：GitLab 为访问令牌；Jenkins 为用户名 + 密码 + Token + API Key；其他类型含私钥 |
-| 配置选项 | 状态（活跃 / 非活跃）、默认配置、共享配置 |
+列表会显示配置名称、服务类型、服务地址、用户名、状态、连接状态、默认、共享、创建者和创建时间。执行「测试」后，可根据连接状态判断配置是否可用；项目发布所需的 Git、Jenkins、镜像仓库和 SonarQube 密钥也从这里选择。
 
-其他能力：
+![服务连接配置管理（敏感信息已脱敏）](/guide-images/guide-secrets-redacted.png)
 
-- 行操作：查看、编辑、测试、删除；「测试」后连接状态显示成功 / 失败
-- 刷新会重新载入并自动测试所有活跃配置
-- 详情弹窗中敏感值脱敏为「前4位******后4位」
-- 编辑时留空的敏感字段表示「不修改」
-- 支持批量删除
+> 截图已经脱敏。文档中不要填写访问令牌、密码、私钥或其他真实凭据。
 
-> 项目发布前置检查里的「Git 密钥」「Jenkins 密钥」「镜像仓库密钥」「Sonarqube 密钥」都来自这里。先配好密钥，项目才能发布。
+## 9.2 外部集成
 
-![密钥管理](/guide-images/guide-secrets.png)
+地址：`/config/webhooks`，页面标题为「外部集成」。该页面提供从 CI 系统触发 SparkOps 构建的 Webhook：
 
-上图是配置好之后的列表形态，可直接对照理解各列含义：
-
-- **连接状态**列显示「成功」，表示「测试」已通过；这是发布前置检查能通过的前提
-- **默认**标签表示同类型服务的默认选择，新建项目下拉会优先选中它
-- **共享**标签表示该配置对其他成员可见可用
-- 同一工作区可以有多个同类型配置（图中只有各一条），但只有默认项会被项目自动选中
-
-## 9.2 外部集成（Webhook 触发构建）
-
-地址：`/config/webhooks`（标题「外部集成」）。
-
-页面给出固定信息：
-
-| 项 | 值 |
+| 项目 | 值 |
 | --- | --- |
 | 方法 | `POST` |
 | 路径 | `/api/v1/public/builds/webhook` |
-| 鉴权头 | `X-Webhook-Secret`（值与后端 `WEBHOOK_SECRET` 环境变量一致） |
+| 请求头 | `X-Webhook-Secret` |
+| 请求体 | `project_id`、`branch`、`event` |
 
-「请求示例」区块可「复制示例」，示例体包含 `project_id`、`branch`、`event`。事件经消息队列异步触发 Jenkins 构建（`delivery.driver=jenkins` 时生效）。
+请求示意：
 
-## 9.3 MCP 集成（连接 Cursor 等 AI 客户端）
+```http
+POST /api/v1/public/builds/webhook
+X-Webhook-Secret: <your-secret>
+Content-Type: application/json
 
-地址：`/config/mcp`（标题「MCP 集成」）。
+{
+  "project_id": "<project-id>",
+  "branch": "main",
+  "event": "push"
+}
+```
 
-三步走：
+`X-Webhook-Secret` 需与服务端配置一致。事件通过消息队列异步触发构建；只有 `delivery.driver=jenkins` 时才会执行 Jenkins 构建。
 
-1. **签发 Token**：点右上「管理 API Token」跳到 `/admin/api-tokens`（标题「API Token」），点「签发 Token」，选择成员、绑定角色（可选）、有效期（1 / 7 / 30 / 90 天或永久）、备注，点「签发」。
+![外部集成 Webhook](/guide-images/guide-integration-webhook.png)
 
-   页面会显示「Token 已签发（请立即复制，不会再次显示）」与完整 Token。关掉后无法再次查看。
-2. **粘贴 Token**：回到 `/config/mcp`，在 `API Token` 输入框粘贴。Token 仅在本地用于生成配置，不上传。
-3. **复制配置**：点「复制 Cursor mcp.json」，粘贴到 Cursor 的 MCP 配置文件。生成的配置形如：
+## 9.3 MCP 集成
+
+地址：`/config/mcp`，页面标题为「MCP 集成」，用于连接 Cursor、Claude Desktop 等 AI 客户端。
+
+实机 MCP 端点为：
+
+```text
+http://localhost:8080/api/v1/mcp
+```
+
+接入步骤：
+
+1. 在 API Token 管理页创建 Token，并按需要选择成员、角色和有效期。
+2. Token 只在创建时完整显示，请立即妥善保存；关闭提示后不能再次查看。
+3. 回到 MCP 集成页，将 Token 粘贴到 `API Token` 输入框。
+4. 复制生成的 Cursor `mcp.json` 配置并保存到本机客户端。
+
+API Token 仅在本地用于生成客户端配置，不会上传。不要把 Token 写入文档、提交到代码仓库或发送到公开渠道；示例中只能使用占位符。
 
 ```json
 {
   "mcpServers": {
     "sparkops": {
-      "url": "http://<后端地址>/api/v1/mcp",
+      "url": "http://localhost:8080/api/v1/mcp",
       "headers": {
         "Authorization": "Bearer <token>",
-        "X-Workspace-Id": "<工作区ID>"
+        "X-Workspace-Id": "<workspace-id>"
       }
     }
   }
 }
 ```
 
-页面还会列出当前 Token 下可用的 Tools（按发现 / 检索 / 执行分组），以及供脚本使用的 HTTP JSON-RPC 端点 `/api/v1/mcp/rpc`。
+当前页面显示可用 Tools 共 **19 个**。客户端不支持 URL 形式时，可参考页面中的 stdio 桥接说明。
 
-若客户端不支持 `url` 形式，可使用折叠区里的「stdio 桥接」，需本机安装 Node.js，并把 MCP 配置放在打开本仓库的 Cursor 项目中。
+![MCP 集成概览](/guide-images/guide-mcp-overview.png)
 
-![MCP 集成](/guide-images/guide-mcp.png)
+## 9.4 常见问题
 
-## 9.4 集成常见问题
+**Webhook 返回 401。**
 
-**问：MCP 工具列表为空。**
-检查 Token 绑定的角色权限，以及当前工作区是否开通了 MCP 集成模块。
+检查 `X-Webhook-Secret` 是否与服务端配置一致，排查时不要输出完整密钥。
 
-**问：Webhook 触发构建返回 401。**
-请求头 `X-Webhook-Secret` 与后端环境变量不一致。
+**Webhook 已接收但 Jenkins 没有构建。**
 
-**问：项目发布报「未配置镜像仓库密钥」。**
-去密钥管理创建 Harbour 或 Docker Registry 类型的配置，再回到项目「修改配置」第 3 步选择它。
+确认服务端已设置 `delivery.driver=jenkins`，并检查消息队列与 Jenkins 连接配置。
+
+**MCP 无法连接。**
+
+确认端点是 `http://localhost:8080/api/v1/mcp`，并检查 Token 是否有效、是否具备当前工作区权限。
+
+**Token 丢失。**
+
+Token 关闭创建提示后不能再次查看，应重新签发并替换本地配置。
 
 ---
