@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="路由索引、状态枚举中文对照与需要管理员确认的提示。"><meta id="theme-color" name="theme-color" content="#f5f7fb"><script>
+      {
+        const LIGHT = '#f5f7fb';
+        const DARK = '#0d1422';
+        const initial = localStorage.getItem('sparkops-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', initial === 'dark');
+        document.querySelector('#theme-color')?.setAttribute('content', initial === 'dark' ? DARK : LIGHT);
+      }
+    </script><title>附录 · SparkOps Agent 手册</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/SparkOpsDoc/_astro/_slug_.Dpv8rF1B.css"></head> <body> <header class="site-header"> <div class="wrap site-header__inner"> <a class="brand" href="/SparkOpsDoc/"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-text"> <span class="brand-name">SparkOps Agent</span> <span class="brand-sub">User Guide</span> </span> </a> <div class="header-actions"> <a class="header-link header-link--hide-sm" href="/SparkOpsDoc/#chapters">章节目录</a> <a class="header-link header-link--hide-sm" href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">
+源码仓库 ↗
+</a> <button type="button" class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"></path> <circle cx="12" cy="12" r="3.6"></circle> </svg> </button> </div> </div> </header> <main>  <div class="doc-shell wrap"> <div class="doc-layout"> <nav class="doc-sidebar" aria-label="章节目录"> <div class="doc-sidebar__toggle"> <input type="checkbox" id="doc-nav-toggle" class="doc-sidebar__toggle-input"> <label class="doc-sidebar__toggle-label" for="doc-nav-toggle"> <span>章节目录</span> <span class="doc-sidebar__toggle-current"> 16 · 附录 </span> <span class="doc-sidebar__toggle-icon" aria-hidden="true"></span> </label> </div> <p class="doc-sidebar__title">全部章节</p> <ul class="doc-nav"> <li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/01-overview/"> <span class="doc-nav__num">01</span> <span>平台概览</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-nav__num">02</span> <span>快速开始</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-nav__num">03</span> <span>工作台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-nav__num">04</span> <span>项目</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-nav__num">05</span> <span>智能体与知识库</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-nav__num">06</span> <span>产品、迭代与发布计划</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-nav__num">07</span> <span>交付与运行</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-nav__num">08</span> <span>Kubernetes 插件</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-nav__num">09</span> <span>文件中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-nav__num">10</span> <span>配置与集成</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/11-observability/"> <span class="doc-nav__num">11</span> <span>观测与通知</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-nav__num">12</span> <span>管理控制台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/13-platform-ops/"> <span class="doc-nav__num">13</span> <span>平台运营中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-nav__num">14</span> <span>常见问题</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/15-glossary/"> <span class="doc-nav__num">15</span> <span>术语表</span> </a> </li><li> <a class="doc-nav__link is-active" href="/SparkOpsDoc/guide/16-appendix/" aria-current="page"> <span class="doc-nav__num">16</span> <span>附录</span> </a> </li> </ul> </nav> <article class="doc-main"> <nav class="doc-breadcrumb" aria-label="面包屑"> <a href="/SparkOpsDoc/">手册</a> <span aria-hidden="true">/</span> <span>第 16 章</span> </nav> <header class="doc-head"> <p class="eyebrow"> Chapter 16 </p> <h1>16. 附录</h1> <p>路由索引、状态枚举中文对照与需要管理员确认的提示。</p> </header> <div class="prose"><h2 id="151-路由索引">15.1 路由索引</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>页面</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/login</code>、<code>/register</code>、<code>/callback</code></td>
+<td>登录、注册、SSO 回调</td>
+</tr>
+<tr>
+<td><code>/dashboard/workplace</code></td>
+<td>工作台</td>
+</tr>
+<tr>
+<td><code>/dashboard</code></td>
+<td>项目管理（含 <code>?create=1</code>）</td>
+</tr>
+<tr>
+<td><code>/projects</code>、<code>/projects/&lt;ID&gt;</code></td>
+<td>项目列表、项目工作台</td>
+</tr>
+<tr>
+<td><code>/projects/&lt;ID&gt;/agents</code></td>
+<td>项目内智能体</td>
+</tr>
+<tr>
+<td><code>/projects/&lt;ID&gt;/workflows</code></td>
+<td>项目内工作流</td>
+</tr>
+<tr>
+<td><code>/projects/&lt;ID&gt;/runtime</code></td>
+<td>运行环境</td>
+</tr>
+<tr>
+<td><code>/projects/&lt;ID&gt;/config</code></td>
+<td>配置</td>
+</tr>
+<tr>
+<td><code>/knowledge</code>、<code>/knowledge/&lt;ID&gt;</code></td>
+<td>知识库</td>
+</tr>
+<tr>
+<td><code>/templates</code></td>
+<td>模板中心（含迭代流程模板）</td>
+</tr>
+<tr>
+<td><code>/publish/products</code>、<code>/products</code></td>
+<td>产品</td>
+</tr>
+<tr>
+<td><code>/products/&lt;ID&gt;</code></td>
+<td>产品详情（`?tab=overview</td>
+</tr>
+<tr>
+<td><code>/products/workflows</code></td>
+<td>产品工作流</td>
+</tr>
+<tr>
+<td><code>/products/&lt;ID&gt;/workflows/&lt;WF&gt;</code></td>
+<td>工作流详情 / <code>edit</code> / <code>runs/&lt;ID&gt;</code></td>
+</tr>
+<tr>
+<td><code>/publish/release-plans</code>、<code>/publish/release-plans/new</code></td>
+<td>发布计划</td>
+</tr>
+<tr>
+<td><code>/publish/releases</code>、<code>/publish/plans</code></td>
+<td>旧版应用发布、迭代计划</td>
+</tr>
+<tr>
+<td><code>/proclaims</code>、<code>/admin/announcements</code></td>
+<td>公告管理</td>
+</tr>
+<tr>
+<td><code>/delivery/builds</code>、<code>/delivery/builds/&lt;ID&gt;</code></td>
+<td>构建中心</td>
+</tr>
+<tr>
+<td><code>/delivery/pipelines</code>、<code>/delivery/profiles</code>、<code>/delivery/fleets</code>、<code>/delivery/runs/&lt;ID&gt;</code></td>
+<td>Mock 交付实验页</td>
+</tr>
+<tr>
+<td><code>/runtime/pods</code></td>
+<td>运行实例</td>
+</tr>
+<tr>
+<td><code>/cronjobs</code></td>
+<td>定时构建</td>
+</tr>
+<tr>
+<td><code>/plugins/kubernetes/*</code></td>
+<td>Kubernetes 插件页面族</td>
+</tr>
+<tr>
+<td><code>/files/data/workspace</code>、<code>/files/data/trash</code>、<code>/files/data/transfers</code>、<code>/files/data/search</code></td>
+<td>数据面</td>
+</tr>
+<tr>
+<td><code>/files/control/providers</code>、<code>pools</code>、<code>bindings</code></td>
+<td>控制面</td>
+</tr>
+<tr>
+<td><code>/files/governance/lifecycle</code>、<code>classification</code>、<code>access</code>、<code>approvals</code>、<code>audit</code></td>
+<td>治理面</td>
+</tr>
+<tr>
+<td><code>/config/secrets</code>、<code>/config/webhooks</code>、<code>/config/mcp</code></td>
+<td>配置与集成</td>
+</tr>
+<tr>
+<td><code>/monitor/overview</code>、<code>log-viewer</code>、<code>operation</code>、<code>org-audit</code>、<code>platform-audit</code>、<code>server</code>、<code>statistics</code></td>
+<td>观测</td>
+</tr>
+<tr>
+<td><code>/notifications</code></td>
+<td>站内信</td>
+</tr>
+<tr>
+<td><code>/settings/profile</code>、<code>/settings/tenant</code></td>
+<td>个人设置、组织与工作区</td>
+</tr>
+<tr>
+<td><code>/admin/members</code>、<code>roles</code>、<code>api-tokens</code>、<code>menus</code>、<code>apis</code>、<code>data-policies</code>、<code>tenant</code>、<code>announcements</code>、<code>plugins</code>、<code>operation-logs</code>、<code>org-audit</code>、<code>server-status</code></td>
+<td>管理控制台</td>
+</tr>
+<tr>
+<td><code>/platform/accounts</code>、<code>organizations</code>、<code>clusters</code>、<code>plugins</code>、<code>audit</code>、<code>settings</code></td>
+<td>平台运营中心</td>
+</tr>
+</tbody></table></div>
+<h2 id="152-状态枚举中文对照">15.2 状态枚举中文对照</h2>
+<p><strong>项目审核</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无</td>
+<td>配置中</td>
+</tr>
+<tr>
+<td><code>pending</code></td>
+<td>审核中</td>
+</tr>
+<tr>
+<td><code>approved</code></td>
+<td>审核通过 / 可发布</td>
+</tr>
+<tr>
+<td><code>rejected</code></td>
+<td>审核驳回 / 已驳回</td>
+</tr>
+</tbody></table></div>
+<p><strong>部署运行</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>queued</code> / <code>pending</code></td>
+<td>排队中</td>
+</tr>
+<tr>
+<td><code>preparing</code></td>
+<td>准备中</td>
+</tr>
+<tr>
+<td><code>building</code></td>
+<td>构建中</td>
+</tr>
+<tr>
+<td><code>deploying</code></td>
+<td>部署中</td>
+</tr>
+<tr>
+<td><code>succeeded</code></td>
+<td>成功</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>失败</td>
+</tr>
+<tr>
+<td><code>aborted</code></td>
+<td>已中止</td>
+</tr>
+</tbody></table></div>
+<p><strong>构建</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>queued</code> / <code>pending</code></td>
+<td>排队中</td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>运行中</td>
+</tr>
+<tr>
+<td><code>success</code></td>
+<td>成功</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>失败</td>
+</tr>
+<tr>
+<td><code>aborted</code></td>
+<td>已中止</td>
+</tr>
+</tbody></table></div>
+<p><strong>发布计划</strong>：见 6.4 表。</p>
+<p><strong>发布项</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>todo</code></td>
+<td>（界面显示原文）待处理</td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>执行中</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td>完成</td>
+</tr>
+<tr>
+<td><code>skipped</code></td>
+<td>已跳过</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>失败</td>
+</tr>
+</tbody></table></div>
+<p><strong>工作流运行</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pending</code></td>
+<td>等待中</td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>运行中</td>
+</tr>
+<tr>
+<td><code>paused</code></td>
+<td>等待手动</td>
+</tr>
+<tr>
+<td><code>success</code> / <code>succeeded</code></td>
+<td>成功</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>失败</td>
+</tr>
+<tr>
+<td><code>cancelled</code></td>
+<td>已取消</td>
+</tr>
+<tr>
+<td><code>aborted</code></td>
+<td>已中止</td>
+</tr>
+<tr>
+<td><code>skipped</code></td>
+<td>已跳过</td>
+</tr>
+</tbody></table></div>
+<p><strong>迭代</strong>：<code>planning</code> 待启动、<code>active</code> 进行中、<code>completed</code> 已完成、<code>archived</code> 已归档。</p>
+<p><strong>模板</strong>：<code>启用</code> / <code>禁用</code> / <code>草稿</code>。</p>
+<p><strong>密钥配置状态</strong>：活跃 / 非活跃；连接状态 测试中 / 成功 / 失败 / 未测试。</p>
+<p><strong>文件传输</strong>：见 8.3。</p>
+<p><strong>平台插件</strong>：已上传、PR 已创建、已合并、已部署、PR 失败、CI 失败、卸载 PR 已创建、卸载 PR 已合并。</p>
+<p><strong>平台组织</strong>：<code>active</code> 正常、<code>suspended</code> 已停用、<code>deleted</code> 已删除。</p>
+<h2 id="153-需要管理员确认的典型提示">15.3 需要管理员确认的典型提示</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>提示</th>
+<th>含义</th>
+<th>处理方向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{模块} 暂不可用</code></td>
+<td>工作区未开通该模块</td>
+<td>平台配置 → 功能模块 / 工作区覆盖</td>
+</tr>
+<tr>
+<td><code>你没有 governance:admin 权限…</code></td>
+<td>当前工作区角色不足</td>
+<td>角色管理 → 分配含治理权限的角色</td>
+</tr>
+<tr>
+<td><code>无权访问文件中心。请联系工作区管理员授予文件读取权限。</code></td>
+<td>缺少 <code>file:read</code></td>
+<td>管理员分配文件权限</td>
+</tr>
+<tr>
+<td><code>当前角色无权查看文件审计。</code></td>
+<td>缺少审计权限</td>
+<td>需要 <code>org:file:admin</code> 或 <code>file:admin</code></td>
+</tr>
+<tr>
+<td><code>工作区未配置 X 凭据（需在「密钥」中添加 service_type=provider）</code></td>
+<td>PM 集成缺少密钥</td>
+<td>密钥管理新增对应类型配置</td>
+</tr>
+<tr>
+<td><code>未配置 Grafana / Prometheus 地址</code></td>
+<td>观测未接入</td>
+<td>平台配置中填写地址</td>
+</tr>
+<tr>
+<td><code>请先在项目「运行环境」中接入 Kubernetes 集群</code></td>
+<td>无授权集群</td>
+<td>平台接入集群后授权给工作区</td>
+</tr>
+</tbody></table></div>
+<hr>
+<p>本手册基于界面实际文案编写。界面更新后，若个别按钮名称与本文不一致，以界面为准。</p>
+</div> <nav class="doc-pager" aria-label="章节翻页"> <a class="doc-pager__link" href="/SparkOpsDoc/guide/15-glossary/"> <span class="doc-pager__eyebrow">← 上一章</span> <span class="doc-pager__title">15. 术语表</span> </a> <span class="doc-pager__spacer"></span> </nav> </article> <aside class="doc-toc" aria-label="本页目录"> <p class="doc-toc__title">本页目录</p> <nav> <a class="toc-link" href="#151-路由索引" data-toc-id="151-路由索引"> 15.1 路由索引 </a><a class="toc-link" href="#152-状态枚举中文对照" data-toc-id="152-状态枚举中文对照"> 15.2 状态枚举中文对照 </a><a class="toc-link" href="#153-需要管理员确认的典型提示" data-toc-id="153-需要管理员确认的典型提示"> 15.3 需要管理员确认的典型提示 </a> </nav> </aside> <script type="module">const c=[...document.querySelectorAll(".toc-link")];if(c.length>0){const i=new Map(c.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=[...document.querySelectorAll(".prose h2[id], .prose h3[id]")].filter(e=>i.has(e.id)),s=e=>{c.forEach(o=>{const n=decodeURIComponent(o.hash.slice(1))===e;o.classList.toggle("is-active",n),n?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})};if(t.length>0){s(t[0].id);const e=()=>{const d=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?t[t.length-1]:t.reduce((l,r)=>r.getBoundingClientRect().top<=120?r:l,t[0]);s(d.id)};e();const o=new IntersectionObserver(e,{rootMargin:"-100px 0px -68% 0px",threshold:[0,1]});t.forEach(n=>o.observe(n)),window.addEventListener("scroll",e,{passive:!0})}}</script> </div> </div>  </main> <footer class="site-footer wrap"> <span>© 2026 Boyang Wang · SparkOps Agent</span> <span> <a href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">GitHub</a>
+·
+<a href="/SparkOpsDoc/">手册首页</a> </span> </footer> <script type="module">const t="#0d1422",o="#f5f7fb",c=document.querySelector("#theme-toggle");c?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("sparkops-theme",e?"dark":"light"),document.querySelector("#theme-color")?.setAttribute("content",e?t:o)});</script></body></html>

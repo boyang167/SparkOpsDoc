@@ -1,0 +1,664 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="从产品建模、迭代与工作项到工作流、发布计划和交付版本的完整协作路径。"><meta id="theme-color" name="theme-color" content="#f5f7fb"><script>
+      {
+        const LIGHT = '#f5f7fb';
+        const DARK = '#0d1422';
+        const initial = localStorage.getItem('sparkops-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', initial === 'dark');
+        document.querySelector('#theme-color')?.setAttribute('content', initial === 'dark' ? DARK : LIGHT);
+      }
+    </script><title>产品、迭代与发布计划 · SparkOps Agent 手册</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/SparkOpsDoc/_astro/_slug_.Dpv8rF1B.css"></head> <body> <header class="site-header"> <div class="wrap site-header__inner"> <a class="brand" href="/SparkOpsDoc/"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-text"> <span class="brand-name">SparkOps Agent</span> <span class="brand-sub">User Guide</span> </span> </a> <div class="header-actions"> <a class="header-link header-link--hide-sm" href="/SparkOpsDoc/#chapters">章节目录</a> <a class="header-link header-link--hide-sm" href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">
+源码仓库 ↗
+</a> <button type="button" class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"></path> <circle cx="12" cy="12" r="3.6"></circle> </svg> </button> </div> </div> </header> <main>  <div class="doc-shell wrap"> <div class="doc-layout"> <nav class="doc-sidebar" aria-label="章节目录"> <div class="doc-sidebar__toggle"> <input type="checkbox" id="doc-nav-toggle" class="doc-sidebar__toggle-input"> <label class="doc-sidebar__toggle-label" for="doc-nav-toggle"> <span>章节目录</span> <span class="doc-sidebar__toggle-current"> 06 · 产品、迭代与发布计划 </span> <span class="doc-sidebar__toggle-icon" aria-hidden="true"></span> </label> </div> <p class="doc-sidebar__title">全部章节</p> <ul class="doc-nav"> <li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/01-overview/"> <span class="doc-nav__num">01</span> <span>平台概览</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-nav__num">02</span> <span>快速开始</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-nav__num">03</span> <span>工作台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-nav__num">04</span> <span>项目</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-nav__num">05</span> <span>智能体与知识库</span> </a> </li><li> <a class="doc-nav__link is-active" href="/SparkOpsDoc/guide/06-products-releases/" aria-current="page"> <span class="doc-nav__num">06</span> <span>产品、迭代与发布计划</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-nav__num">07</span> <span>交付与运行</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-nav__num">08</span> <span>Kubernetes 插件</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-nav__num">09</span> <span>文件中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-nav__num">10</span> <span>配置与集成</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/11-observability/"> <span class="doc-nav__num">11</span> <span>观测与通知</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-nav__num">12</span> <span>管理控制台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/13-platform-ops/"> <span class="doc-nav__num">13</span> <span>平台运营中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-nav__num">14</span> <span>常见问题</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/15-glossary/"> <span class="doc-nav__num">15</span> <span>术语表</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/16-appendix/"> <span class="doc-nav__num">16</span> <span>附录</span> </a> </li> </ul> </nav> <article class="doc-main"> <nav class="doc-breadcrumb" aria-label="面包屑"> <a href="/SparkOpsDoc/">手册</a> <span aria-hidden="true">/</span> <span>第 06 章</span> </nav> <header class="doc-head"> <p class="eyebrow"> Chapter 06 </p> <h1>06. 产品、迭代与发布计划</h1> <p>从产品建模、迭代与工作项到工作流、发布计划和交付版本的完整协作路径。</p> </header> <div class="prose"><p>产品是跨项目协作与发布的上层容器。它把多个项目、环境、迭代、工作流、发布计划和交付版本组织在同一条上线链路中，适合需要统一规划、审批和追踪的多服务产品。</p>
+<h2 id="阅读路径与功能地图">阅读路径与功能地图</h2>
+<h3 id="角色阅读路径">角色阅读路径</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>建议重点阅读</th>
+<th>主要产出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>产品负责人</td>
+<td>6.1、6.2、6.4</td>
+<td>产品范围、迭代目标、发布窗口与检查项</td>
+</tr>
+<tr>
+<td>研发</td>
+<td>6.1、6.2、6.3</td>
+<td>关联项目、工作项、构建与版本任务</td>
+</tr>
+<tr>
+<td>审核 / 发布负责人</td>
+<td>6.3、6.4</td>
+<td>审批结果、执行参数、发布进度与版本记录</td>
+</tr>
+<tr>
+<td>运维</td>
+<td>6.1 环境、6.3 部署、6.4 执行</td>
+<td>目标集群、Namespace、部署结果与回滚依据</td>
+</tr>
+</tbody></table></div>
+<h3 id="一条完整的产品交付链路">一条完整的产品交付链路</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>入口</th>
+<th>要做什么</th>
+<th>完成标志</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>建立产品</td>
+<td>产品交付 → 产品</td>
+<td>新建产品并填写稳定的产品标识</td>
+<td>产品进入清单并可打开详情</td>
+<td>绑定项目</td>
+</tr>
+<tr>
+<td>组织服务</td>
+<td>产品详情 → 项目配置</td>
+<td>绑定参与交付的项目</td>
+<td>项目出现在产品概览和项目配置中</td>
+<td>建立环境</td>
+</tr>
+<tr>
+<td>定义环境</td>
+<td>产品详情 → 环境</td>
+<td>选择集群、Namespace 和纳入项目</td>
+<td>环境状态可刷新且能看到工作负载</td>
+<td>建立迭代</td>
+</tr>
+<tr>
+<td>规划迭代</td>
+<td>产品详情 → 迭代管理</td>
+<td>创建迭代、工作项和看板规则</td>
+<td>迭代启动，工作项可按流程推进</td>
+<td>编排工作流</td>
+</tr>
+<tr>
+<td>自动交付</td>
+<td>产品详情 → 工作流</td>
+<td>配置构建、版本、审批与部署任务</td>
+<td>工作流已启用并至少成功运行一次</td>
+<td>创建发布计划</td>
+</tr>
+<tr>
+<td>审批发布</td>
+<td>产品详情 → 发布计划</td>
+<td>设定窗口、检查项、工作流项和审批</td>
+<td>发布项全部完成，计划状态为「已完成」</td>
+<td>查看交付版本</td>
+</tr>
+<tr>
+<td>留存版本</td>
+<td>产品详情 → 版本管理</td>
+<td>核对 Git、镜像、来源 Run 与 YAML 快照</td>
+<td>交付版本可追溯</td>
+<td>进入下一迭代</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>权限提示</strong>：创建和编辑产品通常需要项目创建/编辑权限；执行发布、重试和跳过发布项需要运维操作权限；平台内审批需要审批权限。按钮不可见或禁用时，先确认当前工作区、角色权限及持续交付模块是否已开通。</p>
+</blockquote>
+<h2 id="61-产品">6.1 产品</h2>
+<p>入口：侧边栏 <strong>产品交付 → 产品</strong>。<code>/publish/products</code>（「产品清单」）与 <code>/products</code>（「产品管理」）使用同一套产品数据。</p>
+<h3 id="产品清单与新建产品">产品清单与新建产品</h3>
+<p>产品清单用于搜索、进入和创建产品。建议一个可独立规划版本与发布窗口的业务域对应一个产品，不要把没有共同发布节奏的项目强行放在一起。</p>
+<p>点击 <strong>新建产品</strong>，填写：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>必填</th>
+<th>规则与建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>产品名称</td>
+<td>否</td>
+<td>面向成员展示，建议使用稳定的业务名称</td>
+</tr>
+<tr>
+<td>产品标识</td>
+<td>是</td>
+<td>3–100 字符，创建后不可修改；建议使用小写英文与连字符</td>
+</tr>
+<tr>
+<td>描述</td>
+<td>否</td>
+<td>上限 500 字符，说明产品边界和负责人</td>
+</tr>
+</tbody></table></div>
+<p>标识不合法时「创建」按钮会禁用，并提示「产品标识至少 3 个字符」或「产品标识不能超过 100 个字符」。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-product-create-modal.png" alt="新建产品弹窗，包含产品名称、标识和描述字段"></figure>
+<p><em>图中产品标识将进入产品路由和关联关系，创建前应确认拼写。</em></p>
+<p><strong>完成标志</strong>：创建成功后自动进入产品详情，顶部出现产品名称，概览页可正常打开。</p>
+<h3 id="产品详情七个-Tab">产品详情七个 Tab</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>什么时候使用</th>
+<th>主要使用者</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>概览</td>
+<td>查看当前/下一版本、项目数、环境数、进行中的迭代和最近发布</td>
+<td>全体成员</td>
+</tr>
+<tr>
+<td>迭代管理</td>
+<td>创建迭代、管理工作项、看板流程和度量</td>
+<td>产品负责人、研发</td>
+</tr>
+<tr>
+<td>发布计划</td>
+<td>规划发布窗口、检查项、审批与执行</td>
+<td>发布负责人、审核人</td>
+</tr>
+<tr>
+<td>工作流</td>
+<td>编排构建、版本、审批、部署和通知</td>
+<td>研发、运维</td>
+</tr>
+<tr>
+<td>环境</td>
+<td>维护集群、Namespace、纳入项目和全局变量</td>
+<td>运维</td>
+</tr>
+<tr>
+<td>项目配置</td>
+<td>绑定/解绑项目，查看和编辑项目 Kubernetes YAML</td>
+<td>产品管理员、研发</td>
+</tr>
+<tr>
+<td>版本管理</td>
+<td>查看工作流产生的交付版本和配置快照</td>
+<td>发布负责人、运维</td>
+</tr>
+</tbody></table></div>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-product-overview.png" alt="产品详情概览，集中展示版本、项目、环境、迭代和发布计划"></figure>
+<p><em>概览只汇总已绑定到当前产品的数据；发现数量不符时，先检查项目配置和环境范围。</em></p>
+<h3 id="绑定与配置项目">绑定与配置项目</h3>
+<p>进入 <strong>项目配置</strong> Tab，点击 <strong>绑定项目</strong>，从当前工作区选择独立项目。已属于其他产品的项目会置灰并标记「已属于其他项目」，避免同一项目被多个产品重复编排。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-product-bind-project.png" alt="绑定项目弹窗，展示可选项目和已归属项目"></figure>
+<p><em>先绑定项目，再建立环境和工作流；环境候选、构建项目和版本归属都以绑定关系为基础。</em></p>
+<p>绑定后可查看项目技术栈和当前配置、编辑 Kubernetes YAML，或解绑不再参与该产品交付的项目。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-product-project-config.png" alt="产品详情项目配置，展示已绑定项目及配置入口"></figure>
+<p><em>解绑不会删除项目，但项目会从该产品的环境、版本与工作流候选中移除。执行解绑前应确认没有运行中的工作流或发布计划引用它。</em></p>
+<p><strong>完成标志</strong>：所有需要统一发布的项目均出现在项目配置中，且没有误绑定项目。</p>
+<h3 id="环境">环境</h3>
+<p>进入 <strong>环境</strong> Tab，点击 <strong>新建环境</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>环境名称</td>
+<td>是</td>
+<td>建议使用 <code>dev</code>、<code>test</code>、<code>uat</code>、<code>prod</code> 等短名称</td>
+</tr>
+<tr>
+<td>环境类型</td>
+<td>否</td>
+<td>开发 / 测试 / 预发 / 生产，用于区分用途</td>
+</tr>
+<tr>
+<td>K8s 集群</td>
+<td>是</td>
+<td>仅列出工作区已授权且非构建用途的集群</td>
+</tr>
+<tr>
+<td>K8s Namespace</td>
+<td>是</td>
+<td>默认取工作区命名空间；同集群同 Namespace 冲突时会警告</td>
+</tr>
+<tr>
+<td>纳入项目</td>
+<td>否</td>
+<td>从当前产品已绑定项目中多选，可搜索</td>
+</tr>
+</tbody></table></div>
+<p>如果多个项目已经配置默认集群与命名空间，可点击 <strong>从项目生成</strong>，由系统归纳候选环境，再核对名称、类型和项目范围。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-product-env-generate.png" alt="从项目配置生成产品环境"></figure>
+<p><em>自动生成只减少重复录入，不代表目标集群一定正确；生产环境仍需人工核对集群与 Namespace。</em></p>
+<p>选中环境后，详情区会展示集群、Namespace、纳入项目、变量和状态信息。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-product-env-detail.png" alt="产品环境详情，展示基础配置与项目范围"></figure>
+<p><em>环境级全局变量可供工作流和部署任务复用。敏感值应使用密钥或加密变量，不要直接写入普通文本。</em></p>
+<p>每个环境支持更新全局变量、刷新状态、查看工作负载和删除环境。删除只移除产品环境定义，不应当作下线工作负载的替代操作。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-product-env-workloads.png" alt="产品环境中的工作负载列表与状态"></figure>
+<p><em>状态异常时先刷新，再打开具体工作负载确认副本数、镜像和 Pod 情况。</em></p>
+<p>点击工作负载进入详情抽屉，可继续核对实例、镜像、配置和运行状态。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-product-workload-drawer.png" alt="产品环境工作负载详情抽屉"></figure>
+<p><em>工作负载详情用于发布后核验；需要更深入的日志与终端操作时，前往 Kubernetes 插件或运行实例。</em></p>
+<p><strong>完成标志</strong>：环境指向正确集群与 Namespace，纳入项目完整，刷新后工作负载状态与预期一致。</p>
+<h3 id="版本管理">版本管理</h3>
+<p>交付版本由工作流运行产生。运行 <strong>创建交付版本</strong> 任务，或部署任务显式选择 <strong>交付版本</strong> 并成功执行，都会创建版本；仅保存工作流或仅执行普通构建不会创建。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>中文</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>creating</code></td>
+<td>创建中</td>
+<td>等待上游构建与快照完成</td>
+</tr>
+<tr>
+<td><code>ready</code></td>
+<td>成功</td>
+<td>可用于后续环境部署或追溯</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>失败</td>
+<td>打开来源 Run，修复后重试</td>
+</tr>
+</tbody></table></div>
+<p>点击版本行打开详情抽屉，可查看 Git 引用、镜像、来源 Run 和 Kubernetes YAML 快照。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-product-versions.png" alt="产品版本管理，展示交付版本及来源信息"></figure>
+<p><em>版本号应与迭代或发布计划命名保持一致，便于从业务版本反查构建和部署记录。</em></p>
+<h2 id="62-迭代与工作项">6.2 迭代与工作项</h2>
+<p>入口：产品详情 <strong>迭代管理</strong> Tab。迭代用于限定一段时间内的交付目标，工作项用于承载需求、任务、缺陷和发布动作。</p>
+<h3 id="迭代生命周期">迭代生命周期</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>中文</th>
+<th>可执行操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>planning</code></td>
+<td>待启动</td>
+<td>编辑信息、调整看板列、导入工作项、启动、删除</td>
+</tr>
+<tr>
+<td><code>active</code></td>
+<td>进行中</td>
+<td>推进工作项、执行绑定工作流、完成迭代</td>
+</tr>
+<tr>
+<td><code>completed</code></td>
+<td>已完成</td>
+<td>查看结果与度量</td>
+</tr>
+<tr>
+<td><code>archived</code></td>
+<td>已归档</td>
+<td>只读留存</td>
+</tr>
+</tbody></table></div>
+<p>点击列表右侧 <code>+</code> 新建迭代，填写迭代名称、目标和看板流程。未选择流程模板时，系统使用默认四列。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-iteration-create-modal.png" alt="新建迭代弹窗，配置名称、目标和看板流程"></figure>
+<p><em>建议迭代名称与计划版本保持一致，例如 <code>v3.2.4</code>，目标应描述可验收结果。</em></p>
+<p><strong>完成标志</strong>：迭代出现在左侧列表，启动后状态变为「进行中」，看板可添加和移动工作项。</p>
+<h3 id="看板发布计划与度量视图">看板、发布计划与度量视图</h3>
+<p>迭代详情提供三个视图：<strong>看板</strong>用于推进工作项，<strong>发布计划</strong>用于查看关联计划，<strong>度量</strong>用于查看完成、阻塞和工作流趋势。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-iteration-kanban.png" alt="迭代管理看板，展示工作项按列流转"></figure>
+<p><em>待启动时可编辑看板列并启动迭代；进行中可完成迭代；两种状态均可导入 PM 工作项。</em></p>
+<p>另一个看板视图会集中显示列、工作项和迭代操作入口。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-iteration-board.png" alt="迭代看板视图，展示完整流程列"></figure>
+<p><em>看板列应对应真实交付阶段，例如待办、开发中、验证中、已完成，避免使用含义重叠的列。</em></p>
+<h3 id="创建和维护工作项">创建和维护工作项</h3>
+<p>在列内点击 <strong>+ 添加工作项</strong>，填写标题、类型（需求 / 任务 / 缺陷 / 史诗 / 发布 / 自定义）和优先级（紧急 / 高 / 中 / 低）。</p>
+<p>卡片菜单支持 <strong>执行工作流、移动工作项、更改负责人、关联 PM、删除</strong>。详情抽屉还可编辑描述、类型和优先级，查看 <strong>执行记录</strong> 与 <strong>活动记录</strong>，并从底部「移动到」指定列。</p>
+<blockquote>
+<p>删除会移除工作项及其看板关联；有关联外部 PM 单据或执行记录时，建议保留并移动到结束列，以维持审计链路。</p>
+</blockquote>
+<h3 id="WIP准入条件与工作流绑定">WIP、准入条件与工作流绑定</h3>
+<p>待启动时点击 <strong>编辑看板列</strong>，可配置列名、唯一 key、颜色、WIP 上限、绑定工作流、触发方式，以及是否要求工作流成功后才能继续移动。</p>
+<p>迭代启动后流程结构会锁定，只允许调整工作流绑定。拖拽失败时按下表处理：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>提示</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>超出 WIP 上限</td>
+<td>先完成或移出目标列中的工作项</td>
+</tr>
+<tr>
+<td>目标列准入条件未满足</td>
+<td>补齐分支、负责人或其他必填条件</td>
+</tr>
+<tr>
+<td>当前列绑定的工作流需执行成功</td>
+<td>打开执行记录，修复失败任务并重试</td>
+</tr>
+<tr>
+<td>工作项已被他人修改</td>
+<td>刷新看板后重新操作</td>
+</tr>
+</tbody></table></div>
+<h3 id="流程模板">流程模板</h3>
+<p>入口：<strong>模板中心 → 迭代流程模板</strong>。模板用于复用看板列、WIP 和流转规则，适合多个产品采用同一研发流程的场景。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-template-process-list.png" alt="模板中心的迭代流程模板列表"></figure>
+<p><em>先复制或新建模板，再由产品负责人在创建迭代时选用；修改模板不会自动重写已经启动的迭代。</em></p>
+<p>编辑模板时应确保 key 唯一、结束列明确，并为关键列设置合理的 WIP 与工作流准入条件。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-template-process-edit.png" alt="编辑迭代流程模板中的列与规则"></figure>
+<p><em>模板发布前建议用一个测试迭代验证拖拽、自动触发和成功后放行规则。</em></p>
+<h3 id="完成归档与删除限制">完成、归档与删除限制</h3>
+<ul>
+<li>完成迭代前，必须先完成或取消该迭代下未结束的发布计划；</li>
+<li>删除迭代前，必须先删除与它关联的发布计划；</li>
+<li>已完成迭代用于结果回顾，归档后用于只读留存。</li>
+</ul>
+<h3 id="度量">度量</h3>
+<p>度量页提供工作项总数、已完成、阻塞中、工作流执行次数、变更失败率和最近 8 个点的燃尽趋势。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-iteration-metrics.png" alt="迭代度量，展示完成、阻塞、执行和燃尽趋势"></figure>
+<p><em>燃尽停滞通常表示工作项没有及时更新或被流程条件阻塞；应结合看板和执行记录定位。</em></p>
+<h3 id="从-PM-工具导入">从 PM 工具导入</h3>
+<p>点击 <strong>导入 PM</strong>，选择 Jira、TAPD、PingCode 或飞书项目，再选择 <strong>仅关联</strong> 或 <strong>双向同步</strong>。已关联的 Issue 会自动跳过。若提示「工作区未配置 X 凭据」，前往密钥管理添加对应 <code>service_type=provider</code> 的凭据后重试。</p>
+<h2 id="63-工作流">6.3 工作流</h2>
+<p>入口：侧边栏 <strong>产品交付 → 工作流</strong>（<code>/products/workflows</code>）或产品详情 <strong>工作流</strong> Tab。工作流把构建、版本、审批、部署和通知组成可重复执行的交付流水线。</p>
+<h3 id="新建工作流">新建工作流</h3>
+<p>点击 <strong>新建工作流</strong>，可选择 <strong>空白创建</strong> 或 <strong>从模板创建</strong>。从全局入口创建时必须选择所属产品；模板模式至少关联一个项目。填写名称后点击 <strong>创建并编辑</strong>。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-product-workflow-list.png" alt="产品详情中的工作流列表和新建入口"></figure>
+<p><em>草稿工作流可以编辑但不能执行，配置完成后需要保存并启用。</em></p>
+<h3 id="编排器">编排器</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>区域</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>标题区</td>
+<td>修改名称、key、描述；切换界面化 / YAML 视图</td>
+</tr>
+<tr>
+<td>画布</td>
+<td>添加、排序阶段和任务；拖拽平移；<code>Ctrl + 滚轮</code> 缩放</td>
+</tr>
+<tr>
+<td>变量</td>
+<td>设置默认值、Vault 路径、运行时填写和加密保存</td>
+</tr>
+<tr>
+<td>触发器</td>
+<td>配置 Git、Cron 定时和 Webhook 触发</td>
+</tr>
+<tr>
+<td>通知</td>
+<td>按任务事件发送飞书、钉钉、企业微信、Teams、邮件或 Webhook</td>
+</tr>
+<tr>
+<td>高级配置</td>
+<td>设置并发、工作流超时和调试断点</td>
+</tr>
+</tbody></table></div>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-workflow-editor.png" alt="工作流编排器，展示阶段画布和右侧配置区"></figure>
+<p><em>阶段按顺序执行；任务上下游依赖必须清晰，交付版本和部署任务应引用正确的构建任务。</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>分类</th>
+<th>任务</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>构建</td>
+<td>SparkOps 构建</td>
+<td>触发关联项目构建</td>
+</tr>
+<tr>
+<td>构建</td>
+<td>创建交付版本</td>
+<td>从构建产物快照 YAML 并创建版本</td>
+</tr>
+<tr>
+<td>部署</td>
+<td>SparkOps 部署</td>
+<td>将构建产物或交付版本部署到产品环境</td>
+</tr>
+<tr>
+<td>部署</td>
+<td>环境部署同步</td>
+<td>将源环境中的项目部署同步到目标环境</td>
+</tr>
+<tr>
+<td>流程控制</td>
+<td>人工审批</td>
+<td>审批通过后才继续</td>
+</tr>
+<tr>
+<td>通用工具</td>
+<td>自由脚本 / 通知</td>
+<td>执行自定义脚本或发送消息</td>
+</tr>
+</tbody></table></div>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-workflow-task-picker.png" alt="工作流任务选择器，按构建、部署、流程和工具分类"></figure>
+<p><em>任务添加后仍需配置项目、上游任务、目标环境等字段；仅把任务拖到画布并不代表可执行。</em></p>
+<h3 id="变量触发器与通知">变量、触发器与通知</h3>
+<ul>
+<li>在任务字段中使用 <code>{{.变量名}}</code> 引用变量；</li>
+<li>机密变量开启加密保存或使用 Vault 路径；</li>
+<li>Git 触发器可选择 Push、Tag、Merge Request 和分支过滤；</li>
+<li>Cron 触发器适合固定时间窗口，Webhook 适合由外部系统触发；</li>
+<li>通知事件可覆盖任务开始、成功、失败、超时、取消和等待确认。</li>
+</ul>
+<p>保存前系统会校验阶段和任务配置，错误会以「阶段名 / 任务名 + 原因」显示。<strong>完成标志</strong>是校验通过、状态为已启用且执行按钮可用。</p>
+<h3 id="执行工作流">执行工作流</h3>
+<p>点击 <strong>执行</strong>，选择本次阶段，为各项目选择 Branch、Tag 或 PR，填写版本号、环境、同步预览、运行时变量和备注后确认。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-workflow-list-cards.png" alt="工作流卡片列表与执行概览"></figure>
+<p><em>列表卡片用于快速确认启用状态、最近运行和执行入口；首次运行建议使用测试分支和非生产环境。</em></p>
+<p>执行按钮禁用时，悬停查看原因。常见缺项包括同步预览、部署环境、分支、交付版本号和运行时变量。</p>
+<h3 id="运行记录与运行详情">运行记录与运行详情</h3>
+<p>运行记录页按时间保留每次执行的状态、触发人和结果。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-workflow-run-records.png" alt="工作流执行记录，展示多次运行及状态"></figure>
+<p><em>进入失败记录前先确认触发来源和分支，避免在错误版本上重复执行。</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>中文</th>
+<th>可执行操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pending</code></td>
+<td>等待中</td>
+<td>取消</td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>运行中</td>
+<td>暂停、取消</td>
+</tr>
+<tr>
+<td><code>paused</code></td>
+<td>等待手动</td>
+<td>继续、取消</td>
+</tr>
+<tr>
+<td><code>success</code></td>
+<td>成功</td>
+<td>查看产物和关联页面</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>失败</td>
+<td>从失败处重试</td>
+</tr>
+<tr>
+<td><code>cancelled</code></td>
+<td>已取消</td>
+<td>查看历史</td>
+</tr>
+<tr>
+<td><code>aborted</code></td>
+<td>已中止</td>
+<td>查看原因</td>
+</tr>
+</tbody></table></div>
+<p>打开运行详情可按阶段查看构建日志、任务输入输出和错误信息。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-workflow-run-detail.png" alt="工作流运行详情中的构建日志"></figure>
+<p><em>失败时点击具体任务定位日志；从失败处重试不会重复已经成功的构建、版本和部署。</em></p>
+<p>部署任务会展示目标环境、部署步骤和执行状态。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-workflow-run-deploy.png" alt="工作流运行详情中的部署步骤"></figure>
+<p><em>部署成功后应回到产品环境刷新工作负载，确认实际状态，而不是只依据任务成功标记。</em></p>
+<p>运行详情还提供打开构建页、版本管理和部署页等上下文跳转。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-workflow-run-16.png" alt="工作流运行实例 dev 16 的阶段与任务状态"></figure>
+<p><em>通过来源 Run 可以把工作项、构建、版本和部署记录串联起来，形成完整审计链路。</em></p>
+<h2 id="64-发布计划">6.4 发布计划</h2>
+<p>入口：侧边栏 <strong>产品交付 → 发布计划</strong>（<code>/publish/release-plans</code>）或产品详情 <strong>发布计划</strong> Tab。发布计划用于在一个发布窗口内依次完成检查、审批和工作流执行。</p>
+<h3 id="列表与日历">列表与日历</h3>
+<p>列表页展示全部计划、进行中、执行中和已完成四个指标，支持列表 / 日历切换、搜索、状态与产品筛选，以及从模板创建。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-release-detail-done.png" alt="已完成发布计划及其发布项和运行参数"></figure>
+<p><em>复盘时重点核对实际执行参数、失败重试和人工操作记录，不要只看最终状态。</em></p>
+<h3 id="新建发布计划">新建发布计划</h3>
+<p>进入 <code>/publish/release-plans/new</code>，依次配置：</p>
+<ol>
+<li><strong>基本信息</strong>：目标产品、名称、负责人、发布窗口和可选定时执行；</li>
+<li><strong>需求说明</strong>：关联迭代，记录范围、风险和回滚方案；</li>
+<li><strong>发布内容</strong>：按顺序添加检查项和工作流；</li>
+<li><strong>审批与外部 Hook</strong>：选择平台内、飞书或钉钉审批，并按需配置完成规划、执行前和全部完成 Hook。</li>
+</ol>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-release-new.png" alt="新建发布计划页面，包含基本信息、发布内容和审批配置"></figure>
+<p><em>未填写计划名称时不能添加发布项；可先保存草稿，再补充检查项、工作流和运行参数。</em></p>
+<p><strong>完成标志</strong>：计划保存为「规划中」，负责人、发布窗口、发布项顺序和审批方式均已确认。</p>
+<h3 id="发布项">发布项</h3>
+<p>计划详情的发布项为空时，可添加检查项或工作流。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-release-plan-empty.png" alt="发布项空态及添加检查项和工作流入口"></figure>
+<p><em>建议先添加人工检查，再添加自动工作流，最后补充发布后验证检查项。</em></p>
+<p><strong>检查项</strong>适合变更单确认、备份、容量检查、验收和回滚验证。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-release-check-item.png" alt="发布计划中的人工检查项"></figure>
+<p><em>检查项名称应能直接判断验收标准，例如「确认数据库备份完成」，不要只写「检查」。</em></p>
+<p><strong>工作流发布项</strong>负责实际构建和部署，需要选择工作流、环境、分支、项目和运行参数。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-release-add-workflow.png" alt="添加工作流发布项并配置执行参数"></figure>
+<p><em>完成规划前系统会校验运行参数；缺参时会提示具体工作流和字段，并定位到对应行。</em></p>
+<p>发布项可上移、下移和删除，以确定执行顺序。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-release-plan-items.png" alt="发布计划详情中的检查项和工作流项顺序"></figure>
+<p><em>计划进入执行后应保持顺序稳定；需要大幅调整时，优先取消并重新规划。</em></p>
+<h3 id="状态流转发布窗口与审批">状态流转、发布窗口与审批</h3>
+<p>主状态流转：</p>
+<pre><code class="language-text">规划中 → 待审批 → 执行中 → 已完成
+             ↘ 已驳回 → 重新编辑 → 规划中
+</code></pre>
+<p>配置外部 Hook 时，还可能出现等待规划校验、等待执行前校验、等待完成校验及对应失败状态。未启用审批时，完成规划后会直接进入执行中或外部校验。</p>
+<p>只有处于发布窗口内才能启动发布项，否则会报 <code>RELEASE_WINDOW_CLOSED</code>。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-release-approve.png" alt="发布计划待审批状态和审批操作"></figure>
+<p><em>外部渠道审批时，页面只显示等待回调；需要到飞书或钉钉卡片中完成操作。</em></p>
+<h3 id="执行跳过重试与取消">执行、跳过、重试与取消</h3>
+<ul>
+<li>检查项：填写完成备注后点击 <strong>确认完成</strong>；</li>
+<li>工作流项：点击 <strong>开始执行</strong>；</li>
+<li>失败项：修复原因后点击 <strong>重试</strong>；</li>
+<li>无需执行的项目：使用 <strong>跳过</strong> 并填写理由；</li>
+<li>终止整个计划：从更多菜单选择 <strong>取消计划</strong>。</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-release-executing.png" alt="发布计划执行中，显示当前步骤和下一步提示"></figure>
+<p><em>开始工作流前再次确认分支、环境和运行参数；生产环境参数错误比流程失败更危险。</em></p>
+<p>工作流启动后，计划会同步显示运行状态和进度。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-release-running.png" alt="发布计划中的工作流执行进度"></figure>
+<p><em>不要重复点击启动；需要查看细节时进入关联的工作流运行记录。</em></p>
+<p>可取消的状态包括规划中、待审批、执行中和等待外部校验。进行中的计划必须先取消后才能删除。</p>
+<h3 id="操作记录与版本历史">操作记录与版本历史</h3>
+<p>计划详情包含 <strong>发布项、操作记录、版本历史</strong> 三个子 Tab。版本历史会为每次编辑生成 <code>vN</code> 快照，并支持字段级对比。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-release-plan-detail.png" alt="发布计划详情中的发布项、操作记录和版本历史"></figure>
+<p><em>发生范围争议或执行异常时，先通过版本历史确认谁在何时修改了窗口、参数或发布项。</em></p>
+<h2 id="65-兼容页面说明">6.5 兼容页面说明</h2>
+<p>以下页面用于查看历史数据或旧流程，新功能统一使用当前「发布计划」与产品工作流：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>页面</th>
+<th>用途与限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/publish/releases</code>（应用发布）</td>
+<td>旧需求审批流程，保留历史状态</td>
+</tr>
+<tr>
+<td><code>/publish/plans</code>（迭代计划）</td>
+<td>旧 IterationPlan 视图，仅用于历史计划</td>
+</tr>
+<tr>
+<td><code>/publish/workflows</code>（产品工作流）</td>
+<td>跨产品旧概览表，状态可能仍显示英文 <code>active</code> / <code>draft</code></td>
+</tr>
+</tbody></table></div>
+<p>兼容页面中的状态或数据与新页面不一致时，以当前产品详情中的迭代、工作流和发布计划为准；不要在新旧入口同时编辑同一项数据。</p>
+<h2 id="66-常见问题">6.6 常见问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>常见原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>产品环境里没有可选项目</td>
+<td>项目尚未绑定到产品</td>
+<td>先到项目配置绑定项目，再返回环境编辑</td>
+</tr>
+<tr>
+<td>环境刷新后没有工作负载</td>
+<td>项目未纳入环境、集群或 Namespace 选错</td>
+<td>核对环境项目范围和目标集群，刷新后再查</td>
+</tr>
+<tr>
+<td>迭代无法完成</td>
+<td>仍有关联的进行中发布计划</td>
+<td>完成或取消阻塞的发布计划后重试</td>
+</tr>
+<tr>
+<td>工作项无法移动</td>
+<td>WIP 已满、准入条件未满足或绑定工作流未成功</td>
+<td>根据提示释放 WIP、补齐条件或重试工作流</td>
+</tr>
+<tr>
+<td>工作流执行按钮禁用</td>
+<td>未启用、缺少分支/环境/版本号/变量或同步预览</td>
+<td>悬停按钮查看缺项，补齐后重新校验</td>
+</tr>
+<tr>
+<td>工作流成功但版本管理没有版本</td>
+<td>未执行创建交付版本任务，且部署未选择交付版本</td>
+<td>在流程中加入创建交付版本任务并重新运行</td>
+</tr>
+<tr>
+<td>完成规划按钮不可用</td>
+<td>发布项运行参数缺失或审批 Webhook 不合法</td>
+<td>按页面定位补齐参数，检查 Webhook URL</td>
+</tr>
+<tr>
+<td>一直等待飞书或钉钉审批</td>
+<td>审批卡片未处理、机器人不在群内或 Webhook 错误</td>
+<td>在群内完成审批；检查机器人和 Webhook 配置</td>
+</tr>
+<tr>
+<td>发布项无法开始</td>
+<td>当前时间不在发布窗口</td>
+<td>调整窗口或等待窗口开始</td>
+</tr>
+<tr>
+<td>进行中的计划无法删除</td>
+<td>状态仍可执行</td>
+<td>先取消计划，再执行删除</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div> <nav class="doc-pager" aria-label="章节翻页"> <a class="doc-pager__link" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-pager__eyebrow">← 上一章</span> <span class="doc-pager__title">05. 智能体与知识库</span> </a> <a class="doc-pager__link doc-pager__link--next" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-pager__eyebrow">下一章 →</span> <span class="doc-pager__title">07. 交付与运行</span> </a> </nav> </article> <aside class="doc-toc" aria-label="本页目录"> <p class="doc-toc__title">本页目录</p> <nav> <a class="toc-link" href="#阅读路径与功能地图" data-toc-id="阅读路径与功能地图"> 阅读路径与功能地图 </a><a class="toc-link toc-link--3" href="#角色阅读路径" data-toc-id="角色阅读路径"> 角色阅读路径 </a><a class="toc-link toc-link--3" href="#一条完整的产品交付链路" data-toc-id="一条完整的产品交付链路"> 一条完整的产品交付链路 </a><a class="toc-link" href="#61-产品" data-toc-id="61-产品"> 6.1 产品 </a><a class="toc-link toc-link--3" href="#产品清单与新建产品" data-toc-id="产品清单与新建产品"> 产品清单与新建产品 </a><a class="toc-link toc-link--3" href="#产品详情七个-Tab" data-toc-id="产品详情七个-Tab"> 产品详情七个 Tab </a><a class="toc-link toc-link--3" href="#绑定与配置项目" data-toc-id="绑定与配置项目"> 绑定与配置项目 </a><a class="toc-link toc-link--3" href="#环境" data-toc-id="环境"> 环境 </a><a class="toc-link toc-link--3" href="#版本管理" data-toc-id="版本管理"> 版本管理 </a><a class="toc-link" href="#62-迭代与工作项" data-toc-id="62-迭代与工作项"> 6.2 迭代与工作项 </a><a class="toc-link toc-link--3" href="#迭代生命周期" data-toc-id="迭代生命周期"> 迭代生命周期 </a><a class="toc-link toc-link--3" href="#看板发布计划与度量视图" data-toc-id="看板发布计划与度量视图"> 看板、发布计划与度量视图 </a><a class="toc-link toc-link--3" href="#创建和维护工作项" data-toc-id="创建和维护工作项"> 创建和维护工作项 </a><a class="toc-link toc-link--3" href="#WIP准入条件与工作流绑定" data-toc-id="WIP准入条件与工作流绑定"> WIP、准入条件与工作流绑定 </a><a class="toc-link toc-link--3" href="#流程模板" data-toc-id="流程模板"> 流程模板 </a><a class="toc-link toc-link--3" href="#完成归档与删除限制" data-toc-id="完成归档与删除限制"> 完成、归档与删除限制 </a><a class="toc-link toc-link--3" href="#度量" data-toc-id="度量"> 度量 </a><a class="toc-link toc-link--3" href="#从-PM-工具导入" data-toc-id="从-PM-工具导入"> 从 PM 工具导入 </a><a class="toc-link" href="#63-工作流" data-toc-id="63-工作流"> 6.3 工作流 </a><a class="toc-link toc-link--3" href="#新建工作流" data-toc-id="新建工作流"> 新建工作流 </a><a class="toc-link toc-link--3" href="#编排器" data-toc-id="编排器"> 编排器 </a><a class="toc-link toc-link--3" href="#变量触发器与通知" data-toc-id="变量触发器与通知"> 变量、触发器与通知 </a><a class="toc-link toc-link--3" href="#执行工作流" data-toc-id="执行工作流"> 执行工作流 </a><a class="toc-link toc-link--3" href="#运行记录与运行详情" data-toc-id="运行记录与运行详情"> 运行记录与运行详情 </a><a class="toc-link" href="#64-发布计划" data-toc-id="64-发布计划"> 6.4 发布计划 </a><a class="toc-link toc-link--3" href="#列表与日历" data-toc-id="列表与日历"> 列表与日历 </a><a class="toc-link toc-link--3" href="#新建发布计划" data-toc-id="新建发布计划"> 新建发布计划 </a><a class="toc-link toc-link--3" href="#发布项" data-toc-id="发布项"> 发布项 </a><a class="toc-link toc-link--3" href="#状态流转发布窗口与审批" data-toc-id="状态流转发布窗口与审批"> 状态流转、发布窗口与审批 </a><a class="toc-link toc-link--3" href="#执行跳过重试与取消" data-toc-id="执行跳过重试与取消"> 执行、跳过、重试与取消 </a><a class="toc-link toc-link--3" href="#操作记录与版本历史" data-toc-id="操作记录与版本历史"> 操作记录与版本历史 </a><a class="toc-link" href="#65-兼容页面说明" data-toc-id="65-兼容页面说明"> 6.5 兼容页面说明 </a><a class="toc-link" href="#66-常见问题" data-toc-id="66-常见问题"> 6.6 常见问题 </a> </nav> </aside> <script type="module">const c=[...document.querySelectorAll(".toc-link")];if(c.length>0){const i=new Map(c.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=[...document.querySelectorAll(".prose h2[id], .prose h3[id]")].filter(e=>i.has(e.id)),s=e=>{c.forEach(o=>{const n=decodeURIComponent(o.hash.slice(1))===e;o.classList.toggle("is-active",n),n?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})};if(t.length>0){s(t[0].id);const e=()=>{const d=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?t[t.length-1]:t.reduce((l,r)=>r.getBoundingClientRect().top<=120?r:l,t[0]);s(d.id)};e();const o=new IntersectionObserver(e,{rootMargin:"-100px 0px -68% 0px",threshold:[0,1]});t.forEach(n=>o.observe(n)),window.addEventListener("scroll",e,{passive:!0})}}</script> </div> </div>  </main> <footer class="site-footer wrap"> <span>© 2026 Boyang Wang · SparkOps Agent</span> <span> <a href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">GitHub</a>
+·
+<a href="/SparkOpsDoc/">手册首页</a> </span> </footer> <script type="module">const t="#0d1422",o="#f5f7fb",c=document.querySelector("#theme-toggle");c?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("sparkops-theme",e?"dark":"light"),document.querySelector("#theme-color")?.setAttribute("content",e?t:o)});</script></body></html>

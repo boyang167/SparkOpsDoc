@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="智能体生命周期、新建配置、对话调试与知识库检索。"><meta id="theme-color" name="theme-color" content="#f5f7fb"><script>
+      {
+        const LIGHT = '#f5f7fb';
+        const DARK = '#0d1422';
+        const initial = localStorage.getItem('sparkops-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', initial === 'dark');
+        document.querySelector('#theme-color')?.setAttribute('content', initial === 'dark' ? DARK : LIGHT);
+      }
+    </script><title>智能体与知识库 · SparkOps Agent 手册</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/SparkOpsDoc/_astro/_slug_.Dpv8rF1B.css"></head> <body> <header class="site-header"> <div class="wrap site-header__inner"> <a class="brand" href="/SparkOpsDoc/"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-text"> <span class="brand-name">SparkOps Agent</span> <span class="brand-sub">User Guide</span> </span> </a> <div class="header-actions"> <a class="header-link header-link--hide-sm" href="/SparkOpsDoc/#chapters">章节目录</a> <a class="header-link header-link--hide-sm" href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">
+源码仓库 ↗
+</a> <button type="button" class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"></path> <circle cx="12" cy="12" r="3.6"></circle> </svg> </button> </div> </div> </header> <main>  <div class="doc-shell wrap"> <div class="doc-layout"> <nav class="doc-sidebar" aria-label="章节目录"> <div class="doc-sidebar__toggle"> <input type="checkbox" id="doc-nav-toggle" class="doc-sidebar__toggle-input"> <label class="doc-sidebar__toggle-label" for="doc-nav-toggle"> <span>章节目录</span> <span class="doc-sidebar__toggle-current"> 05 · 智能体与知识库 </span> <span class="doc-sidebar__toggle-icon" aria-hidden="true"></span> </label> </div> <p class="doc-sidebar__title">全部章节</p> <ul class="doc-nav"> <li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/01-overview/"> <span class="doc-nav__num">01</span> <span>平台概览</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-nav__num">02</span> <span>快速开始</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-nav__num">03</span> <span>工作台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-nav__num">04</span> <span>项目</span> </a> </li><li> <a class="doc-nav__link is-active" href="/SparkOpsDoc/guide/05-agents-knowledge/" aria-current="page"> <span class="doc-nav__num">05</span> <span>智能体与知识库</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-nav__num">06</span> <span>产品、迭代与发布计划</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-nav__num">07</span> <span>交付与运行</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-nav__num">08</span> <span>Kubernetes 插件</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-nav__num">09</span> <span>文件中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-nav__num">10</span> <span>配置与集成</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/11-observability/"> <span class="doc-nav__num">11</span> <span>观测与通知</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-nav__num">12</span> <span>管理控制台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/13-platform-ops/"> <span class="doc-nav__num">13</span> <span>平台运营中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-nav__num">14</span> <span>常见问题</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/15-glossary/"> <span class="doc-nav__num">15</span> <span>术语表</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/16-appendix/"> <span class="doc-nav__num">16</span> <span>附录</span> </a> </li> </ul> </nav> <article class="doc-main"> <nav class="doc-breadcrumb" aria-label="面包屑"> <a href="/SparkOpsDoc/">手册</a> <span aria-hidden="true">/</span> <span>第 05 章</span> </nav> <header class="doc-head"> <p class="eyebrow"> Chapter 05 </p> <h1>05. 智能体与知识库</h1> <p>智能体生命周期、新建配置、对话调试与知识库检索。</p> </header> <div class="prose"><h2 id="51-使用前提">5.1 使用前提</h2>
+<p>智能体属于具体项目。创建智能体前，先确认项目状态为 <code>active</code>；其他状态下不能创建智能体。</p>
+<p>智能体的基本使用流程：</p>
+<pre><code>新建 Agent → 新建版本（模型 + Prompt + 知识库）→ 发布 Agent → 对话
+</code></pre>
+<p>必须先发布才能对话。未发布时输入框禁用，并提示「该 Agent 尚未发布，请先点击「发布 Agent」后再开始对话。」</p>
+<h2 id="52-新建与配置智能体">5.2 新建与配置智能体</h2>
+<p>入口：项目导航「智能体」（<code>/projects/&lt;项目ID&gt;/agents</code>）。</p>
+<p>尚未创建智能体时，列表显示空状态：</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-agent-empty-state.png" alt="test-repo 智能体空状态"></figure>
+<p>新建表单标题为「新建 Agent」，包含：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>名称</td>
+<td>是</td>
+<td>Agent 名称</td>
+</tr>
+<tr>
+<td>模型</td>
+<td>是</td>
+<td>从下拉列表选择模型</td>
+</tr>
+<tr>
+<td>System Prompt</td>
+<td>是</td>
+<td>默认 <code>You are a helpful assistant.</code></td>
+</tr>
+</tbody></table></div>
+<p>点击「创建」后进入详情页。列表卡片显示名称及状态：<code>draft</code> 表示草稿，<code>published</code> 表示已发布。</p>
+<p>详情页主要包括：</p>
+<ul>
+<li>头部：Agent 名称、版本、模型、状态和「发布 Agent」</li>
+<li>Agent 设置：编辑名称、归档 Agent</li>
+<li>版本配置：查看版本并新建版本</li>
+<li>对话：查看历史会话并调试</li>
+</ul>
+<p>归档后，智能体不再出现在列表中。</p>
+<h2 id="53-版本与知识库绑定">5.3 版本与知识库绑定</h2>
+<p>点击「新建版本」，配置以下内容：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模型</td>
+<td>是</td>
+<td>当前版本使用的模型</td>
+</tr>
+<tr>
+<td>绑定知识库（RAG）</td>
+<td>否</td>
+<td>可多选当前 Workspace 的知识库</td>
+</tr>
+<tr>
+<td>System Prompt</td>
+<td>是</td>
+<td>当前版本使用的提示词</td>
+</tr>
+</tbody></table></div>
+<p>没有知识库时，页面提示「当前 Workspace 暂无知识库，可在「知识库」菜单创建后绑定。」</p>
+<p>保存新版本后，如需让对话使用该版本，应再次点击「发布 Agent」。已发布的智能体也可以新建版本并重新发布。</p>
+<h2 id="54-对话">5.4 对话</h2>
+<ul>
+<li>左侧「对话历史」列出历史会话，右上角可「新对话」</li>
+<li>主区空态为「发送消息开始对话」</li>
+<li>输入框提示「输入消息...」</li>
+<li>回复会流式显示，生成时按钮显示「生成中...」</li>
+<li>请求失败时提示「发送失败」</li>
+</ul>
+<p>草稿状态不能对话；先检查智能体是否已发布。</p>
+<h2 id="55-知识库">5.5 知识库</h2>
+<p>地址：<code>/knowledge</code>（列表）与 <code>/knowledge/&lt;知识库ID&gt;</code>（详情）。</p>
+<p>列表页标题为「知识库」，右上角可「新建知识库」。新建时填写名称和描述，名称必填。知识库卡片显示名称、描述和状态。</p>
+<p>当前实机已创建「文档演示知识库」，详情页包含「文档」「新建文档」和「检索测试」：</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-knowledge-detail.png" alt="文档演示知识库详情"></figure>
+<h3 id="文档">文档</h3>
+<p>点击「新建文档」，填写：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>标题</td>
+<td>是</td>
+<td>文档标题</td>
+</tr>
+<tr>
+<td>内容</td>
+<td>否</td>
+<td>纯文本内容</td>
+</tr>
+</tbody></table></div>
+<p>已有文档可编辑或删除。没有文档时显示「暂无文档，点击「新建文档」添加。」</p>
+<h3 id="检索测试">检索测试</h3>
+<p>在「输入检索关键词」中输入关键词并点击「检索」。当前版本按关键词匹配文档标题和内容，每次最多返回 10 条；无结果时显示「未找到匹配文档」，请求失败时显示「检索失败」。</p>
+<p>当前知识库支持文本录入和关键词全文检索，不提供文件上传、文档切片或向量检索界面。归档文档不会出现在检索结果中。</p>
+<h2 id="56-常见问题">5.6 常见问题</h2>
+<p><strong>问：项目里无法创建智能体。</strong></p>
+<p>先确认项目状态为 <code>active</code>。未激活的项目不能创建智能体。</p>
+<p><strong>问：创建智能体时报 <code>agent_versions.knowledge_base_ids</code> 字段不存在。</strong></p>
+<p>这通常表示当前环境的数据库升级尚未完成，不是表单内容错误。请联系平台管理员完成与当前版本匹配的数据库迁移后再试，避免反复提交。</p>
+<p><strong>问：智能体创建后无法对话。</strong></p>
+<p>检查状态是否为 <code>published</code>。草稿状态只能编辑版本，不能对话。</p>
+<p><strong>问：知识库检索不到刚写的内容。</strong></p>
+<p>确认文档处于可用状态，且关键词出现在标题或正文中。当前检索是大小写不敏感的子串匹配，不是语义检索。</p>
+<p><strong>问：智能体回答里没有使用知识库内容。</strong></p>
+<p>确认当前版本已绑定知识库；绑定关系在「版本配置 → 新建版本」中设置，修改后需要重新发布。</p>
+<hr>
+</div> <nav class="doc-pager" aria-label="章节翻页"> <a class="doc-pager__link" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-pager__eyebrow">← 上一章</span> <span class="doc-pager__title">04. 项目</span> </a> <a class="doc-pager__link doc-pager__link--next" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-pager__eyebrow">下一章 →</span> <span class="doc-pager__title">06. 产品、迭代与发布计划</span> </a> </nav> </article> <aside class="doc-toc" aria-label="本页目录"> <p class="doc-toc__title">本页目录</p> <nav> <a class="toc-link" href="#51-使用前提" data-toc-id="51-使用前提"> 5.1 使用前提 </a><a class="toc-link" href="#52-新建与配置智能体" data-toc-id="52-新建与配置智能体"> 5.2 新建与配置智能体 </a><a class="toc-link" href="#53-版本与知识库绑定" data-toc-id="53-版本与知识库绑定"> 5.3 版本与知识库绑定 </a><a class="toc-link" href="#54-对话" data-toc-id="54-对话"> 5.4 对话 </a><a class="toc-link" href="#55-知识库" data-toc-id="55-知识库"> 5.5 知识库 </a><a class="toc-link toc-link--3" href="#文档" data-toc-id="文档"> 文档 </a><a class="toc-link toc-link--3" href="#检索测试" data-toc-id="检索测试"> 检索测试 </a><a class="toc-link" href="#56-常见问题" data-toc-id="56-常见问题"> 5.6 常见问题 </a> </nav> </aside> <script type="module">const c=[...document.querySelectorAll(".toc-link")];if(c.length>0){const i=new Map(c.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=[...document.querySelectorAll(".prose h2[id], .prose h3[id]")].filter(e=>i.has(e.id)),s=e=>{c.forEach(o=>{const n=decodeURIComponent(o.hash.slice(1))===e;o.classList.toggle("is-active",n),n?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})};if(t.length>0){s(t[0].id);const e=()=>{const d=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?t[t.length-1]:t.reduce((l,r)=>r.getBoundingClientRect().top<=120?r:l,t[0]);s(d.id)};e();const o=new IntersectionObserver(e,{rootMargin:"-100px 0px -68% 0px",threshold:[0,1]});t.forEach(n=>o.observe(n)),window.addEventListener("scroll",e,{passive:!0})}}</script> </div> </div>  </main> <footer class="site-footer wrap"> <span>© 2026 Boyang Wang · SparkOps Agent</span> <span> <a href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">GitHub</a>
+·
+<a href="/SparkOpsDoc/">手册首页</a> </span> </footer> <script type="module">const t="#0d1422",o="#f5f7fb",c=document.querySelector("#theme-toggle");c?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("sparkops-theme",e?"dark":"light"),document.querySelector("#theme-color")?.setAttribute("content",e?t:o)});</script></body></html>

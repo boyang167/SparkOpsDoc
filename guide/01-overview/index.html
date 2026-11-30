@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="从平台能力、控制台边界到角色权限与工作区状态，快速建立完整认知。"><meta id="theme-color" name="theme-color" content="#f5f7fb"><script>
+      {
+        const LIGHT = '#f5f7fb';
+        const DARK = '#0d1422';
+        const initial = localStorage.getItem('sparkops-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', initial === 'dark');
+        document.querySelector('#theme-color')?.setAttribute('content', initial === 'dark' ? DARK : LIGHT);
+      }
+    </script><title>平台概览 · SparkOps Agent 手册</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/SparkOpsDoc/_astro/_slug_.Dpv8rF1B.css"></head> <body> <header class="site-header"> <div class="wrap site-header__inner"> <a class="brand" href="/SparkOpsDoc/"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-text"> <span class="brand-name">SparkOps Agent</span> <span class="brand-sub">User Guide</span> </span> </a> <div class="header-actions"> <a class="header-link header-link--hide-sm" href="/SparkOpsDoc/#chapters">章节目录</a> <a class="header-link header-link--hide-sm" href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">
+源码仓库 ↗
+</a> <button type="button" class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"></path> <circle cx="12" cy="12" r="3.6"></circle> </svg> </button> </div> </div> </header> <main>  <div class="doc-shell wrap"> <div class="doc-layout"> <nav class="doc-sidebar" aria-label="章节目录"> <div class="doc-sidebar__toggle"> <input type="checkbox" id="doc-nav-toggle" class="doc-sidebar__toggle-input"> <label class="doc-sidebar__toggle-label" for="doc-nav-toggle"> <span>章节目录</span> <span class="doc-sidebar__toggle-current"> 01 · 平台概览 </span> <span class="doc-sidebar__toggle-icon" aria-hidden="true"></span> </label> </div> <p class="doc-sidebar__title">全部章节</p> <ul class="doc-nav"> <li> <a class="doc-nav__link is-active" href="/SparkOpsDoc/guide/01-overview/" aria-current="page"> <span class="doc-nav__num">01</span> <span>平台概览</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-nav__num">02</span> <span>快速开始</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-nav__num">03</span> <span>工作台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-nav__num">04</span> <span>项目</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-nav__num">05</span> <span>智能体与知识库</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-nav__num">06</span> <span>产品、迭代与发布计划</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-nav__num">07</span> <span>交付与运行</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-nav__num">08</span> <span>Kubernetes 插件</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-nav__num">09</span> <span>文件中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-nav__num">10</span> <span>配置与集成</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/11-observability/"> <span class="doc-nav__num">11</span> <span>观测与通知</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-nav__num">12</span> <span>管理控制台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/13-platform-ops/"> <span class="doc-nav__num">13</span> <span>平台运营中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-nav__num">14</span> <span>常见问题</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/15-glossary/"> <span class="doc-nav__num">15</span> <span>术语表</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/16-appendix/"> <span class="doc-nav__num">16</span> <span>附录</span> </a> </li> </ul> </nav> <article class="doc-main"> <nav class="doc-breadcrumb" aria-label="面包屑"> <a href="/SparkOpsDoc/">手册</a> <span aria-hidden="true">/</span> <span>第 01 章</span> </nav> <header class="doc-head"> <p class="eyebrow"> Chapter 01 </p> <h1>01. 平台概览</h1> <p>从平台能力、控制台边界到角色权限与工作区状态，快速建立完整认知。</p> </header> <div class="prose"><p>本章用于建立全局认知。读完后，你应该能够判断：<strong>平台能做什么、当前任务该去哪个控制台、为什么某个菜单不可见，以及工作区是否可写。</strong></p>
+<blockquote>
+<p>建议第一次使用 SparkOps Agent 的成员完整阅读；已经熟悉业务控制台的管理员，可重点查看 1.2～1.5 节。</p>
+</blockquote>
+<h2 id="11-认识-SparkOps-Agent">1.1 认识 SparkOps Agent</h2>
+<p>SparkOps Agent 是一个<strong>多租户 Agent 控制面</strong>。它不只是对话工具，而是把研发资产、交付运行和平台治理放进同一套组织与工作区体系中。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>能力分组</th>
+<th>能力</th>
+<th>解决的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>研发资产</td>
+<td>项目</td>
+<td>管理可构建、可部署的服务单元，并绑定 Git 仓库、模板、集群与密钥</td>
+</tr>
+<tr>
+<td>研发资产</td>
+<td>智能体</td>
+<td>配置模型、Prompt 与知识库，形成可发布的对话应用</td>
+</tr>
+<tr>
+<td>研发资产</td>
+<td>知识库</td>
+<td>管理文档集合和全文检索内容，供智能体引用</td>
+</tr>
+<tr>
+<td>研发资产</td>
+<td>产品</td>
+<td>组合多个项目，统一管理环境、迭代、发布计划与版本</td>
+</tr>
+<tr>
+<td>交付运行</td>
+<td>交付</td>
+<td>完成构建、部署、回滚和跨集群同步</td>
+</tr>
+<tr>
+<td>交付运行</td>
+<td>运行</td>
+<td>查看 Kubernetes 工作负载，并进入 Pod 日志与终端</td>
+</tr>
+<tr>
+<td>平台能力</td>
+<td>文件中心</td>
+<td>提供文件浏览、传输、回收站、共享与审计能力</td>
+</tr>
+<tr>
+<td>平台能力</td>
+<td>集成</td>
+<td>通过 REST/OpenAPI、MCP 和 Webhook 连接外部系统</td>
+</tr>
+</tbody></table></div>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-workbench-overview.png" alt="业务控制台工作台总览"></figure>
+<p><em>工作台汇总项目、可发布项、进行中的迭代和发布计划；左侧导航会根据当前工作区已开通的功能自动变化。</em></p>
+<blockquote>
+<p>本章只解释平台边界与入口。项目、智能体、交付、Kubernetes 和文件中心的具体操作，请继续阅读对应章节。</p>
+</blockquote>
+<h2 id="12-选择正确的控制台">1.2 选择正确的控制台</h2>
+<p>同一套账号最多可以进入<strong>三个控制台</strong>。控制台不是三套独立系统，而是同一平台面向不同职责提供的操作界面；实际可见范围由账号身份和当前工作区权限共同决定。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>控制台</th>
+<th>地址前缀</th>
+<th>适用成员</th>
+<th>主要职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>业务控制台</td>
+<td><code>/dashboard</code>、<code>/projects</code>…</td>
+<td>所有已登录成员</td>
+<td>项目、产品、发布、运行、知识库与文件等日常工作</td>
+</tr>
+<tr>
+<td>管理控制台</td>
+<td><code>/admin/*</code></td>
+<td>超级管理员，或拥有 <code>governance:admin</code> 的工作区成员</td>
+<td>成员、角色、菜单策略、接口策略、数据策略与操作日志</td>
+</tr>
+<tr>
+<td>平台运营中心</td>
+<td><code>/platform/*</code></td>
+<td>仅超级管理员</td>
+<td>全平台账号与组织、集群接入、插件、SSO、许可证和平台配置</td>
+</tr>
+</tbody></table></div>
+<h3 id="如何快速判断">如何快速判断</h3>
+<ul>
+<li>要创建项目、发布版本或查看运行状态：进入<strong>业务控制台</strong>。</li>
+<li>要调整当前工作区的成员、角色或权限策略：进入<strong>管理控制台</strong>。</li>
+<li>要接入集群、启停平台模块或管理全平台配置：进入<strong>平台运营中心</strong>。</li>
+</ul>
+<h3 id="切换控制台">切换控制台</h3>
+<ol>
+<li>点击顶栏右侧头像，进入 <strong>个人设置</strong>（<code>/settings/profile</code>）。</li>
+<li>在「控制台」分组中选择目标控制台。</li>
+<li>如果账号只有一个控制台的访问权，该分组不会出现。</li>
+</ol>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-console-switcher.png" alt="个人设置中的控制台切换入口"></figure>
+<p><em>「控制台」分组只会显示当前账号有权进入的入口；图中账号可在业务控制台、管理控制台和平台运营中心之间切换。</em></p>
+<blockquote>
+<p><strong>访问边界</strong></p>
+<ul>
+<li>无权访问 <code>/admin/*</code> 或 <code>/platform/*</code> 时，页面会返回工作台。</li>
+<li>有页面权限但工作区未开通对应模块时，会进入「模块暂不可用」页。</li>
+<li>菜单不可见时，先确认控制台是否正确，再检查角色权限和功能模块。</li>
+</ul>
+</blockquote>
+<h2 id="13-理解角色与权限">1.3 理解角色与权限</h2>
+<p>SparkOps Agent 同时存在<strong>工作区角色</strong>和<strong>组织角色</strong>。前者控制项目、Agent、密钥等业务操作；后者控制组织成员和工作区创建等组织级操作，两者不要混用。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>角色范围</th>
+<th>生效位置</th>
+<th>主要控制内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>工作区角色</td>
+<td>当前工作区</td>
+<td>项目、Agent、密钥、审批、运维与治理权限</td>
+</tr>
+<tr>
+<td>组织角色</td>
+<td>当前组织</td>
+<td>组织读取、成员管理、创建工作区与 Owner 转让</td>
+</tr>
+</tbody></table></div>
+<h3 id="工作区角色">工作区角色</h3>
+<p>平台预置 <strong>5 个系统角色</strong>，这些角色不可删除、不可改名：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>中文</th>
+<th>典型权限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>admin</code></td>
+<td>管理员</td>
+<td>项目全流程、密钥管理、Agent 读写发布、治理管理</td>
+</tr>
+<tr>
+<td><code>developer</code></td>
+<td>研发</td>
+<td>项目创建、编辑、提交审核，Agent 查看与文件读写</td>
+</tr>
+<tr>
+<td><code>reviewer</code></td>
+<td>审核员</td>
+<td>项目查看与审批</td>
+</tr>
+<tr>
+<td><code>operator</code></td>
+<td>运维</td>
+<td>项目查看与运维操作，例如发布、回滚和伸缩</td>
+</tr>
+<tr>
+<td><code>viewer</code></td>
+<td>只读</td>
+<td>项目查看</td>
+</tr>
+</tbody></table></div>
+<p>进入 <strong>管理控制台 → 用户与访问 → 角色管理</strong>，可以查看系统角色、复制角色或创建自定义角色。角色编辑器提供 12 项功能权限，分为：</p>
+<ul>
+<li><strong>项目</strong>：查看、创建/编辑、提交审核、审批、运维操作；</li>
+<li><strong>密钥</strong>：查看、管理；</li>
+<li><strong>Agent</strong>：查看、创建/编辑、发布；</li>
+<li><strong>其他</strong>：对话使用、治理 RBAC 管理。</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-admin-roles-current.png" alt="管理控制台的角色管理页面"></figure>
+<p><em>角色管理页集中展示角色类型、功能权限和可执行操作；标记为“系统”的角色用于平台默认权限基线。</em></p>
+<h3 id="组织角色">组织角色</h3>
+<p>组织层包含 <strong>3 个组织角色</strong>，它们会影响组织管理弹窗中可见的页签和操作：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>组织角色</th>
+<th>中文</th>
+<th>能力</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>owner</code></td>
+<td>所有者</td>
+<td>组织读、成员管理、创建工作区、组织文件管理、转让 Owner</td>
+</tr>
+<tr>
+<td><code>admin</code></td>
+<td>管理员</td>
+<td>组织读、成员管理、创建工作区</td>
+</tr>
+<tr>
+<td><code>member</code></td>
+<td>成员</td>
+<td>组织读</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>权限例外</strong></p>
+<p>文件中心与存储相关权限（<code>file:*</code>、<code>storage:*</code>、<code>lifecycle:admin</code>）不在角色编辑器的勾选项中，而是由平台按角色默认授予。文件中心提示无权访问时，请联系工作区管理员核对角色。</p>
+</blockquote>
+<h2 id="14-检查工作区功能">1.4 检查工作区功能</h2>
+<p>角色决定“你能不能操作”，功能模块决定“当前工作区有没有这项能力”。侧边栏会根据已开通模块自动裁剪，共有 <strong>7 个功能模块</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>功能模块</th>
+<th>开启后提供</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智能体 / 项目</td>
+<td>项目、模板中心及对应侧边栏入口</td>
+</tr>
+<tr>
+<td>知识库</td>
+<td>知识库页面和 Agent 的知识库绑定</td>
+</tr>
+<tr>
+<td>持续交付</td>
+<td>产品、发布计划、工作流和密钥管理</td>
+</tr>
+<tr>
+<td>文件系统</td>
+<td>文件中心的数据面、控制面和治理面</td>
+</tr>
+<tr>
+<td>Kubernetes 运行</td>
+<td>运行实例、定时构建和 Kubernetes 入口</td>
+</tr>
+<tr>
+<td>可观测性</td>
+<td>监控概览、日志查询和相关观测入口</td>
+</tr>
+<tr>
+<td>MCP 集成</td>
+<td>MCP 与其他外部集成入口</td>
+</tr>
+</tbody></table></div>
+<p>平台管理员可在 <strong>平台运营中心 → 平台配置 → 功能模块</strong> 中调整全局默认值，并在「工作区覆盖」中为特定工作区单独设置。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-platform-config.png" alt="平台配置中的七个功能模块开关"></figure>
+<p><em>平台配置页显示七个模块的当前状态；修改后需点击“保存模块配置”使设置生效。</em></p>
+<p>模块未开通时，直接访问相关地址会进入「访问受限 / <code>&lt;模块名&gt;</code> 暂不可用」页。可执行的操作取决于身份：</p>
+<ul>
+<li>所有成员都可以选择 <code>返回工作台</code>；</li>
+<li>超级管理员可以选择 <code>打开平台配置</code>；</li>
+<li>Kubernetes 运行模块还会向超级管理员提供 <code>管理集群</code>。</li>
+</ul>
+<blockquote>
+<p>Kubernetes 运行模块在工作区尚未接入集群时默认关闭；完成集群接入后会自动启用。</p>
+</blockquote>
+<h2 id="15-识别只读工作区">1.5 识别只读工作区</h2>
+<p>组织或工作区可被设置为只读，通常用于归档或审计。只读状态作用于整个空间，不等同于单个成员缺少某项权限。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>识别位置</th>
+<th>页面表现</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>侧栏工作区切换器</td>
+<td>工作区置灰，并带有「（仅查看）」后缀</td>
+<td>当前空间不能切换为可写上下文</td>
+</tr>
+<tr>
+<td>组织与工作区页面</td>
+<td>显示「仅查看」徽章，成员和切换等操作按钮被隐藏</td>
+<td>组织或工作区已被平台设为只读</td>
+</tr>
+<tr>
+<td>工作台「业务空间」</td>
+<td>对应工作区按钮禁用</td>
+<td>无法从工作台进入该空间执行写操作</td>
+</tr>
+</tbody></table></div>
+<p>遇到无法操作时，可按以下顺序判断：</p>
+<ol>
+<li><strong>看到「仅查看」徽章或后缀</strong>：这是只读状态，请切换到可写工作区。</li>
+<li><strong>页面存在但按钮不可用或提示无权</strong>：检查当前成员的工作区角色。</li>
+<li><strong>菜单和页面整体不存在</strong>：检查功能模块是否开通。</li>
+</ol>
+<p>如果确实需要修改归档空间，请联系组织 Owner 或平台管理员解除只读状态；不要通过提升普通成员权限绕过只读限制。</p>
+<hr>
+</div> <nav class="doc-pager" aria-label="章节翻页"> <a class="doc-pager__link" href="/SparkOpsDoc/guide/00-preface/"> <span class="doc-pager__eyebrow">← 上一章</span> <span class="doc-pager__title">前言</span> </a> <a class="doc-pager__link doc-pager__link--next" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-pager__eyebrow">下一章 →</span> <span class="doc-pager__title">02. 快速开始</span> </a> </nav> </article> <aside class="doc-toc" aria-label="本页目录"> <p class="doc-toc__title">本页目录</p> <nav> <a class="toc-link" href="#11-认识-SparkOps-Agent" data-toc-id="11-认识-SparkOps-Agent"> 1.1 认识 SparkOps Agent </a><a class="toc-link" href="#12-选择正确的控制台" data-toc-id="12-选择正确的控制台"> 1.2 选择正确的控制台 </a><a class="toc-link toc-link--3" href="#如何快速判断" data-toc-id="如何快速判断"> 如何快速判断 </a><a class="toc-link toc-link--3" href="#切换控制台" data-toc-id="切换控制台"> 切换控制台 </a><a class="toc-link" href="#13-理解角色与权限" data-toc-id="13-理解角色与权限"> 1.3 理解角色与权限 </a><a class="toc-link toc-link--3" href="#工作区角色" data-toc-id="工作区角色"> 工作区角色 </a><a class="toc-link toc-link--3" href="#组织角色" data-toc-id="组织角色"> 组织角色 </a><a class="toc-link" href="#14-检查工作区功能" data-toc-id="14-检查工作区功能"> 1.4 检查工作区功能 </a><a class="toc-link" href="#15-识别只读工作区" data-toc-id="15-识别只读工作区"> 1.5 识别只读工作区 </a> </nav> </aside> <script type="module">const c=[...document.querySelectorAll(".toc-link")];if(c.length>0){const i=new Map(c.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=[...document.querySelectorAll(".prose h2[id], .prose h3[id]")].filter(e=>i.has(e.id)),s=e=>{c.forEach(o=>{const n=decodeURIComponent(o.hash.slice(1))===e;o.classList.toggle("is-active",n),n?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})};if(t.length>0){s(t[0].id);const e=()=>{const d=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?t[t.length-1]:t.reduce((l,r)=>r.getBoundingClientRect().top<=120?r:l,t[0]);s(d.id)};e();const o=new IntersectionObserver(e,{rootMargin:"-100px 0px -68% 0px",threshold:[0,1]});t.forEach(n=>o.observe(n)),window.addEventListener("scroll",e,{passive:!0})}}</script> </div> </div>  </main> <footer class="site-footer wrap"> <span>© 2026 Boyang Wang · SparkOps Agent</span> <span> <a href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">GitHub</a>
+·
+<a href="/SparkOpsDoc/">手册首页</a> </span> </footer> <script type="module">const t="#0d1422",o="#f5f7fb",c=document.querySelector("#theme-toggle");c?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("sparkops-theme",e?"dark":"light"),document.querySelector("#theme-color")?.setAttribute("content",e?t:o)});</script></body></html>

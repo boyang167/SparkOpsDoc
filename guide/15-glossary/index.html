@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="平台术语与概念速查。"><meta id="theme-color" name="theme-color" content="#f5f7fb"><script>
+      {
+        const LIGHT = '#f5f7fb';
+        const DARK = '#0d1422';
+        const initial = localStorage.getItem('sparkops-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', initial === 'dark');
+        document.querySelector('#theme-color')?.setAttribute('content', initial === 'dark' ? DARK : LIGHT);
+      }
+    </script><title>术语表 · SparkOps Agent 手册</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/SparkOpsDoc/_astro/_slug_.Dpv8rF1B.css"></head> <body> <header class="site-header"> <div class="wrap site-header__inner"> <a class="brand" href="/SparkOpsDoc/"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-text"> <span class="brand-name">SparkOps Agent</span> <span class="brand-sub">User Guide</span> </span> </a> <div class="header-actions"> <a class="header-link header-link--hide-sm" href="/SparkOpsDoc/#chapters">章节目录</a> <a class="header-link header-link--hide-sm" href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">
+源码仓库 ↗
+</a> <button type="button" class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"></path> <circle cx="12" cy="12" r="3.6"></circle> </svg> </button> </div> </div> </header> <main>  <div class="doc-shell wrap"> <div class="doc-layout doc-layout--solo"> <nav class="doc-sidebar" aria-label="章节目录"> <div class="doc-sidebar__toggle"> <input type="checkbox" id="doc-nav-toggle" class="doc-sidebar__toggle-input"> <label class="doc-sidebar__toggle-label" for="doc-nav-toggle"> <span>章节目录</span> <span class="doc-sidebar__toggle-current"> 15 · 术语表 </span> <span class="doc-sidebar__toggle-icon" aria-hidden="true"></span> </label> </div> <p class="doc-sidebar__title">全部章节</p> <ul class="doc-nav"> <li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/01-overview/"> <span class="doc-nav__num">01</span> <span>平台概览</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-nav__num">02</span> <span>快速开始</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-nav__num">03</span> <span>工作台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-nav__num">04</span> <span>项目</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-nav__num">05</span> <span>智能体与知识库</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-nav__num">06</span> <span>产品、迭代与发布计划</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-nav__num">07</span> <span>交付与运行</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-nav__num">08</span> <span>Kubernetes 插件</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-nav__num">09</span> <span>文件中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-nav__num">10</span> <span>配置与集成</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/11-observability/"> <span class="doc-nav__num">11</span> <span>观测与通知</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-nav__num">12</span> <span>管理控制台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/13-platform-ops/"> <span class="doc-nav__num">13</span> <span>平台运营中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-nav__num">14</span> <span>常见问题</span> </a> </li><li> <a class="doc-nav__link is-active" href="/SparkOpsDoc/guide/15-glossary/" aria-current="page"> <span class="doc-nav__num">15</span> <span>术语表</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/16-appendix/"> <span class="doc-nav__num">16</span> <span>附录</span> </a> </li> </ul> </nav> <article class="doc-main"> <nav class="doc-breadcrumb" aria-label="面包屑"> <a href="/SparkOpsDoc/">手册</a> <span aria-hidden="true">/</span> <span>第 15 章</span> </nav> <header class="doc-head"> <p class="eyebrow"> Chapter 15 </p> <h1>15. 术语表</h1> <p>平台术语与概念速查。</p> </header> <div class="prose"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>组织（Organization）</td>
+<td>租户顶层容器，隔离成员、计费与资源边界</td>
+</tr>
+<tr>
+<td>工作区（Workspace）</td>
+<td>组织内的协作与资源边界；项目、产品、集群授权都挂在它下面</td>
+</tr>
+<tr>
+<td>项目（Project）</td>
+<td>一个可构建可部署的服务单元</td>
+</tr>
+<tr>
+<td>产品（Product）</td>
+<td>多个项目 + 环境 + 迭代 + 发布计划的组合</td>
+</tr>
+<tr>
+<td>环境（Environment）</td>
+<td>产品在某集群某命名空间的运行面，类型分开发/测试/预发/生产</td>
+</tr>
+<tr>
+<td>迭代（Sprint）</td>
+<td>一次交付周期，含看板列与工作项</td>
+</tr>
+<tr>
+<td>工作项（Work Item）</td>
+<td>迭代中的一条需求/任务/缺陷等</td>
+</tr>
+<tr>
+<td>发布计划（Release Plan）</td>
+<td>一次上线的编排：发布窗口、审批、发布项序列</td>
+</tr>
+<tr>
+<td>发布项（Job）</td>
+<td>发布计划中的一步，类型为检查项或工作流</td>
+</tr>
+<tr>
+<td>工作流（Workflow）</td>
+<td>可视化的阶段 + 任务编排，可构建、部署、同步、审批、通知</td>
+</tr>
+<tr>
+<td>交付版本（Version）</td>
+<td>工作流运行成功时从构建产物生成的版本快照</td>
+</tr>
+<tr>
+<td>模板（Template）</td>
+<td>生成 Service / Deployment / Jenkinsfile 等清单的内容模板</td>
+</tr>
+<tr>
+<td>密钥（Secret）</td>
+<td>外部系统的连接与认证配置，如 GitLab、Jenkins、Harbor</td>
+</tr>
+<tr>
+<td>构建集群</td>
+<td>工作区授权集群中的第一个，负责构建与首次部署</td>
+</tr>
+<tr>
+<td>同步集群</td>
+<td>构建集群之外的目标集群，接收同一镜像的同步</td>
+</tr>
+<tr>
+<td>文件空间</td>
+<td>文件归属范围：我的文件 / 工作区文件 / 租户文件 / 与我共享</td>
+</tr>
+<tr>
+<td>存储池（Storage Pool）</td>
+<td>多个 Provider 的组合，成员角色有 PRIMARY / REPLICA / ARCHIVE / DRAINING</td>
+</tr>
+<tr>
+<td>作用域绑定（Binding）</td>
+<td>把存储池挂载到租户、工作区、项目或用户</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>Model Context Protocol，AI 客户端调用平台能力的协议</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div> <nav class="doc-pager" aria-label="章节翻页"> <a class="doc-pager__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-pager__eyebrow">← 上一章</span> <span class="doc-pager__title">14. 常见问题</span> </a> <a class="doc-pager__link doc-pager__link--next" href="/SparkOpsDoc/guide/16-appendix/"> <span class="doc-pager__eyebrow">下一章 →</span> <span class="doc-pager__title">16. 附录</span> </a> </nav> </article>  </div> </div>  </main> <footer class="site-footer wrap"> <span>© 2026 Boyang Wang · SparkOps Agent</span> <span> <a href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">GitHub</a>
+·
+<a href="/SparkOpsDoc/">手册首页</a> </span> </footer> <script type="module">const t="#0d1422",o="#f5f7fb",c=document.querySelector("#theme-toggle");c?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("sparkops-theme",e?"dark":"light"),document.querySelector("#theme-color")?.setAttribute("content",e?t:o)});</script></body></html>

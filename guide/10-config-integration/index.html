@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="密钥管理、Webhook 触发构建与 MCP 集成（Cursor 等 AI 客户端）。"><meta id="theme-color" name="theme-color" content="#f5f7fb"><script>
+      {
+        const LIGHT = '#f5f7fb';
+        const DARK = '#0d1422';
+        const initial = localStorage.getItem('sparkops-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', initial === 'dark');
+        document.querySelector('#theme-color')?.setAttribute('content', initial === 'dark' ? DARK : LIGHT);
+      }
+    </script><title>配置与集成 · SparkOps Agent 手册</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/SparkOpsDoc/_astro/_slug_.Dpv8rF1B.css"></head> <body> <header class="site-header"> <div class="wrap site-header__inner"> <a class="brand" href="/SparkOpsDoc/"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-text"> <span class="brand-name">SparkOps Agent</span> <span class="brand-sub">User Guide</span> </span> </a> <div class="header-actions"> <a class="header-link header-link--hide-sm" href="/SparkOpsDoc/#chapters">章节目录</a> <a class="header-link header-link--hide-sm" href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">
+源码仓库 ↗
+</a> <button type="button" class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"></path> <circle cx="12" cy="12" r="3.6"></circle> </svg> </button> </div> </div> </header> <main>  <div class="doc-shell wrap"> <div class="doc-layout"> <nav class="doc-sidebar" aria-label="章节目录"> <div class="doc-sidebar__toggle"> <input type="checkbox" id="doc-nav-toggle" class="doc-sidebar__toggle-input"> <label class="doc-sidebar__toggle-label" for="doc-nav-toggle"> <span>章节目录</span> <span class="doc-sidebar__toggle-current"> 10 · 配置与集成 </span> <span class="doc-sidebar__toggle-icon" aria-hidden="true"></span> </label> </div> <p class="doc-sidebar__title">全部章节</p> <ul class="doc-nav"> <li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/01-overview/"> <span class="doc-nav__num">01</span> <span>平台概览</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-nav__num">02</span> <span>快速开始</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-nav__num">03</span> <span>工作台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-nav__num">04</span> <span>项目</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-nav__num">05</span> <span>智能体与知识库</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-nav__num">06</span> <span>产品、迭代与发布计划</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-nav__num">07</span> <span>交付与运行</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-nav__num">08</span> <span>Kubernetes 插件</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-nav__num">09</span> <span>文件中心</span> </a> </li><li> <a class="doc-nav__link is-active" href="/SparkOpsDoc/guide/10-config-integration/" aria-current="page"> <span class="doc-nav__num">10</span> <span>配置与集成</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/11-observability/"> <span class="doc-nav__num">11</span> <span>观测与通知</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-nav__num">12</span> <span>管理控制台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/13-platform-ops/"> <span class="doc-nav__num">13</span> <span>平台运营中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-nav__num">14</span> <span>常见问题</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/15-glossary/"> <span class="doc-nav__num">15</span> <span>术语表</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/16-appendix/"> <span class="doc-nav__num">16</span> <span>附录</span> </a> </li> </ul> </nav> <article class="doc-main"> <nav class="doc-breadcrumb" aria-label="面包屑"> <a href="/SparkOpsDoc/">手册</a> <span aria-hidden="true">/</span> <span>第 10 章</span> </nav> <header class="doc-head"> <p class="eyebrow"> Chapter 10 </p> <h1>10. 配置与集成</h1> <p>密钥管理、Webhook 触发构建与 MCP 集成（Cursor 等 AI 客户端）。</p> </header> <div class="prose"><p>配置与集成包括服务连接配置、外部 Webhook 和 MCP 客户端接入。涉及密钥或 Token 时，只记录配置方法，不要把真实值写入文档、代码仓库或截图。</p>
+<h2 id="91-服务连接配置管理">9.1 服务连接配置管理</h2>
+<p>地址：<code>/config/secrets</code>，页面实际标题为「服务连接配置管理」。</p>
+<p>这里统一管理 GitLab、GitHub、Jenkins、Harbor、Docker Registry、Kubernetes、Nexus、SonarQube、Prometheus、Grafana 等服务的连接和认证信息。可按配置名称、服务类型和状态筛选，也可创建、查看、编辑、测试或删除配置。</p>
+<p>列表会显示配置名称、服务类型、服务地址、用户名、状态、连接状态、默认、共享、创建者和创建时间。执行「测试」后，可根据连接状态判断配置是否可用；项目发布所需的 Git、Jenkins、镜像仓库和 SonarQube 密钥也从这里选择。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-secrets-redacted.png" alt="服务连接配置管理（敏感信息已脱敏）"></figure>
+<blockquote>
+<p>截图已经脱敏。文档中不要填写访问令牌、密码、私钥或其他真实凭据。</p>
+</blockquote>
+<h2 id="92-外部集成">9.2 外部集成</h2>
+<p>地址：<code>/config/webhooks</code>，页面标题为「外部集成」。该页面提供从 CI 系统触发 SparkOps 构建的 Webhook：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>方法</td>
+<td><code>POST</code></td>
+</tr>
+<tr>
+<td>路径</td>
+<td><code>/api/v1/public/builds/webhook</code></td>
+</tr>
+<tr>
+<td>请求头</td>
+<td><code>X-Webhook-Secret</code></td>
+</tr>
+<tr>
+<td>请求体</td>
+<td><code>project_id</code>、<code>branch</code>、<code>event</code></td>
+</tr>
+</tbody></table></div>
+<p>请求示意：</p>
+<pre><code class="language-http">POST /api/v1/public/builds/webhook
+X-Webhook-Secret: &lt;your-secret&gt;
+Content-Type: application/json
+
+{
+  &quot;project_id&quot;: &quot;&lt;project-id&gt;&quot;,
+  &quot;branch&quot;: &quot;main&quot;,
+  &quot;event&quot;: &quot;push&quot;
+}
+</code></pre>
+<p><code>X-Webhook-Secret</code> 需与服务端配置一致。事件通过消息队列异步触发构建；只有 <code>delivery.driver=jenkins</code> 时才会执行 Jenkins 构建。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-integration-webhook.png" alt="外部集成 Webhook"></figure>
+<h2 id="93-MCP-集成">9.3 MCP 集成</h2>
+<p>地址：<code>/config/mcp</code>，页面标题为「MCP 集成」，用于连接 Cursor、Claude Desktop 等 AI 客户端。</p>
+<p>实机 MCP 端点为：</p>
+<pre><code class="language-text">http://localhost:8080/api/v1/mcp
+</code></pre>
+<p>接入步骤：</p>
+<ol>
+<li>在 API Token 管理页创建 Token，并按需要选择成员、角色和有效期。</li>
+<li>Token 只在创建时完整显示，请立即妥善保存；关闭提示后不能再次查看。</li>
+<li>回到 MCP 集成页，将 Token 粘贴到 <code>API Token</code> 输入框。</li>
+<li>复制生成的 Cursor <code>mcp.json</code> 配置并保存到本机客户端。</li>
+</ol>
+<p>API Token 仅在本地用于生成客户端配置，不会上传。不要把 Token 写入文档、提交到代码仓库或发送到公开渠道；示例中只能使用占位符。</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;sparkops&quot;: {
+      &quot;url&quot;: &quot;http://localhost:8080/api/v1/mcp&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;token&gt;&quot;,
+        &quot;X-Workspace-Id&quot;: &quot;&lt;workspace-id&gt;&quot;
+      }
+    }
+  }
+}
+</code></pre>
+<p>当前页面显示可用 Tools 共 <strong>19 个</strong>。客户端不支持 URL 形式时，可参考页面中的 stdio 桥接说明。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-mcp-overview.png" alt="MCP 集成概览"></figure>
+<h2 id="94-常见问题">9.4 常见问题</h2>
+<p><strong>Webhook 返回 401。</strong></p>
+<p>检查 <code>X-Webhook-Secret</code> 是否与服务端配置一致，排查时不要输出完整密钥。</p>
+<p><strong>Webhook 已接收但 Jenkins 没有构建。</strong></p>
+<p>确认服务端已设置 <code>delivery.driver=jenkins</code>，并检查消息队列与 Jenkins 连接配置。</p>
+<p><strong>MCP 无法连接。</strong></p>
+<p>确认端点是 <code>http://localhost:8080/api/v1/mcp</code>，并检查 Token 是否有效、是否具备当前工作区权限。</p>
+<p><strong>Token 丢失。</strong></p>
+<p>Token 关闭创建提示后不能再次查看，应重新签发并替换本地配置。</p>
+<hr>
+</div> <nav class="doc-pager" aria-label="章节翻页"> <a class="doc-pager__link" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-pager__eyebrow">← 上一章</span> <span class="doc-pager__title">09. 文件中心</span> </a> <a class="doc-pager__link doc-pager__link--next" href="/SparkOpsDoc/guide/11-observability/"> <span class="doc-pager__eyebrow">下一章 →</span> <span class="doc-pager__title">11. 观测与通知</span> </a> </nav> </article> <aside class="doc-toc" aria-label="本页目录"> <p class="doc-toc__title">本页目录</p> <nav> <a class="toc-link" href="#91-服务连接配置管理" data-toc-id="91-服务连接配置管理"> 9.1 服务连接配置管理 </a><a class="toc-link" href="#92-外部集成" data-toc-id="92-外部集成"> 9.2 外部集成 </a><a class="toc-link" href="#93-MCP-集成" data-toc-id="93-MCP-集成"> 9.3 MCP 集成 </a><a class="toc-link" href="#94-常见问题" data-toc-id="94-常见问题"> 9.4 常见问题 </a> </nav> </aside> <script type="module">const c=[...document.querySelectorAll(".toc-link")];if(c.length>0){const i=new Map(c.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=[...document.querySelectorAll(".prose h2[id], .prose h3[id]")].filter(e=>i.has(e.id)),s=e=>{c.forEach(o=>{const n=decodeURIComponent(o.hash.slice(1))===e;o.classList.toggle("is-active",n),n?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})};if(t.length>0){s(t[0].id);const e=()=>{const d=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?t[t.length-1]:t.reduce((l,r)=>r.getBoundingClientRect().top<=120?r:l,t[0]);s(d.id)};e();const o=new IntersectionObserver(e,{rootMargin:"-100px 0px -68% 0px",threshold:[0,1]});t.forEach(n=>o.observe(n)),window.addEventListener("scroll",e,{passive:!0})}}</script> </div> </div>  </main> <footer class="site-footer wrap"> <span>© 2026 Boyang Wang · SparkOps Agent</span> <span> <a href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">GitHub</a>
+·
+<a href="/SparkOpsDoc/">手册首页</a> </span> </footer> <script type="module">const t="#0d1422",o="#f5f7fb",c=document.querySelector("#theme-toggle");c?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("sparkops-theme",e?"dark":"light"),document.querySelector("#theme-color")?.setAttribute("content",e?t:o)});</script></body></html>

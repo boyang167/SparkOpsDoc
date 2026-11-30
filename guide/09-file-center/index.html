@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="文件浏览、回收站、传输中心、统一检索与治理面。"><meta id="theme-color" name="theme-color" content="#f5f7fb"><script>
+      {
+        const LIGHT = '#f5f7fb';
+        const DARK = '#0d1422';
+        const initial = localStorage.getItem('sparkops-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', initial === 'dark');
+        document.querySelector('#theme-color')?.setAttribute('content', initial === 'dark' ? DARK : LIGHT);
+      }
+    </script><title>文件中心 · SparkOps Agent 手册</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/SparkOpsDoc/_astro/_slug_.Dpv8rF1B.css"></head> <body> <header class="site-header"> <div class="wrap site-header__inner"> <a class="brand" href="/SparkOpsDoc/"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-text"> <span class="brand-name">SparkOps Agent</span> <span class="brand-sub">User Guide</span> </span> </a> <div class="header-actions"> <a class="header-link header-link--hide-sm" href="/SparkOpsDoc/#chapters">章节目录</a> <a class="header-link header-link--hide-sm" href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">
+源码仓库 ↗
+</a> <button type="button" class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"></path> <circle cx="12" cy="12" r="3.6"></circle> </svg> </button> </div> </div> </header> <main>  <div class="doc-shell wrap"> <div class="doc-layout"> <nav class="doc-sidebar" aria-label="章节目录"> <div class="doc-sidebar__toggle"> <input type="checkbox" id="doc-nav-toggle" class="doc-sidebar__toggle-input"> <label class="doc-sidebar__toggle-label" for="doc-nav-toggle"> <span>章节目录</span> <span class="doc-sidebar__toggle-current"> 09 · 文件中心 </span> <span class="doc-sidebar__toggle-icon" aria-hidden="true"></span> </label> </div> <p class="doc-sidebar__title">全部章节</p> <ul class="doc-nav"> <li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/01-overview/"> <span class="doc-nav__num">01</span> <span>平台概览</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-nav__num">02</span> <span>快速开始</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-nav__num">03</span> <span>工作台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-nav__num">04</span> <span>项目</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-nav__num">05</span> <span>智能体与知识库</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-nav__num">06</span> <span>产品、迭代与发布计划</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-nav__num">07</span> <span>交付与运行</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-nav__num">08</span> <span>Kubernetes 插件</span> </a> </li><li> <a class="doc-nav__link is-active" href="/SparkOpsDoc/guide/09-file-center/" aria-current="page"> <span class="doc-nav__num">09</span> <span>文件中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-nav__num">10</span> <span>配置与集成</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/11-observability/"> <span class="doc-nav__num">11</span> <span>观测与通知</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-nav__num">12</span> <span>管理控制台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/13-platform-ops/"> <span class="doc-nav__num">13</span> <span>平台运营中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-nav__num">14</span> <span>常见问题</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/15-glossary/"> <span class="doc-nav__num">15</span> <span>术语表</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/16-appendix/"> <span class="doc-nav__num">16</span> <span>附录</span> </a> </li> </ul> </nav> <article class="doc-main"> <nav class="doc-breadcrumb" aria-label="面包屑"> <a href="/SparkOpsDoc/">手册</a> <span aria-hidden="true">/</span> <span>第 09 章</span> </nav> <header class="doc-head"> <p class="eyebrow"> Chapter 09 </p> <h1>09. 文件中心</h1> <p>文件浏览、回收站、传输中心、统一检索与治理面。</p> </header> <div class="prose"><h1 id="文件中心">文件中心</h1>
+<p>文件中心分为数据面、控制面和治理面。普通使用者主要在数据面管理文件；存储管理员使用控制面配置存储；合规管理员在治理面设置和检查治理规则。</p>
+<h2 id="81-数据面">8.1 数据面</h2>
+<p>数据面提供四个入口：</p>
+<ul>
+<li>文件浏览</li>
+<li>回收站</li>
+<li>传输中心</li>
+<li>统一检索</li>
+</ul>
+<p>文件浏览包含四种文件空间：</p>
+<ul>
+<li><strong>我的文件</strong>：个人文件。</li>
+<li><strong>工作区文件</strong>：当前工作区范围内的文件。</li>
+<li><strong>租户文件</strong>：当前租户范围内的文件。</li>
+<li><strong>与我共享</strong>：其他用户或空间共享给当前用户的文件。</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-files-data-current.png" alt="文件中心 · 数据面"></figure>
+<p>在有写权限的空间中，可以新建文件夹和上传文件。页面支持按文件名或路径搜索，并可在列表与网格视图之间切换。实际可见文件和可用操作由当前空间及账号权限决定。</p>
+<h3 id="文件浏览">文件浏览</h3>
+<ul>
+<li>使用文件空间页签切换数据范围。</li>
+<li>进入文件夹后，可继续浏览下级目录。</li>
+<li>文件或文件夹的行内菜单提供当前账号可执行的操作。</li>
+<li>「与我共享」用于查看别人共享给当前用户的内容，不代表文件所有权已转移。</li>
+</ul>
+<h3 id="回收站">回收站</h3>
+<p>回收站用于查看已移入回收站的文件和文件夹。可用操作以页面显示为准，包括恢复或彻底删除。不同文件空间的数据相互隔离，查找前先确认当前空间。</p>
+<h3 id="传输中心">传输中心</h3>
+<p>传输中心用于查看上传等传输任务的进度和结果。任务失败时，先阅读页面给出的失败原因，再决定重试或重新选择文件。</p>
+<h3 id="统一检索">统一检索</h3>
+<p>统一检索用于跨目录搜索当前账号有权读取的文件。检索结果受文件空间和访问权限限制，不会展示无权访问的数据。</p>
+<h2 id="82-控制面">8.2 控制面</h2>
+<p>控制面面向存储管理员，包含：</p>
+<ul>
+<li><strong>Storage Providers</strong></li>
+<li><strong>存储池</strong></li>
+<li><strong>作用域绑定</strong></li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-files-control.png" alt="文件中心 · 控制面"></figure>
+<h3 id="Storage-Providers">Storage Providers</h3>
+<p>Storage Providers 用于查看和配置存储提供方。页面卡片会显示 Provider 类型、端点、能力、健康状态和绑定情况；编辑、删除等操作是否可用，以当前 Provider 状态和账号权限为准。</p>
+<h3 id="存储池">存储池</h3>
+<p>存储池用于组合和管理 Provider。配置时应确认主存储及其他成员的角色，避免删除仍被存储池引用的 Provider。</p>
+<h3 id="作用域绑定">作用域绑定</h3>
+<p>作用域绑定用于把存储能力分配给租户、工作区、项目或用户等范围。修改绑定可能影响对应范围内的文件读写，应先核对作用域和优先级。</p>
+<h2 id="83-治理面">8.3 治理面</h2>
+<p>治理面包含：</p>
+<ul>
+<li>生命周期策略</li>
+<li>数据分类</li>
+<li>权限治理</li>
+<li>审计与合规</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-files-governance.png" alt="文件中心 · 治理面"></figure>
+<h3 id="生命周期策略">生命周期策略</h3>
+<p>生命周期策略用于按条件管理文件的保留、归档或清理流程。策略保存后由系统按规则评估，不应把保存动作理解为立即修改文件。</p>
+<p>截至 2026-11-30，实机页面的生命周期策略列表为空，指标显示策略总数、运行中和已停用均为 <code>0</code>，预计节省暂无数据。可通过「新建策略」开始配置。</p>
+<h3 id="数据分类">数据分类</h3>
+<p>数据分类用于查看或管理文件分类规则。分类结果及可用操作以页面实际配置和当前权限为准。</p>
+<h3 id="权限治理">权限治理</h3>
+<p>权限治理用于检查文件访问权限和相关治理事项。处理前应确认对象、授权范围和影响用户。</p>
+<h3 id="审计与合规">审计与合规</h3>
+<p>审计与合规用于查询文件相关操作记录，供问题追踪和合规核对使用。可查询范围受当前账号权限限制。</p>
+<h2 id="84-使用提示">8.4 使用提示</h2>
+<ul>
+<li>看不到文件或操作按钮时，先确认文件空间、当前工作区和账号权限。</li>
+<li>上传或传输失败时，以传输中心显示的任务状态和错误信息为准。</li>
+<li>调整 Provider、存储池或作用域绑定前，先确认是否被现有数据或范围使用。</li>
+<li>生命周期策略当前为空不代表系统已自动执行保留或清理规则；需要管理员按实际治理要求创建并启用策略。</li>
+</ul>
+</div> <nav class="doc-pager" aria-label="章节翻页"> <a class="doc-pager__link" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-pager__eyebrow">← 上一章</span> <span class="doc-pager__title">08. Kubernetes 插件</span> </a> <a class="doc-pager__link doc-pager__link--next" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-pager__eyebrow">下一章 →</span> <span class="doc-pager__title">10. 配置与集成</span> </a> </nav> </article> <aside class="doc-toc" aria-label="本页目录"> <p class="doc-toc__title">本页目录</p> <nav> <a class="toc-link" href="#81-数据面" data-toc-id="81-数据面"> 8.1 数据面 </a><a class="toc-link toc-link--3" href="#文件浏览" data-toc-id="文件浏览"> 文件浏览 </a><a class="toc-link toc-link--3" href="#回收站" data-toc-id="回收站"> 回收站 </a><a class="toc-link toc-link--3" href="#传输中心" data-toc-id="传输中心"> 传输中心 </a><a class="toc-link toc-link--3" href="#统一检索" data-toc-id="统一检索"> 统一检索 </a><a class="toc-link" href="#82-控制面" data-toc-id="82-控制面"> 8.2 控制面 </a><a class="toc-link toc-link--3" href="#Storage-Providers" data-toc-id="Storage-Providers"> Storage Providers </a><a class="toc-link toc-link--3" href="#存储池" data-toc-id="存储池"> 存储池 </a><a class="toc-link toc-link--3" href="#作用域绑定" data-toc-id="作用域绑定"> 作用域绑定 </a><a class="toc-link" href="#83-治理面" data-toc-id="83-治理面"> 8.3 治理面 </a><a class="toc-link toc-link--3" href="#生命周期策略" data-toc-id="生命周期策略"> 生命周期策略 </a><a class="toc-link toc-link--3" href="#数据分类" data-toc-id="数据分类"> 数据分类 </a><a class="toc-link toc-link--3" href="#权限治理" data-toc-id="权限治理"> 权限治理 </a><a class="toc-link toc-link--3" href="#审计与合规" data-toc-id="审计与合规"> 审计与合规 </a><a class="toc-link" href="#84-使用提示" data-toc-id="84-使用提示"> 8.4 使用提示 </a> </nav> </aside> <script type="module">const c=[...document.querySelectorAll(".toc-link")];if(c.length>0){const i=new Map(c.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=[...document.querySelectorAll(".prose h2[id], .prose h3[id]")].filter(e=>i.has(e.id)),s=e=>{c.forEach(o=>{const n=decodeURIComponent(o.hash.slice(1))===e;o.classList.toggle("is-active",n),n?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})};if(t.length>0){s(t[0].id);const e=()=>{const d=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?t[t.length-1]:t.reduce((l,r)=>r.getBoundingClientRect().top<=120?r:l,t[0]);s(d.id)};e();const o=new IntersectionObserver(e,{rootMargin:"-100px 0px -68% 0px",threshold:[0,1]});t.forEach(n=>o.observe(n)),window.addEventListener("scroll",e,{passive:!0})}}</script> </div> </div>  </main> <footer class="site-footer wrap"> <span>© 2026 Boyang Wang · SparkOps Agent</span> <span> <a href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">GitHub</a>
+·
+<a href="/SparkOpsDoc/">手册首页</a> </span> </footer> <script type="module">const t="#0d1422",o="#f5f7fb",c=document.querySelector("#theme-toggle");c?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("sparkops-theme",e?"dark":"light"),document.querySelector("#theme-color")?.setAttribute("content",e?t:o)});</script></body></html>

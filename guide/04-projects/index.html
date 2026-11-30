@@ -1,0 +1,623 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="按项目状态完成创建、审核、发布、运维与归档的全生命周期操作。"><meta id="theme-color" name="theme-color" content="#f5f7fb"><script>
+      {
+        const LIGHT = '#f5f7fb';
+        const DARK = '#0d1422';
+        const initial = localStorage.getItem('sparkops-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', initial === 'dark');
+        document.querySelector('#theme-color')?.setAttribute('content', initial === 'dark' ? DARK : LIGHT);
+      }
+    </script><title>项目 · SparkOps Agent 手册</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/SparkOpsDoc/_astro/_slug_.Dpv8rF1B.css"></head> <body> <header class="site-header"> <div class="wrap site-header__inner"> <a class="brand" href="/SparkOpsDoc/"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-text"> <span class="brand-name">SparkOps Agent</span> <span class="brand-sub">User Guide</span> </span> </a> <div class="header-actions"> <a class="header-link header-link--hide-sm" href="/SparkOpsDoc/#chapters">章节目录</a> <a class="header-link header-link--hide-sm" href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">
+源码仓库 ↗
+</a> <button type="button" class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"></path> <circle cx="12" cy="12" r="3.6"></circle> </svg> </button> </div> </div> </header> <main>  <div class="doc-shell wrap"> <div class="doc-layout"> <nav class="doc-sidebar" aria-label="章节目录"> <div class="doc-sidebar__toggle"> <input type="checkbox" id="doc-nav-toggle" class="doc-sidebar__toggle-input"> <label class="doc-sidebar__toggle-label" for="doc-nav-toggle"> <span>章节目录</span> <span class="doc-sidebar__toggle-current"> 04 · 项目 </span> <span class="doc-sidebar__toggle-icon" aria-hidden="true"></span> </label> </div> <p class="doc-sidebar__title">全部章节</p> <ul class="doc-nav"> <li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/01-overview/"> <span class="doc-nav__num">01</span> <span>平台概览</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-nav__num">02</span> <span>快速开始</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-nav__num">03</span> <span>工作台</span> </a> </li><li> <a class="doc-nav__link is-active" href="/SparkOpsDoc/guide/04-projects/" aria-current="page"> <span class="doc-nav__num">04</span> <span>项目</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-nav__num">05</span> <span>智能体与知识库</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-nav__num">06</span> <span>产品、迭代与发布计划</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-nav__num">07</span> <span>交付与运行</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-nav__num">08</span> <span>Kubernetes 插件</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-nav__num">09</span> <span>文件中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-nav__num">10</span> <span>配置与集成</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/11-observability/"> <span class="doc-nav__num">11</span> <span>观测与通知</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-nav__num">12</span> <span>管理控制台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/13-platform-ops/"> <span class="doc-nav__num">13</span> <span>平台运营中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-nav__num">14</span> <span>常见问题</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/15-glossary/"> <span class="doc-nav__num">15</span> <span>术语表</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/16-appendix/"> <span class="doc-nav__num">16</span> <span>附录</span> </a> </li> </ul> </nav> <article class="doc-main"> <nav class="doc-breadcrumb" aria-label="面包屑"> <a href="/SparkOpsDoc/">手册</a> <span aria-hidden="true">/</span> <span>第 04 章</span> </nav> <header class="doc-head"> <p class="eyebrow"> Chapter 04 </p> <h1>04. 项目</h1> <p>按项目状态完成创建、审核、发布、运维与归档的全生命周期操作。</p> </header> <div class="prose"><p>项目是 SparkOps 的核心交付单元：一个 Git 仓库 + 一套构建与部署模板 + 目标集群。</p>
+<h2 id="阅读路径与任务地图">阅读路径与任务地图</h2>
+<p>不必每次从头阅读本章。先根据职责和项目状态找到对应任务：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>你是谁 / 要做什么</th>
+<th>优先阅读</th>
+<th>完成标志</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>研发：创建并配置项目</td>
+<td>4.1～4.3</td>
+<td>项目状态变为「待提交审核」</td>
+</tr>
+<tr>
+<td>审核员：核对配置并给出结论</td>
+<td>4.4</td>
+<td>项目变为「可发布」或带意见退回</td>
+</tr>
+<tr>
+<td>运维：首次发布或排查部署</td>
+<td>4.5～4.8</td>
+<td>Build 日志成功，运行实例就绪</td>
+</tr>
+<tr>
+<td>项目管理员：调整配置或流程</td>
+<td>4.9～4.10</td>
+<td>配置保存，工作流可运行</td>
+</tr>
+<tr>
+<td>项目负责人：下线或归档</td>
+<td>4.7、4.11</td>
+<td>环境安全下线，项目移出活跃列表</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>操作前先确认</strong></p>
+<p>当前工作区、项目状态和目标集群必须正确。发布、回滚、下线和归档都会影响运行环境，其中删除存储卷不可恢复。</p>
+</blockquote>
+<h2 id="41-项目生命周期">4.1 项目生命周期</h2>
+<pre><code>配置中 → 待提交审核 → 审核中 → 审核通过（可发布）→ 已部署
+                        ↘ 审核驳回 → 修改配置 → 重新提交
+</code></pre>
+<p>项目状态决定页面主按钮和允许执行的动作：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>当前状态</th>
+<th>页面标签</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>配置未完成</td>
+<td>配置中</td>
+<td>点击「继续配置」，补齐 Git、运行资源和模板</td>
+</tr>
+<tr>
+<td>配置完成未提交</td>
+<td>待提交审核</td>
+<td>检查配置后点击「提交审核」</td>
+</tr>
+<tr>
+<td>已提交</td>
+<td>审核中</td>
+<td>等待审核；此时配置锁定</td>
+</tr>
+<tr>
+<td>审核通过</td>
+<td>审核通过 / 可发布 / 待部署</td>
+<td>确认集群和密钥后发布</td>
+</tr>
+<tr>
+<td>审核拒绝</td>
+<td>审核驳回 / 已驳回</td>
+<td>阅读意见，修改后重新提交</td>
+</tr>
+<tr>
+<td>正在部署</td>
+<td>部署中</td>
+<td>在 Build 日志跟踪进度，避免重复发布</td>
+</tr>
+<tr>
+<td>首次发布成功</td>
+<td>已部署</td>
+<td>进入发布态工作台执行运维操作</td>
+</tr>
+<tr>
+<td>发布失败</td>
+<td>部署失败</td>
+<td>查看 Build 日志末尾错误并修复</td>
+</tr>
+<tr>
+<td>部署被终止</td>
+<td>已中止</td>
+<td>确认残留资源后重新发布</td>
+</tr>
+<tr>
+<td>正在归档</td>
+<td>归档中</td>
+<td>等待环境下线和流水线禁用完成</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>「可发布」是审核通过的同义词，用于工作台指标。</p>
+</blockquote>
+<h2 id="42-创建项目">4.2 创建项目</h2>
+<p>入口：工作台「创建项目」、项目列表「创建项目」，或 Cmd+K 的「新建项目」。弹窗标题「创建项目」，三步向导。</p>
+<h3 id="第-1-步填写项目基本信息">第 1 步：填写项目基本信息</h3>
+<p>**目标：**确定项目归属和稳定的技术名称。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>必填</th>
+<th>规则与提示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>业务空间</td>
+<td>是</td>
+<td>下拉选择工作区（显示「名称 (slug)」）；点「✎」可改为手动输入命名空间，上限 63 字符</td>
+</tr>
+<tr>
+<td>项目英文名</td>
+<td>是</td>
+<td>上限 50 字符。仅小写字母、数字、连字符；不能纯数字、不能有大写、不能含下划线</td>
+</tr>
+<tr>
+<td>显示名称</td>
+<td>是</td>
+<td>默认同英文名，可改，上限 50 字符</td>
+</tr>
+<tr>
+<td>项目描述</td>
+<td>否</td>
+<td>上限 200 字符</td>
+</tr>
+</tbody></table></div>
+<p>项目英文名的校验提示（逐条）：<code>请填写项目英文名</code>、<code>至少 2 个字符</code>、<code>不能包含大写字母</code>、<code>不能包含下划线 &#39;_&#39;</code>、<code>不能为纯数字</code>、<code>仅支持小写字母、数字和连字符(-)</code>、<code>须以小写字母开头</code>、<code>须以字母或数字结尾</code>。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-create.png" alt="创建项目第 1 步"></figure>
+<p><em>第 1 步用于确认工作区、项目英文名和显示名称；提交前再次核对业务空间。</em></p>
+<blockquote>
+<p>重要：点第 1 步的「下一步」会立即创建项目并跳转到项目详情页，后两步通过「继续配置」补齐。中途放弃会留下一个「配置中」的项目。</p>
+</blockquote>
+<h3 id="第-2-步填写项目配置信息">第 2 步：填写项目配置信息</h3>
+<p>**目标：**让平台能够读取源码，并生成可运行的容器配置。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>所属产品</td>
+<td>否</td>
+<td>仅当工作区已有产品时出现，可留「无（独立项目）」</td>
+</tr>
+<tr>
+<td>开发语言</td>
+<td>是</td>
+<td>默认 Go；可选 Java、Python、Node.js、.NET、PHP、其他</td>
+</tr>
+<tr>
+<td>Git 仓库地址</td>
+<td>是</td>
+<td>例如 <code>https://gitlab.example.com/team/repo.git</code></td>
+</tr>
+<tr>
+<td>Git 服务类型</td>
+<td>—</td>
+<td>单选 GitLab / GitHub，切换会清空已选秘钥</td>
+</tr>
+<tr>
+<td>Git 认证秘钥</td>
+<td>否</td>
+<td>公开仓库可不选；提示「请先选择服务类型再刷新秘钥列表」</td>
+</tr>
+<tr>
+<td>Git 引用类型</td>
+<td>是</td>
+<td>分支 (Branch) / 标签 (Tag) / 某个提交 (Commit)</td>
+</tr>
+<tr>
+<td>分支 / 标签 / 提交 SHA</td>
+<td>是</td>
+<td>可「手动输入」或「下拉选择」；仅 GitLab 支持从仓库拉列表</td>
+</tr>
+<tr>
+<td>Dockerfile 路径</td>
+<td>是</td>
+<td>默认 <code>./Dockerfile</code>，可点「浏览文件」从仓库选择</td>
+</tr>
+<tr>
+<td>端口及协议</td>
+<td>否</td>
+<td>端口号 80–65535 + TCP/UDP + 端口名称（如 <code>http-80</code>）；不填则不创建 Service</td>
+</tr>
+<tr>
+<td>资源配置</td>
+<td>否</td>
+<td>CPU / 内存 请求与限制双滑块；副本数 1–100；可填 Commands / Args 覆盖镜像默认</td>
+</tr>
+<tr>
+<td>项目配置</td>
+<td>否</td>
+<td>键值对，点「编辑配置」添加，用于生成 ConfigMap</td>
+</tr>
+</tbody></table></div>
+<p>提示原文：</p>
+<ul>
+<li>分支列表拉取失败或非 GitLab 时会提示「当前仅 GitLab 支持从仓库加载列表」</li>
+<li>未选秘钥时提示「请选择 Git 认证秘钥以从仓库加载列表」</li>
+<li>端口留空提示「如果不提供容器端口号，将不创建 service，外部无法直接访问」</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-step2-config.png" alt="第 2 步 · 填写项目配置信息"></figure>
+<p><em>完成标志：Git 引用、Dockerfile、端口和资源配置均通过校验，可以进入模板选择。</em></p>
+<h3 id="第-3-步选择项目模板">第 3 步：选择项目模板</h3>
+<p>**目标：**选择构建与部署所需模板，并绑定交付密钥和默认集群。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Service 模板</td>
+<td>是</td>
+<td>生成 Kubernetes Service 清单</td>
+</tr>
+<tr>
+<td>Deployment 模板</td>
+<td>是</td>
+<td>生成 Deployment 清单</td>
+</tr>
+<tr>
+<td>Jenkinsfile 模板</td>
+<td>是</td>
+<td>生成流水线定义</td>
+</tr>
+<tr>
+<td>镜像仓库类型</td>
+<td>—</td>
+<td>Harbor / Docker_Registry</td>
+</tr>
+<tr>
+<td>镜像仓库秘钥</td>
+<td>否</td>
+<td>推送镜像用</td>
+</tr>
+<tr>
+<td>默认集群</td>
+<td>否</td>
+<td>留空使用「构建集群」；选项带 <code>[构建集群]</code> / <code>[同步集群]</code> 标记</td>
+</tr>
+<tr>
+<td>Jenkins 密钥</td>
+<td>—</td>
+<td>执行构建流水线用</td>
+</tr>
+<tr>
+<td>Sonarqube 秘钥</td>
+<td>否</td>
+<td>静态扫描用</td>
+</tr>
+<tr>
+<td>是否开启代码静态扫描</td>
+<td>—</td>
+<td>开关，开启后在构建过程中执行扫描</td>
+</tr>
+</tbody></table></div>
+<p>三个模板至少选一个，底部提示「至少选择一个模板，系统将根据选择的模板生成对应的配置文件」。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-step3-template.png" alt="第 3 步 · 选择项目模板"></figure>
+<p><em>完成标志：至少选择一个模板；需要真实构建时，还应配置 Jenkins 和镜像仓库密钥。</em></p>
+<p>按钮：「上一步」「下一步」；末步为「创建项目」（提交中「创建中…」）。</p>
+<p>模板来源是模板中心的项目模板Tab：</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-templates-center.png" alt="模板中心 · 项目模板"></figure>
+<p><em>模板中心维护可复用的 Deployment、Service 和 Jenkinsfile 模板；创建项目前应先确认目标模板可用。</em></p>
+<h2 id="43-项目列表">4.3 项目列表</h2>
+<p>地址：<code>/projects</code>（页面标题「项目管理」）。</p>
+<p>工具栏：搜索「搜索项目名称或描述」、状态筛选（活跃 / 归档中 / 已归档）、语言筛选、产品筛选（含「独立项目」）、「重置」、卡片/表格视图切换、刷新。</p>
+<p>卡片视图每张卡包含：</p>
+<ul>
+<li>语言色首字母图标、显示名、状态标签、技术名、语言</li>
+<li>描述（空则「暂无项目描述」）</li>
+<li>未发布时显示「项目进度」四步：创建项目 → 配置完成 → 提交审核 → 审核完成，每步带副状态（<code>等待提交</code> / <code>等待审核</code> / <code>已提交</code> / <code>待部署</code> / <code>未开始</code>）</li>
+<li>已发布时改为「环境部署」列表：集群名 + 版本 + 状态 + 「下线」按钮</li>
+<li>「运行概况」：部署数、构建数、最近部署、最近构建（无记录显示「暂无记录」）</li>
+<li>底部主操作按钮：按当前阶段为「修改配置」+「发布」/「提交审核」/「审核」/「继续配置」，「审核中」为禁用态</li>
+<li>右上「···」→「归档」</li>
+</ul>
+<p>表格视图列：项目名称 / 命名空间 / 语言 / 状态 / Git 地址 / 创建时间 / 操作。</p>
+<p>空态：无筛选时「暂无项目」+「创建第一个项目」；有筛选时「没有符合筛选条件的项目」+「清除筛选」。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-projects.png" alt="项目列表"></figure>
+<p><em>项目列表同时提供卡片和表格视图；卡片更适合按状态找下一步，表格更适合批量检索。</em></p>
+<h2 id="44-项目审核">4.4 项目审核</h2>
+<p>审核流程分为两个角色：</p>
+<ol>
+<li><strong>提交人</strong>点击「提交审核」，确认“提交后配置将暂时锁定”；</li>
+<li><strong>审核员</strong>通过工作台、站内信或项目列表进入详情，点击「审核」；</li>
+<li>审核通过后项目进入「可发布」，拒绝后退回提交人修改。</li>
+</ol>
+<p>审核弹窗「项目审核」包含：</p>
+<ul>
+<li>项目信息：项目名称、显示名称、命名空间、开发语言、Git 仓库、构建路径</li>
+<li>项目生成的模板：只读预览</li>
+<li>审核意见：<code>审核结果</code> 单选「通过 / 拒绝」，<code>审核意见</code> 文本域（上限 500 字）</li>
+</ul>
+<p>拒绝时审核意见必填，否则「审核拒绝」按钮禁用；后端也会校验「驳回意见不能为空」。</p>
+<p>审核期间项目配置锁定，点「修改配置」会提示「项目审核中，无法修改配置。请等待审核通过或驳回后再操作。」</p>
+<p>审核通过后再改 Git、模板、密钥或默认集群，会看到提示「修改 Git、模板、密钥或默认集群等配置后，审核状态将重置，需重新提交审核后方可发布。」</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-list-cards.png" alt="项目管理 · 项目卡片列表"></figure>
+<p><em>卡片底部按钮会随状态变化：提交人看到「提交审核」，审核员在待审核项目上看到「审核」。</em></p>
+<h3 id="提交后配置锁定">提交后：配置锁定</h3>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-reviewing-overview.png" alt="项目详情 · 审核中概览"></figure>
+<p><em>提交后项目进入“审核中”，配置按钮被锁定。提交人仍可查看概览和生成文件，但必须等待审核通过或驳回后才能修改。</em></p>
+<p>审核员应依次检查平台生成的三类内容：</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-yaml-tab.png" alt="项目详情 · YAML 模板"></figure>
+<p><em>YAML 标签展示 Deployment、Service 等生成资源。重点检查命名空间、镜像、端口、资源限制和探针。</em></p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-jenkins-tab.png" alt="项目详情 · Jenkins 流水线"></figure>
+<p><em>Jenkins 标签展示源码地址、Dockerfile、交付密钥、静态扫描开关和 Pipeline。重点确认构建步骤与凭证选择。</em></p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-dockerfile-tab.png" alt="项目详情 · Dockerfile"></figure>
+<p><em>Dockerfile 标签读取当前 Git 引用中的文件，可刷新和复制。无法加载时先检查 Git 密钥、引用和文件路径。</em></p>
+<h3 id="审核员入口">审核员入口</h3>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-notifications-pending.png" alt="站内信中的待审核提醒"></figure>
+<p><em>项目提交后会生成待审核提醒。审核员可以从站内信直接定位项目，也可以从工作台或项目列表进入。</em></p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-review-ready.png" alt="待审核项目概览与审核入口"></figure>
+<p><em>具备审核权限的成员会在项目详情右上角看到“审核”按钮；普通研发成员不会显示该入口。</em></p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-review-modal.png" alt="项目审核弹窗"></figure>
+<p><em>审核弹窗把项目基本信息、生成模板和审核结论放在同一处；选择“拒绝”时必须填写具体意见。</em></p>
+<blockquote>
+<p><strong>审核重点</strong></p>
+<ul>
+<li>Git 地址、引用和 Dockerfile 是否对应目标版本；</li>
+<li>端口、资源请求与副本数是否合理；</li>
+<li>Deployment、Service 和 Jenkinsfile 模板是否符合环境规范；</li>
+<li>密钥、默认集群和静态扫描配置是否完整。</li>
+</ul>
+</blockquote>
+<h2 id="45-项目工作台">4.5 项目工作台</h2>
+<p>地址：<code>/projects/&lt;项目ID&gt;</code>。面包屑「首页 / 服务详情」。</p>
+<p>头部信息：显示名（可点铅笔改「项目中文名」）、语言、业务空间、状态徽标、创建人、创建时间、项目 ID（可复制）、描述（可点铅笔修改）。
+右侧动作按钮随状态变化：<code>修改配置</code> / <code>继续配置</code> / <code>提交审核</code> / <code>审核</code> / <code>审核中</code>（禁用）/ <code>发布</code> / <code>查看部署进度</code>。</p>
+<p><strong>标签页分两套视图</strong>，由是否已发布决定：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>视图</th>
+<th>标签页</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>未发布（首次发布前）</td>
+<td>概览 / Yaml / Jenkins / Dockerfile</td>
+</tr>
+<tr>
+<td>已发布</td>
+<td>概览 / Build日志 / ConfigMap / 持久化存储 / Webhooks / 监控</td>
+</tr>
+</tbody></table></div>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-detail.png" alt="项目详情（未发布视图）"></figure>
+<p><em>首次发布前，项目详情聚焦源码、模板和运行规格；右上角主按钮由生命周期状态决定。</em></p>
+<h3 id="未发布视图">未发布视图</h3>
+<ul>
+<li><strong>概览</strong>：审核通过横幅提示「确认构建与运行配置无误后，点击右上角「发布」完成首次部署。」；统计副本/CPU/内存；「构建与源码」面板（Git 地址、分支类型、Git 版本、Dockerfile）；「运行规格」面板（命名空间、服务类型、容器规格、端口）</li>
+<li><strong>Yaml</strong>：每张卡对应一个已选模板，右上可「编辑」，修改后的 YAML 用于后续发布</li>
+<li><strong>Jenkins</strong>：展示项目名称、Git 地址、Dockerfile 路径、密钥、静态扫描开关，以及 Pipeline 预览（可「编辑 Pipeline」）</li>
+<li><strong>Dockerfile</strong>：显示路径 + 分支 + 行数，可「刷新」「复制」</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-config-templates.png" alt="Yaml、Jenkins 与 Dockerfile 配置入口"></figure>
+<p><em>首次发布前可以分别检查或编辑 Kubernetes YAML、Jenkins Pipeline 和 Dockerfile。修改这些内容后，应重新核对审核状态。</em></p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-approved-overview.png" alt="审核通过 · 待发布概览"></figure>
+<p><em>审核通过后会出现待发布提示。此时先核对构建与运行配置，再执行首次发布。</em></p>
+<h3 id="已发布视图">已发布视图</h3>
+<ul>
+<li><strong>概览</strong>：「详情」卡（镜像、版本、升级策略、容器组状态、资源、Git、标签）、「容器组」卡（Pod 列表，行内可「重启」「日志」「控制台」）、「Service」卡（可「调整端口」「创建服务」）、「外部地址」卡（可「添加」，自动创建 Ingress）、「日志采集」卡、「健康检测」卡</li>
+<li><strong>Build日志</strong>：见 4.6</li>
+<li><strong>ConfigMap</strong>：管理当前命名空间配置项，支持「可视化」与「YAML」两种编辑方式</li>
+<li><strong>持久化存储</strong>：创建 PVC、挂载到工作负载（会自动滚动重启 Pod）、卸载、删除</li>
+<li><strong>Webhooks</strong>：订阅构建 / 发布 / 回滚事件，投递到外部 URL，可带 token</li>
+<li><strong>监控</strong>：时间范围（近 5 分钟 / 15 分钟 / 1 小时 / 6 小时）、Pod 选择、CPU 与内存趋势、Pod 资源快照</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-published-detail.png" alt="已发布项目 · 详情与容器组"></figure>
+<p><em>发布态首页优先展示镜像版本、容器组和运行状态；构建过程统一在 4.6 的 Build 日志中查看。</em></p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-buildlog-success.png" alt="Build 日志 · 部署成功"></figure>
+<p><em>Build 日志保存每次执行记录和控制台输出。成功记录可用于确认镜像标签、Git 引用和部署完成时间。</em></p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-configmap-tab.png" alt="已发布项目 · ConfigMap"></figure>
+<p><em>ConfigMap 标签支持可视化和 YAML 两种编辑方式。保存后应确认工作负载是否需要滚动重启才能读取新配置。</em></p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-monitor-tab.png" alt="已发布项目 · 监控"></figure>
+<p>上图是部署成功后的监控页，可对照理解各指标：</p>
+<ul>
+<li><strong>副本状态</strong> <code>1/1 运行中</code> 表示期望 1 个副本、实际 1 个就绪</li>
+<li><strong>健康检查</strong> 显示探针结果，如 <code>TCP:8080 · Readiness</code></li>
+<li><strong>CPU 合计 / 内存合计</strong> 为当前所有 Pod 的总用量（图中 <code>1m 核</code> / <code>3.24 MiB</code>）</li>
+<li><strong>Pod 资源快照</strong> 表格列出 Pod 名、所在节点、状态、CPU、内存、重启次数、启动时间</li>
+<li>未配置 Prometheus 时提示「Prometheus 未配置或不可用，仅展示 Metrics Server 快照」，趋势图区显示「暂无趋势数据（请确认集群已配置 Prometheus）」</li>
+</ul>
+<blockquote>
+<p>若提示「暂无可监控的运行实例 / 请先完成首次发布」，说明该项目还没有成功部署过，或 Pod 尚未调度完成。</p>
+</blockquote>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-service-cards.png" alt="已发布项目 · Service 与健康检测卡片"></figure>
+<p>上图是一个已发布项目的真实界面：顶部显示镜像与版本（<code>demo-project:develop</code> / 升级策略 <code>RollingUpdate</code>），下方依次是「详情」「容器组」「Service」「外部地址」「日志采集」「健康检测」六张卡片。尚未配置的项会给出「创建服务」「添加」等入口按钮。</p>
+<h2 id="46-发布部署">4.6 发布（部署）</h2>
+<p>点项目详情右上「发布」，或卡片上的「发布」。弹窗「部署项目」会先做前置检查，不满足时顶部红色提示「当前不可部署：」并列出缺项：</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-deploy-modal.png" alt="部署项目弹窗"></figure>
+<ol>
+<li>项目审核通过</li>
+<li>没有正在进行的部署</li>
+<li>至少一个授权集群</li>
+<li>Git 认证密钥</li>
+<li>Jenkins 密钥</li>
+<li>镜像仓库密钥</li>
+<li>Sonarqube 密钥（仅在开启静态扫描时需要）</li>
+</ol>
+<p>表单字段：上图是发布弹窗的实际形态：目标集群为下拉多选（图中可选 <code>dev</code>、<code>uat</code>），Git 引用类型与引用值已按项目配置预填，镜像版本留空表示沿用引用值。</p>
+<p>提交后进入控制台视图，可直接看日志，也能「切换部署表单」「查看控制台」「终止部署」。</p>
+<p>阶段与状态中文：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>排队中</td>
+<td>已提交，等待执行器</td>
+</tr>
+<tr>
+<td>准备中</td>
+<td>拉取源码、准备构建环境</td>
+</tr>
+<tr>
+<td>构建中</td>
+<td>Jenkins 构建与镜像推送</td>
+</tr>
+<tr>
+<td>部署中</td>
+<td>下发 Kubernetes 清单</td>
+</tr>
+<tr>
+<td>成功</td>
+<td>完成</td>
+</tr>
+<tr>
+<td>失败</td>
+<td>任一步失败，控制台可见错误</td>
+</tr>
+<tr>
+<td>已中止</td>
+<td>被「终止部署」停止</td>
+</tr>
+</tbody></table></div>
+<p><strong>Build日志</strong> 页面左侧是「Build history」历史列表（每条带状态图标、Git 引用、回滚/同步/下线标记、时间），右侧是「项目【X】控制台输出」。
+运行中可「终止部署」（确认「确定要终止本次部署？」）。日志超过 5000 行时只保留最后部分，并提供「下载完整日志」。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-buildlog-history.png" alt="Build日志 · 构建历史与控制台输出"></figure>
+<p>上图是一次成功部署的完整形态，可对照理解：</p>
+<ul>
+<li>左栏「Build history」每条记录以状态图标区分：<code>✓</code> 成功、<code>!</code> 已中止、<code>✕</code> 失败；每条显示 <code>Git引用 · 镜像标签</code> 与创建时间</li>
+<li>右栏标题「项目【demo-project】控制台输出」，右上角状态为 <code>部署 · 成功 · deploying</code></li>
+<li>日志按行流式追加，内容是 Jenkins 的实际输出：<code>Checking out source...</code>、<code>mvn clean package -DskipTests</code>、<code>docker build -t demo-project .</code>、<code>BUILD SUCCESS</code></li>
+<li>部署执行期间按钮会变为「终止部署」；结束后变回「发布」</li>
+</ul>
+<blockquote>
+<p>若日志显示 <code>[mock-jenkins]</code> 前缀，说明后端以 <code>DELIVERY_DRIVER=mock</code> 运行，输出是模拟的构建过程，用于本地演示，不会真正调用 Jenkins。</p>
+</blockquote>
+<p><strong>跨集群发布</strong>：选择 2 个及以上集群时，会在构建集群完成构建与部署，再把同一镜像同步到其余授权集群。同步前可勾选资源、按需编辑 YAML（只能改 <code>spec</code> / <code>data</code>，不能改 <code>kind</code> / <code>name</code> / <code>namespace</code>）。
+不满足条件时提示「跨集群发布需要至少 2 个已授权集群」；同步还要求「至少一次成功发布（含镜像标签）」。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-cross-cluster-sync.png" alt="跨集群同步弹窗"></figure>
+<p><em>跨集群同步只允许修改资源的 <code>spec</code> 或 <code>data</code>；资源类型、名称和命名空间保持不变。</em></p>
+<h2 id="47-回滚伸缩扩容下线">4.7 回滚、伸缩、扩容、下线</h2>
+<p>这些入口在已发布项目的「更多」菜单里，未满足条件时按钮禁用并带原因提示（如「请先完成首次发布」「部署进行中」）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>弹窗要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>回滚</td>
+<td>「服务回滚」：跳过 CI，用历史镜像重新部署；显示「当前版本 → 回滚目标」对比，列出「将发生变更」与「保持不变」。至少需要两次成功发布</td>
+</tr>
+<tr>
+<td>伸缩</td>
+<td>副本数 0–1000</td>
+</tr>
+<tr>
+<td>扩容</td>
+<td>CPU / 内存双滑块，显示当前内存与最大内存</td>
+</tr>
+<tr>
+<td>跨集群同步</td>
+<td>与跨集群发布相同的资源勾选 + YAML 预览流程</td>
+</tr>
+<tr>
+<td>下线服务</td>
+<td>「从 &lt;集群&gt; 下线服务」：移除工作负载，保留配置与构建记录；可选「删除配置」「删除存储卷」；必须输入项目名确认</td>
+</tr>
+</tbody></table></div>
+<p>下线弹窗会明确列出将删除的资源（Deployment、Service、Ingress，勾选后追加 ConfigMap/Secret 与 PVC），删除存储卷时提示「PVC 及其中的数据将被永久删除，无法恢复。」</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-more-menu.png" alt="项目「更多」菜单"></figure>
+<p><em>「更多」菜单集中放置发布后的运维动作；按钮禁用时，先阅读悬停提示，不要绕过状态限制。</em></p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-rollback-modal.png" alt="服务回滚弹窗"></figure>
+<p><em>回滚会跳过 CI，直接使用历史镜像重新部署。提交前必须核对当前版本、目标版本和变更清单。</em></p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-scale-resources.png" alt="服务扩容 · CPU 与内存"></figure>
+<p><em>扩容修改容器 CPU 与内存资源；仅调整副本数量时使用“伸缩”，避免误改资源规格。</em></p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-scale-replicas.png" alt="服务伸缩 · 副本数量"></figure>
+<p><em>伸缩只调整期望副本数，范围为 0～1000。缩容前确认当前流量和 Pod 分布，将副本设为 0 会停止该工作负载的服务能力。</em></p>
+<blockquote>
+<p><strong>不可逆风险</strong></p>
+<p>下线时勾选“删除存储卷”会永久删除 PVC 及其中数据。操作前应确认备份、目标集群和项目名称，生产环境建议由第二人复核。</p>
+</blockquote>
+<h2 id="48-运行环境">4.8 运行环境</h2>
+<p>地址：<code>/projects/&lt;项目ID&gt;/runtime</code>，标题「运行环境」，描述「首个集群负责构建与部署，其余集群自动同步。」</p>
+<ul>
+<li>每张卡显示序号、上移/下移、集群名、<code>构建集群</code> 或 <code>同步集群</code> 标签、server 地址、「撤销授权」</li>
+<li>第一位即构建集群，排序变化直接改变构建目标</li>
+<li>撤销确认「确定从当前工作空间撤销该集群授权？」</li>
+</ul>
+<blockquote>
+<p>这里调整的是工作区级授权集群，影响该工作区下所有项目。</p>
+</blockquote>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-runtime-clusters.png" alt="运行环境 · 集群授权"></figure>
+<blockquote>
+<p>上图是尚未授权集群时的状态：「当前工作空间暂无授权集群。」配置集群后，卡片会显示集群名、<code>构建集群</code> / <code>同步集群</code> 标签与 server 地址。</p>
+</blockquote>
+<h2 id="49-配置页">4.9 配置页</h2>
+<p>地址：<code>/projects/&lt;项目ID&gt;/config</code>，标题「配置」，分三张卡：</p>
+<ul>
+<li><strong>代码源</strong>：仓库名与 host、完整 URL（可复制）、引用类型与值、Dockerfile 路径</li>
+<li><strong>运行资源</strong>：副本、CPU（请求 – 限制）、内存（请求 – 限制）、默认集群、部署模板数量</li>
+<li><strong>凭证</strong>：Git / 镜像仓库 / Jenkins 的配置状态</li>
+</ul>
+<p>下方「Dockerfile」区块为折叠预览。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-config-page.png" alt="项目配置页"></figure>
+<p><em>配置页用于集中核对代码源、运行资源和凭证状态；修改 Git、模板、密钥或默认集群会重置已通过的审核。</em></p>
+<h2 id="410-项目内工作流">4.10 项目内工作流</h2>
+<p>地址：<code>/projects/&lt;项目ID&gt;/workflows</code>。这是项目级的轻量工作流（与第 6 章的产品工作流不同）。</p>
+<ul>
+<li>「新建 Workflow」：字段 名称（必填）、描述、定义 (JSON)，默认 <code>{}</code></li>
+<li>详情页可「激活」（草稿状态下）、「删除」、编辑保存、「运行 Workflow」</li>
+<li>运行记录展示步骤日志，步骤类型支持 <code>log</code>（日志）与 <code>noop</code>（空操作）</li>
+<li>草稿状态运行会提示「请先激活 Workflow 后再运行」</li>
+</ul>
+<blockquote>
+<p>日常交付建议使用「产品 → 工作流」，支持可视化编排、部署、环境同步与通知。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-workflow-empty.png" alt="项目内工作流（空态）"></figure>
+<p>项目内工作流适合轻量自动化；需要环境同步、审批和发布编排时，应使用产品工作流。</p>
+</blockquote>
+<h2 id="411-归档项目">4.11 归档项目</h2>
+<p>入口：项目卡片「更多操作 → 归档」。弹窗标题「归档项目「X」」。</p>
+<ul>
+<li>有在线环境时：「将依次下线以下环境，完成后禁用 Jenkins 流水线并归档」，按钮「下线全部环境并归档」</li>
+<li>无在线环境时：「项目没有在线环境。归档将禁用 Jenkins 流水线，项目移出列表」，按钮「归档」</li>
+<li>必须输入项目名确认</li>
+<li>项目已绑定产品时不能直接归档，提示「请先在产品的「项目配置」中解绑该项目，再回来归档。」并提供「前往产品解绑」</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-list-env.png" alt="项目管理 · 环境部署状态"></figure>
+<p><em>归档前先在项目卡片中确认所有环境状态；仍有在线环境时，平台会先下线环境再禁用流水线。</em></p>
+<blockquote>
+<p>归档不是普通的列表隐藏操作。执行前应确认在线环境、产品绑定和需要保留的存储数据。</p>
+</blockquote>
+<h2 id="412-项目常见问题">4.12 项目常见问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>常见原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>创建到一半退出，项目仍显示「配置中」</td>
+<td>第 1 步已经创建项目，第 2、3 步未完成</td>
+<td>进入项目详情，点击「继续配置」</td>
+</tr>
+<tr>
+<td>「发布」按钮为灰色</td>
+<td>审核未通过、已有部署进行中、集群未授权或缺少密钥</td>
+<td>查看按钮悬停提示，并按 4.6 前置检查逐项补齐</td>
+</tr>
+<tr>
+<td>修改配置后不能发布</td>
+<td>Git、模板、密钥或默认集群变更重置了审核状态</td>
+<td>重新提交审核，通过后再发布</td>
+</tr>
+<tr>
+<td>审核通过但部署提示「未授权集群」</td>
+<td>当前工作区没有授权集群</td>
+<td>进入「运行环境」确认列表非空；第一位集群是构建集群</td>
+</tr>
+<tr>
+<td>Build 日志长时间停在准备中</td>
+<td>Git 或 Jenkins 连接异常，或执行器不可用</td>
+<td>检查密钥连接状态和日志末尾错误</td>
+</tr>
+<tr>
+<td>发布成功但监控无趋势</td>
+<td>集群未配置 Prometheus</td>
+<td>先使用 Metrics Server 快照，并联系平台管理员配置 Prometheus</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div> <nav class="doc-pager" aria-label="章节翻页"> <a class="doc-pager__link" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-pager__eyebrow">← 上一章</span> <span class="doc-pager__title">03. 工作台</span> </a> <a class="doc-pager__link doc-pager__link--next" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-pager__eyebrow">下一章 →</span> <span class="doc-pager__title">05. 智能体与知识库</span> </a> </nav> </article> <aside class="doc-toc" aria-label="本页目录"> <p class="doc-toc__title">本页目录</p> <nav> <a class="toc-link" href="#阅读路径与任务地图" data-toc-id="阅读路径与任务地图"> 阅读路径与任务地图 </a><a class="toc-link" href="#41-项目生命周期" data-toc-id="41-项目生命周期"> 4.1 项目生命周期 </a><a class="toc-link" href="#42-创建项目" data-toc-id="42-创建项目"> 4.2 创建项目 </a><a class="toc-link toc-link--3" href="#第-1-步填写项目基本信息" data-toc-id="第-1-步填写项目基本信息"> 第 1 步：填写项目基本信息 </a><a class="toc-link toc-link--3" href="#第-2-步填写项目配置信息" data-toc-id="第-2-步填写项目配置信息"> 第 2 步：填写项目配置信息 </a><a class="toc-link toc-link--3" href="#第-3-步选择项目模板" data-toc-id="第-3-步选择项目模板"> 第 3 步：选择项目模板 </a><a class="toc-link" href="#43-项目列表" data-toc-id="43-项目列表"> 4.3 项目列表 </a><a class="toc-link" href="#44-项目审核" data-toc-id="44-项目审核"> 4.4 项目审核 </a><a class="toc-link toc-link--3" href="#提交后配置锁定" data-toc-id="提交后配置锁定"> 提交后：配置锁定 </a><a class="toc-link toc-link--3" href="#审核员入口" data-toc-id="审核员入口"> 审核员入口 </a><a class="toc-link" href="#45-项目工作台" data-toc-id="45-项目工作台"> 4.5 项目工作台 </a><a class="toc-link toc-link--3" href="#未发布视图" data-toc-id="未发布视图"> 未发布视图 </a><a class="toc-link toc-link--3" href="#已发布视图" data-toc-id="已发布视图"> 已发布视图 </a><a class="toc-link" href="#46-发布部署" data-toc-id="46-发布部署"> 4.6 发布（部署） </a><a class="toc-link" href="#47-回滚伸缩扩容下线" data-toc-id="47-回滚伸缩扩容下线"> 4.7 回滚、伸缩、扩容、下线 </a><a class="toc-link" href="#48-运行环境" data-toc-id="48-运行环境"> 4.8 运行环境 </a><a class="toc-link" href="#49-配置页" data-toc-id="49-配置页"> 4.9 配置页 </a><a class="toc-link" href="#410-项目内工作流" data-toc-id="410-项目内工作流"> 4.10 项目内工作流 </a><a class="toc-link" href="#411-归档项目" data-toc-id="411-归档项目"> 4.11 归档项目 </a><a class="toc-link" href="#412-项目常见问题" data-toc-id="412-项目常见问题"> 4.12 项目常见问题 </a> </nav> </aside> <script type="module">const c=[...document.querySelectorAll(".toc-link")];if(c.length>0){const i=new Map(c.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=[...document.querySelectorAll(".prose h2[id], .prose h3[id]")].filter(e=>i.has(e.id)),s=e=>{c.forEach(o=>{const n=decodeURIComponent(o.hash.slice(1))===e;o.classList.toggle("is-active",n),n?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})};if(t.length>0){s(t[0].id);const e=()=>{const d=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?t[t.length-1]:t.reduce((l,r)=>r.getBoundingClientRect().top<=120?r:l,t[0]);s(d.id)};e();const o=new IntersectionObserver(e,{rootMargin:"-100px 0px -68% 0px",threshold:[0,1]});t.forEach(n=>o.observe(n)),window.addEventListener("scroll",e,{passive:!0})}}</script> </div> </div>  </main> <footer class="site-footer wrap"> <span>© 2026 Boyang Wang · SparkOps Agent</span> <span> <a href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">GitHub</a>
+·
+<a href="/SparkOpsDoc/">手册首页</a> </span> </footer> <script type="module">const t="#0d1422",o="#f5f7fb",c=document.querySelector("#theme-toggle");c?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("sparkops-theme",e?"dark":"light"),document.querySelector("#theme-color")?.setAttribute("content",e?t:o)});</script></body></html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="从首次登录、组织初始化到成功部署，用一条任务路径完成平台入门。"><meta id="theme-color" name="theme-color" content="#f5f7fb"><script>
+      {
+        const LIGHT = '#f5f7fb';
+        const DARK = '#0d1422';
+        const initial = localStorage.getItem('sparkops-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', initial === 'dark');
+        document.querySelector('#theme-color')?.setAttribute('content', initial === 'dark' ? DARK : LIGHT);
+      }
+    </script><title>快速开始 · SparkOps Agent 手册</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/SparkOpsDoc/_astro/_slug_.Dpv8rF1B.css"></head> <body> <header class="site-header"> <div class="wrap site-header__inner"> <a class="brand" href="/SparkOpsDoc/"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-text"> <span class="brand-name">SparkOps Agent</span> <span class="brand-sub">User Guide</span> </span> </a> <div class="header-actions"> <a class="header-link header-link--hide-sm" href="/SparkOpsDoc/#chapters">章节目录</a> <a class="header-link header-link--hide-sm" href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">
+源码仓库 ↗
+</a> <button type="button" class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"></path> <circle cx="12" cy="12" r="3.6"></circle> </svg> </button> </div> </div> </header> <main>  <div class="doc-shell wrap"> <div class="doc-layout"> <nav class="doc-sidebar" aria-label="章节目录"> <div class="doc-sidebar__toggle"> <input type="checkbox" id="doc-nav-toggle" class="doc-sidebar__toggle-input"> <label class="doc-sidebar__toggle-label" for="doc-nav-toggle"> <span>章节目录</span> <span class="doc-sidebar__toggle-current"> 02 · 快速开始 </span> <span class="doc-sidebar__toggle-icon" aria-hidden="true"></span> </label> </div> <p class="doc-sidebar__title">全部章节</p> <ul class="doc-nav"> <li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/01-overview/"> <span class="doc-nav__num">01</span> <span>平台概览</span> </a> </li><li> <a class="doc-nav__link is-active" href="/SparkOpsDoc/guide/02-quick-start/" aria-current="page"> <span class="doc-nav__num">02</span> <span>快速开始</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-nav__num">03</span> <span>工作台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-nav__num">04</span> <span>项目</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-nav__num">05</span> <span>智能体与知识库</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-nav__num">06</span> <span>产品、迭代与发布计划</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-nav__num">07</span> <span>交付与运行</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-nav__num">08</span> <span>Kubernetes 插件</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-nav__num">09</span> <span>文件中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-nav__num">10</span> <span>配置与集成</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/11-observability/"> <span class="doc-nav__num">11</span> <span>观测与通知</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-nav__num">12</span> <span>管理控制台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/13-platform-ops/"> <span class="doc-nav__num">13</span> <span>平台运营中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-nav__num">14</span> <span>常见问题</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/15-glossary/"> <span class="doc-nav__num">15</span> <span>术语表</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/16-appendix/"> <span class="doc-nav__num">16</span> <span>附录</span> </a> </li> </ul> </nav> <article class="doc-main"> <nav class="doc-breadcrumb" aria-label="面包屑"> <a href="/SparkOpsDoc/">手册</a> <span aria-hidden="true">/</span> <span>第 02 章</span> </nav> <header class="doc-head"> <p class="eyebrow"> Chapter 02 </p> <h1>02. 快速开始</h1> <p>从首次登录、组织初始化到成功部署，用一条任务路径完成平台入门。</p> </header> <div class="prose"><p>本章面向第一次使用 SparkOps Agent 的成员。建议按顺序完成，最终目标是：<strong>进入正确的工作区、理解主要导航，并完成一次从配置到部署成功的完整链路。</strong></p>
+<blockquote>
+<p>如果账号和工作区已由管理员准备好，可从 2.4 节开始；如果只需要熟悉界面，可直接阅读 2.5 节。</p>
+</blockquote>
+<h2 id="21-开始前检查">2.1 开始前检查</h2>
+<p>开始操作前，先确认以下四项。缺少任意一项，都可能在创建项目或发布阶段中断。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>需要确认</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>登录方式</td>
+<td>本地账号、SSO/OIDC 或 LDAP</td>
+<td>决定登录页使用哪个入口</td>
+</tr>
+<tr>
+<td>工作区身份</td>
+<td>至少加入一个可写工作区</td>
+<td>决定能否创建项目和保存配置</td>
+</tr>
+<tr>
+<td>工作区角色</td>
+<td>管理员、研发、审核员、运维或只读</td>
+<td>决定可执行创建、审核或发布中的哪一步</td>
+</tr>
+<tr>
+<td>交付依赖</td>
+<td>Git、Jenkins、镜像仓库密钥，以及至少一个授权集群</td>
+<td>决定项目能否真正构建并部署</td>
+</tr>
+</tbody></table></div>
+<p>还没有组织或工作区不是错误。新账号登录后，工作台会显示初始化引导，可按 2.3 节完成创建。</p>
+<h2 id="22-登录或注册">2.2 登录或注册</h2>
+<h3 id="选择登录方式">选择登录方式</h3>
+<p>进入 <code>/login</code>。页面左侧展示平台能力，右侧是登录卡片。实际出现的入口由平台单点登录配置决定。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>登录方式</th>
+<th>页面入口</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本地账号</td>
+<td>邮箱、密码和「进入控制台」</td>
+<td>平台本地账号或演示环境</td>
+</tr>
+<tr>
+<td>SSO / OIDC</td>
+<td><code>SSO / OIDC 登录</code></td>
+<td>使用企业身份提供商统一认证</td>
+</tr>
+<tr>
+<td>LDAP</td>
+<td><code>LDAP 用户名</code>、<code>LDAP 密码</code> 和「LDAP 登录」</td>
+<td>使用企业目录账号</td>
+</tr>
+</tbody></table></div>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-quick-start-login.png" alt="SparkOps Agent 登录页面"></figure>
+<p><em>登录页会根据平台配置显示邮箱密码、OIDC 或 LDAP 入口；找不到预期入口时，请联系平台管理员核对单点登录设置。</em></p>
+<p>企业身份入口遵循以下配置：</p>
+<ul>
+<li>关闭「登录页展示企业 SSO」后，登录页只保留邮箱密码；</li>
+<li>「默认 SSO 提供商」决定展示 OIDC 按钮还是 LDAP 表单；</li>
+<li>关闭「允许邮箱密码登录」后，平台进入纯 SSO 模式。</li>
+</ul>
+<p>常见失败提示与处理：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>提示</th>
+<th>优先检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>登录失败，请检查邮箱与密码</code></td>
+<td>邮箱、密码及账号是否启用</td>
+</tr>
+<tr>
+<td><code>SSO 启动失败</code></td>
+<td>默认 SSO 提供商、回调地址和网络连接</td>
+</tr>
+<tr>
+<td><code>LDAP 登录失败</code></td>
+<td>LDAP 用户名、密码和目录服务状态</td>
+</tr>
+</tbody></table></div>
+<h3 id="本地演示账号">本地演示账号</h3>
+<p>以下账号由 <code>cmd/seed</code> 创建，<strong>仅用于本地演示环境，不应在生产环境启用或复用这些密码</strong>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>邮箱</th>
+<th>密码</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>demo@sparkops.local</code></td>
+<td><code>Demo1234!</code></td>
+<td>超级管理员</td>
+</tr>
+<tr>
+<td><code>admin@sparkops.local</code></td>
+<td><code>Demo1234!</code></td>
+<td>管理员</td>
+</tr>
+<tr>
+<td><code>developer@sparkops.local</code></td>
+<td><code>Demo1234!</code></td>
+<td>研发</td>
+</tr>
+<tr>
+<td><code>reviewer@sparkops.local</code></td>
+<td><code>Demo1234!</code></td>
+<td>审核员</td>
+</tr>
+<tr>
+<td><code>operator@sparkops.local</code></td>
+<td><code>Demo1234!</code></td>
+<td>运维</td>
+</tr>
+<tr>
+<td><code>viewer@sparkops.local</code></td>
+<td><code>Demo1234!</code></td>
+<td>只读</td>
+</tr>
+</tbody></table></div>
+<p>登录状态保存在浏览器 Cookie 中，有效期 24 小时。需要主动结束会话时，进入<strong>个人设置</strong>，点击页面底部的「退出登录」。</p>
+<h3 id="注册新账号">注册新账号</h3>
+<p>平台允许自助注册时，进入 <code>/register</code>，填写：</p>
+<ul>
+<li><code>显示名称</code>；</li>
+<li><code>工作邮箱</code>；</li>
+<li><code>密码</code>，至少 8 位。</li>
+</ul>
+<p>点击「创建账号」后会自动登录并进入工作台。注册入口不可见时，表示平台关闭了自助注册，需要由管理员创建或邀请账号。</p>
+<h2 id="23-创建组织与工作区">2.3 创建组织与工作区</h2>
+<p>SparkOps Agent 使用“组织 → 工作区”两级结构：</p>
+<ul>
+<li><strong>组织</strong>是企业或团队的顶层容器，负责成员、配额和审计；</li>
+<li><strong>工作区</strong>是日常协作与资源边界，项目、Agent、文件和集群授权都在工作区上下文中生效。</li>
+</ul>
+<p>新账号没有工作区时，<code>/dashboard</code> 会显示「欢迎使用 SparkOps」引导面板。按顺序完成“创建组织”和“创建工作区”，也可以进入<strong>个人设置 → 组织与工作区</strong>（<code>/settings/tenant</code>）统一管理。</p>
+<h3 id="新建组织">新建组织</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>规则</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>组织名称</td>
+<td>支持中文，用于页面展示</td>
+<td><code>星火科技</code></td>
+</tr>
+<tr>
+<td>唯一标识</td>
+<td>仅小写英文、数字和连字符；自动生成后仍可修改</td>
+<td><code>spark-tech</code></td>
+</tr>
+</tbody></table></div>
+<p>唯一标识格式错误提示：<code>唯一标识仅支持小写英文、数字和连字符，例如 acme-corp</code>。</p>
+<p>**完成标志：**弹窗显示「组织已创建」，并提供「稍后配置」和「继续创建工作区」。</p>
+<h3 id="新建工作区">新建工作区</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>规则</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>所属组织</td>
+<td>组织不超过 5 个时显示单选卡片，超过时显示下拉框</td>
+<td><code>星火科技</code></td>
+</tr>
+<tr>
+<td>工作区名称</td>
+<td>用于页面展示</td>
+<td><code>研发团队</code></td>
+</tr>
+<tr>
+<td>唯一标识</td>
+<td>建议使用小写英文、数字和连字符；中文名称通常需要手动填写</td>
+<td><code>dev-team</code></td>
+</tr>
+</tbody></table></div>
+<p>**完成标志：**创建成功后，新工作区自动成为当前工作区，侧边栏底部显示它的名称。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-tenant-workspaces.png" alt="组织与工作区管理页面"></figure>
+<p><em>页面上方显示当前组织与工作区，下方按组织列出工作区卡片；有权限的成员可以进入控制台、切换工作区或管理成员。</em></p>
+<h3 id="管理组织成员与配额">管理组织成员与配额</h3>
+<p>在「组织与工作区」页面点击组织卡片上的「成员」，打开「<code>&lt;组织名&gt;</code> · 组织管理」。其中包含：</p>
+<ul>
+<li><strong>成员</strong>：输入邮箱或姓名搜索已注册用户，选择「成员 / 管理员」后点「邀请」；对现有成员可「设为管理员」「设为成员」「移除」；所有者可「转让 Owner」（转让后自己降为管理员，不可撤销）</li>
+<li><strong>配额</strong>：工作区 / Agent / 项目三项使用率，以及最大工作区、最大 Agent、最大项目、Token 预算</li>
+<li><strong>审计</strong>：组织级审计日志</li>
+</ul>
+<blockquote>
+<p>转让 Owner 是高风险操作。转让后当前所有者会降为管理员，且不能自行撤销。</p>
+</blockquote>
+<h2 id="24-切换工作区">2.4 切换工作区</h2>
+<p>页面中的项目、指标、文件和运行资源都属于当前工作区。执行操作前，先确认侧边栏底部显示的是目标工作区。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>适合场景</th>
+<th>可用条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>侧栏底部工作区切换器</td>
+<td>在任意业务页面快速切换</td>
+<td>至少有 2 个可写工作区</td>
+</tr>
+<tr>
+<td>「组织与工作区」页面</td>
+<td>同时查看组织、成员与工作区</td>
+<td>对目标工作区有访问权</td>
+</tr>
+<tr>
+<td>工作台「业务空间」</td>
+<td>在日常巡检时切换</td>
+<td>目标工作区处于可写状态</td>
+</tr>
+</tbody></table></div>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-console-switcher.png" alt="个人设置中的控制台切换入口"></figure>
+<p><em>个人设置同时提供业务控制台、管理控制台和平台运营中心入口；只有具备对应权限的控制台才会显示。工作区切换仍在侧边栏、组织与工作区页面或工作台中完成。</em></p>
+<p>只读工作区在这些入口中会置灰或禁用，并带有「仅查看」提示。它适用于归档和审计，不能通过普通成员权限提升绕过。</p>
+<h2 id="25-认识界面导航">2.5 认识界面导航</h2>
+<h3 id="顶栏">顶栏</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>控件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>放大镜</td>
+<td>打开命令面板，快捷键 <code>Ctrl/⌘ + K</code></td>
+</tr>
+<tr>
+<td>滑杆</td>
+<td>打开「界面偏好」抽屉</td>
+</tr>
+<tr>
+<td>↻ 刷新</td>
+<td>刷新当前页面数据</td>
+</tr>
+<tr>
+<td>日/月</td>
+<td>切换浅色与深色主题</td>
+</tr>
+<tr>
+<td>铃铛</td>
+<td>打开消息中心；未读数超过 99 显示 <code>99+</code>，每 30 秒刷新</td>
+</tr>
+<tr>
+<td>头像</td>
+<td>进入个人设置</td>
+</tr>
+</tbody></table></div>
+<h3 id="命令面板">命令面板</h3>
+<p>按 <code>Ctrl/⌘ + K</code> 打开命令面板，可搜索菜单、项目、智能体、工作流、知识库、文件、构建、产品和集群。</p>
+<p>快捷操作包含「新建项目」「个人设置」「消息中心」；有治理权限时会出现「打开管理控制台」，超级管理员还会看到「打开平台运营中心」。</p>
+<h3 id="业务控制台侧边栏">业务控制台侧边栏</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th>菜单</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>顶层</td>
+<td>工作台、知识库</td>
+</tr>
+<tr>
+<td>产品交付</td>
+<td>产品、项目、发布计划、工作流、定时构建、模板中心</td>
+</tr>
+<tr>
+<td>运行观测</td>
+<td>运行实例、监控概览、日志查询</td>
+</tr>
+<tr>
+<td>配置与集成（默认折叠）</td>
+<td>密钥管理、外部集成、MCP 集成</td>
+</tr>
+<tr>
+<td>文件中心</td>
+<td>数据面、控制面、治理面</td>
+</tr>
+</tbody></table></div>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-workbench-overview.png" alt="业务控制台工作台与侧边栏"></figure>
+<p><em>工作台左侧是业务控制台导航，主区汇总项目、待办、迭代和业务空间；菜单会随当前工作区的功能开关变化。</em></p>
+<p>进入项目后，侧边栏会切换为项目导航：<code>← 全部项目</code>、当前项目名称，以及「项目概览 / 智能体 / 工作流 / 运行环境 / 配置」。</p>
+<h3 id="界面偏好">界面偏好</h3>
+<p>点击顶栏滑杆图标打开界面偏好。设置只保存在当前浏览器，不影响其他成员：</p>
+<ul>
+<li><strong>外观</strong>：主题模式（浅色 / 深色 / 跟随系统）、主题色、全局圆角、卡片样式（边框 / 阴影）</li>
+<li><strong>布局</strong>：深色侧边栏、显示菜单图标</li>
+<li><strong>预设</strong>：默认、深色侧边栏、紧凑、极简</li>
+<li><strong>通用</strong>：快捷键说明，按钮「重置配置」「完成」</li>
+</ul>
+<h2 id="26-十分钟跑通第一条链路">2.6 十分钟跑通第一条链路</h2>
+<p>以下流程以管理员账号为例。开始前应已具备 Git、Jenkins、镜像仓库配置和至少一个授权集群；如果平台开启了代码扫描，还需要 Sonarqube 密钥。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>位置</th>
+<th>操作</th>
+<th>完成标志</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>/config/secrets</code></td>
+<td>先创建两条配置：<code>GitLab</code>（含访问令牌）、<code>Jenkins</code>（含用户名/密码/Token）</td>
+<td>连接状态显示「成功」</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>/templates</code></td>
+<td>确认存在 Deployment / Service / Jenkinsfile 模板（没有就创建）</td>
+<td>列表里有可用模板</td>
+</tr>
+<tr>
+<td>3</td>
+<td>工作台 →「创建项目」</td>
+<td>三步向导填完</td>
+<td>跳转到项目详情，状态「配置中」</td>
+</tr>
+<tr>
+<td>4</td>
+<td>项目详情</td>
+<td>点「提交审核」并确认</td>
+<td>状态变「审核中」</td>
+</tr>
+<tr>
+<td>5</td>
+<td>同上（审核员账号）</td>
+<td>点「审核」，选「通过」</td>
+<td>状态变「审核通过」</td>
+</tr>
+<tr>
+<td>6</td>
+<td>项目详情 →「运行环境」</td>
+<td>确认已有授权集群，第一位为「构建集群」</td>
+<td>列表中有集群</td>
+</tr>
+<tr>
+<td>7</td>
+<td>项目详情 →「发布」</td>
+<td>选目标集群、Git 引用，点「开始部署」</td>
+<td>自动切到「Build日志」</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Build日志</td>
+<td>观察 <code>准备中 → 构建中 → 部署中 → 成功</code></td>
+<td>标签页切到发布态</td>
+</tr>
+</tbody></table></div>
+<p>部署成功后，项目进入发布态。「概览」页会显示 Pod、Service、外部地址、日志采集和健康检测。</p>
+<h3 id="关键页面对照">关键页面对照</h3>
+<h4 id="1-准备交付密钥">1. 准备交付密钥</h4>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-secrets-redacted.png" alt="服务连接配置管理"></figure>
+<p><em>服务连接配置统一管理 GitLab、Jenkins、Harbor 等外部服务。每条配置可以测试连接；状态为“成功”后再进入项目创建。页面不会在列表中明文展示令牌。</em></p>
+<h4 id="2-确认可用模板">2. 确认可用模板</h4>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-templates-center.png" alt="模板中心的项目模板"></figure>
+<p><em>模板中心提供 Deployment、Service、Jenkinsfile 等项目模板。创建项目前应确认目标模板存在、状态可用，并与目标 Kubernetes 版本兼容。</em></p>
+<h4 id="3-创建项目">3. 创建项目</h4>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-create.png" alt="创建项目基本信息"></figure>
+<p><em>创建向导第 1 步确定业务空间、项目英文名和显示名称。点击“下一步”后项目立即创建；中途退出会保留为“配置中”。</em></p>
+<h4 id="4-完成审核">4. 完成审核</h4>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-review-modal.png" alt="项目审核弹窗"></figure>
+<p><em>审核员在弹窗中核对项目基本信息和生成模板，选择“通过”或“拒绝”。拒绝时必须填写审核意见，供提交人修改。</em></p>
+<h4 id="5-提交部署">5. 提交部署</h4>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-deploy-modal.png" alt="部署项目弹窗"></figure>
+<p><em>部署弹窗用于选择目标集群、Git 引用和镜像版本。顶部前置检查会列出审核、集群或密钥缺项，全部满足后才能开始部署。</em></p>
+<h4 id="6-观察构建与部署">6. 观察构建与部署</h4>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-project-buildlog-history.png" alt="Build 日志与构建历史"></figure>
+<p><em>左侧 Build history 保存每次构建、发布、回滚或同步记录；右侧控制台输出按“准备 → 构建 → 部署”持续追加日志。状态变为“成功”才表示链路完成。</em></p>
+<h3 id="卡住时从哪里排查">卡住时从哪里排查</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>优先查看</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>找不到项目或数据不对</td>
+<td>当前工作区是否正确</td>
+</tr>
+<tr>
+<td>无法提交审核</td>
+<td>项目第 2、3 步配置是否完整</td>
+</tr>
+<tr>
+<td>看不到「审核」按钮</td>
+<td>当前账号是否具有审核权限</td>
+</tr>
+<tr>
+<td>「发布」按钮不可用</td>
+<td>审核状态、授权集群和三类交付密钥</td>
+</tr>
+<tr>
+<td>Build 日志停在准备或构建阶段</td>
+<td>Git、Jenkins 和镜像仓库连接状态</td>
+</tr>
+<tr>
+<td>部署失败</td>
+<td>Build 日志末尾错误、目标集群状态和生成的 YAML</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div> <nav class="doc-pager" aria-label="章节翻页"> <a class="doc-pager__link" href="/SparkOpsDoc/guide/01-overview/"> <span class="doc-pager__eyebrow">← 上一章</span> <span class="doc-pager__title">01. 平台概览</span> </a> <a class="doc-pager__link doc-pager__link--next" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-pager__eyebrow">下一章 →</span> <span class="doc-pager__title">03. 工作台</span> </a> </nav> </article> <aside class="doc-toc" aria-label="本页目录"> <p class="doc-toc__title">本页目录</p> <nav> <a class="toc-link" href="#21-开始前检查" data-toc-id="21-开始前检查"> 2.1 开始前检查 </a><a class="toc-link" href="#22-登录或注册" data-toc-id="22-登录或注册"> 2.2 登录或注册 </a><a class="toc-link toc-link--3" href="#选择登录方式" data-toc-id="选择登录方式"> 选择登录方式 </a><a class="toc-link toc-link--3" href="#本地演示账号" data-toc-id="本地演示账号"> 本地演示账号 </a><a class="toc-link toc-link--3" href="#注册新账号" data-toc-id="注册新账号"> 注册新账号 </a><a class="toc-link" href="#23-创建组织与工作区" data-toc-id="23-创建组织与工作区"> 2.3 创建组织与工作区 </a><a class="toc-link toc-link--3" href="#新建组织" data-toc-id="新建组织"> 新建组织 </a><a class="toc-link toc-link--3" href="#新建工作区" data-toc-id="新建工作区"> 新建工作区 </a><a class="toc-link toc-link--3" href="#管理组织成员与配额" data-toc-id="管理组织成员与配额"> 管理组织成员与配额 </a><a class="toc-link" href="#24-切换工作区" data-toc-id="24-切换工作区"> 2.4 切换工作区 </a><a class="toc-link" href="#25-认识界面导航" data-toc-id="25-认识界面导航"> 2.5 认识界面导航 </a><a class="toc-link toc-link--3" href="#顶栏" data-toc-id="顶栏"> 顶栏 </a><a class="toc-link toc-link--3" href="#命令面板" data-toc-id="命令面板"> 命令面板 </a><a class="toc-link toc-link--3" href="#业务控制台侧边栏" data-toc-id="业务控制台侧边栏"> 业务控制台侧边栏 </a><a class="toc-link toc-link--3" href="#界面偏好" data-toc-id="界面偏好"> 界面偏好 </a><a class="toc-link" href="#26-十分钟跑通第一条链路" data-toc-id="26-十分钟跑通第一条链路"> 2.6 十分钟跑通第一条链路 </a><a class="toc-link toc-link--3" href="#关键页面对照" data-toc-id="关键页面对照"> 关键页面对照 </a><a class="toc-link toc-link--3" href="#1-准备交付密钥" data-toc-id="1-准备交付密钥"> 1. 准备交付密钥 </a><a class="toc-link toc-link--3" href="#2-确认可用模板" data-toc-id="2-确认可用模板"> 2. 确认可用模板 </a><a class="toc-link toc-link--3" href="#3-创建项目" data-toc-id="3-创建项目"> 3. 创建项目 </a><a class="toc-link toc-link--3" href="#4-完成审核" data-toc-id="4-完成审核"> 4. 完成审核 </a><a class="toc-link toc-link--3" href="#5-提交部署" data-toc-id="5-提交部署"> 5. 提交部署 </a><a class="toc-link toc-link--3" href="#6-观察构建与部署" data-toc-id="6-观察构建与部署"> 6. 观察构建与部署 </a><a class="toc-link toc-link--3" href="#卡住时从哪里排查" data-toc-id="卡住时从哪里排查"> 卡住时从哪里排查 </a> </nav> </aside> <script type="module">const c=[...document.querySelectorAll(".toc-link")];if(c.length>0){const i=new Map(c.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=[...document.querySelectorAll(".prose h2[id], .prose h3[id]")].filter(e=>i.has(e.id)),s=e=>{c.forEach(o=>{const n=decodeURIComponent(o.hash.slice(1))===e;o.classList.toggle("is-active",n),n?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})};if(t.length>0){s(t[0].id);const e=()=>{const d=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?t[t.length-1]:t.reduce((l,r)=>r.getBoundingClientRect().top<=120?r:l,t[0]);s(d.id)};e();const o=new IntersectionObserver(e,{rootMargin:"-100px 0px -68% 0px",threshold:[0,1]});t.forEach(n=>o.observe(n)),window.addEventListener("scroll",e,{passive:!0})}}</script> </div> </div>  </main> <footer class="site-footer wrap"> <span>© 2026 Boyang Wang · SparkOps Agent</span> <span> <a href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">GitHub</a>
+·
+<a href="/SparkOpsDoc/">手册首页</a> </span> </footer> <script type="module">const t="#0d1422",o="#f5f7fb",c=document.querySelector("#theme-toggle");c?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("sparkops-theme",e?"dark":"light"),document.querySelector("#theme-color")?.setAttribute("content",e?t:o)});</script></body></html>

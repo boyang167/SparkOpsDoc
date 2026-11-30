@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="监控概览、日志查看器、操作日志、审计、服务器状态与站内信。"><meta id="theme-color" name="theme-color" content="#f5f7fb"><script>
+      {
+        const LIGHT = '#f5f7fb';
+        const DARK = '#0d1422';
+        const initial = localStorage.getItem('sparkops-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', initial === 'dark');
+        document.querySelector('#theme-color')?.setAttribute('content', initial === 'dark' ? DARK : LIGHT);
+      }
+    </script><title>观测与通知 · SparkOps Agent 手册</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/SparkOpsDoc/_astro/_slug_.Dpv8rF1B.css"></head> <body> <header class="site-header"> <div class="wrap site-header__inner"> <a class="brand" href="/SparkOpsDoc/"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-text"> <span class="brand-name">SparkOps Agent</span> <span class="brand-sub">User Guide</span> </span> </a> <div class="header-actions"> <a class="header-link header-link--hide-sm" href="/SparkOpsDoc/#chapters">章节目录</a> <a class="header-link header-link--hide-sm" href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">
+源码仓库 ↗
+</a> <button type="button" class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"></path> <circle cx="12" cy="12" r="3.6"></circle> </svg> </button> </div> </div> </header> <main>  <div class="doc-shell wrap"> <div class="doc-layout"> <nav class="doc-sidebar" aria-label="章节目录"> <div class="doc-sidebar__toggle"> <input type="checkbox" id="doc-nav-toggle" class="doc-sidebar__toggle-input"> <label class="doc-sidebar__toggle-label" for="doc-nav-toggle"> <span>章节目录</span> <span class="doc-sidebar__toggle-current"> 11 · 观测与通知 </span> <span class="doc-sidebar__toggle-icon" aria-hidden="true"></span> </label> </div> <p class="doc-sidebar__title">全部章节</p> <ul class="doc-nav"> <li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/01-overview/"> <span class="doc-nav__num">01</span> <span>平台概览</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-nav__num">02</span> <span>快速开始</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-nav__num">03</span> <span>工作台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-nav__num">04</span> <span>项目</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-nav__num">05</span> <span>智能体与知识库</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-nav__num">06</span> <span>产品、迭代与发布计划</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-nav__num">07</span> <span>交付与运行</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-nav__num">08</span> <span>Kubernetes 插件</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-nav__num">09</span> <span>文件中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-nav__num">10</span> <span>配置与集成</span> </a> </li><li> <a class="doc-nav__link is-active" href="/SparkOpsDoc/guide/11-observability/" aria-current="page"> <span class="doc-nav__num">11</span> <span>观测与通知</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-nav__num">12</span> <span>管理控制台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/13-platform-ops/"> <span class="doc-nav__num">13</span> <span>平台运营中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-nav__num">14</span> <span>常见问题</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/15-glossary/"> <span class="doc-nav__num">15</span> <span>术语表</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/16-appendix/"> <span class="doc-nav__num">16</span> <span>附录</span> </a> </li> </ul> </nav> <article class="doc-main"> <nav class="doc-breadcrumb" aria-label="面包屑"> <a href="/SparkOpsDoc/">手册</a> <span aria-hidden="true">/</span> <span>第 11 章</span> </nav> <header class="doc-head"> <p class="eyebrow"> Chapter 11 </p> <h1>11. 观测与通知</h1> <p>监控概览、日志查看器、操作日志、审计、服务器状态与站内信。</p> </header> <div class="prose"><p>观测与通知用于查看外部监控入口、排查日志和接收站内消息。管理控制台还提供操作日志、组织审计和服务器状态等管理视图。</p>
+<h2 id="101-监控概览">10.1 监控概览</h2>
+<p>地址：<code>/monitor/overview</code>，页面提供 Grafana 和 Prometheus 两个外部监控入口。</p>
+<p>当前实机状态为：</p>
+<ul>
+<li>Grafana 未配置，页面提示可在系统配置中设置地址。</li>
+<li>Prometheus 未配置，需在系统配置中设置 <code>prometheus_url</code>。</li>
+</ul>
+<p>完成配置后，Grafana 可用于查看仪表盘和告警，Prometheus 可用于指标采集与 PromQL 查询。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-monitor-overview.png" alt="监控概览（Grafana 与 Prometheus 均未配置）"></figure>
+<h2 id="102-日志查看器">10.2 日志查看器</h2>
+<p>地址：<code>/monitor/log-viewer</code>，页面包含四个页签：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>页签</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>结构化日志</td>
+<td>按级别、类型、关键词或 Trace ID 查询日志</td>
+</tr>
+<tr>
+<td>本地文件</td>
+<td>查看服务器本地日志文件</td>
+</tr>
+<tr>
+<td>Trace 追踪</td>
+<td>按 Trace ID 关联排查请求链路</td>
+</tr>
+<tr>
+<td>Metrics 指标</td>
+<td>查看运行指标</td>
+</tr>
+</tbody></table></div>
+<p>当前实机请求显示「服务返回了无法解析的响应」，结构化日志列表暂无匹配数据。这是需要排查的异常状态，不代表日志查询能力正常可用。建议检查接口响应格式、服务端日志以及前后端版本是否匹配。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-log-viewer.png" alt="日志查看器当前排障状态"></figure>
+<h2 id="103-站内信">10.3 站内信</h2>
+<p>地址：<code>/notifications</code>，页面标题为「站内信」。</p>
+<p>站内信覆盖构建、工作流、Agent 运行和项目审核消息。页面提供：</p>
+<ul>
+<li>「全部」和「未读」筛选；</li>
+<li>「全部标为已读」操作；</li>
+<li>按日期分组的消息列表；</li>
+<li>每条消息的标题、状态、时间和未读标记。</li>
+</ul>
+<p>点击消息后可进入对应业务页面并处理相关事项。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-notifications-current.png" alt="站内信"></figure>
+<h2 id="104-管理控制台观测能力">10.4 管理控制台观测能力</h2>
+<p>管理控制台还提供以下页面：</p>
+<ul>
+<li><strong>操作日志</strong>：按请求方法、路径和状态码筛选操作记录，查看请求 ID、链路 ID、延迟及错误信息。</li>
+<li><strong>组织审计</strong>：查看组织成员和组织管理相关的审计记录。</li>
+<li><strong>服务器状态</strong>：查看运行时、内存、Goroutine、运行时长等服务进程状态。</li>
+</ul>
+<p>这些页面主要用于管理员排障和审计。查看请求或响应内容时，应避免复制、公开其中可能包含的凭据和敏感数据。</p>
+<h2 id="105-部署统计">10.5 部署统计</h2>
+<p>部署统计页按日期和项目汇总部署次数，可用于观察项目交付活动。若需要更完整的指标趋势，应先正确配置 Prometheus 和 Grafana。</p>
+<h2 id="106-常见问题">10.6 常见问题</h2>
+<p><strong>监控概览没有可跳转的地址。</strong></p>
+<p>先在系统配置中设置 Grafana 地址和 <code>prometheus_url</code>。</p>
+<p><strong>日志查看器提示响应无法解析。</strong></p>
+<p>这是接口返回异常的排障状态，应检查后端响应、服务端日志和版本兼容性，不能按“暂无日志”处理。</p>
+<p><strong>没有收到站内信。</strong></p>
+<p>先检查「全部」与「未读」筛选，再确认相关构建、工作流、Agent 或审核事件是否实际发生。</p>
+<hr>
+</div> <nav class="doc-pager" aria-label="章节翻页"> <a class="doc-pager__link" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-pager__eyebrow">← 上一章</span> <span class="doc-pager__title">10. 配置与集成</span> </a> <a class="doc-pager__link doc-pager__link--next" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-pager__eyebrow">下一章 →</span> <span class="doc-pager__title">12. 管理控制台</span> </a> </nav> </article> <aside class="doc-toc" aria-label="本页目录"> <p class="doc-toc__title">本页目录</p> <nav> <a class="toc-link" href="#101-监控概览" data-toc-id="101-监控概览"> 10.1 监控概览 </a><a class="toc-link" href="#102-日志查看器" data-toc-id="102-日志查看器"> 10.2 日志查看器 </a><a class="toc-link" href="#103-站内信" data-toc-id="103-站内信"> 10.3 站内信 </a><a class="toc-link" href="#104-管理控制台观测能力" data-toc-id="104-管理控制台观测能力"> 10.4 管理控制台观测能力 </a><a class="toc-link" href="#105-部署统计" data-toc-id="105-部署统计"> 10.5 部署统计 </a><a class="toc-link" href="#106-常见问题" data-toc-id="106-常见问题"> 10.6 常见问题 </a> </nav> </aside> <script type="module">const c=[...document.querySelectorAll(".toc-link")];if(c.length>0){const i=new Map(c.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=[...document.querySelectorAll(".prose h2[id], .prose h3[id]")].filter(e=>i.has(e.id)),s=e=>{c.forEach(o=>{const n=decodeURIComponent(o.hash.slice(1))===e;o.classList.toggle("is-active",n),n?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})};if(t.length>0){s(t[0].id);const e=()=>{const d=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?t[t.length-1]:t.reduce((l,r)=>r.getBoundingClientRect().top<=120?r:l,t[0]);s(d.id)};e();const o=new IntersectionObserver(e,{rootMargin:"-100px 0px -68% 0px",threshold:[0,1]});t.forEach(n=>o.observe(n)),window.addEventListener("scroll",e,{passive:!0})}}</script> </div> </div>  </main> <footer class="site-footer wrap"> <span>© 2026 Boyang Wang · SparkOps Agent</span> <span> <a href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">GitHub</a>
+·
+<a href="/SparkOpsDoc/">手册首页</a> </span> </footer> <script type="module">const t="#0d1422",o="#f5f7fb",c=document.querySelector("#theme-toggle");c?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("sparkops-theme",e?"dark":"light"),document.querySelector("#theme-color")?.setAttribute("content",e?t:o)});</script></body></html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="用一分钟完成日常巡检：看指标、处理待办、跟进迭代并确认业务空间。"><meta id="theme-color" name="theme-color" content="#f5f7fb"><script>
+      {
+        const LIGHT = '#f5f7fb';
+        const DARK = '#0d1422';
+        const initial = localStorage.getItem('sparkops-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', initial === 'dark');
+        document.querySelector('#theme-color')?.setAttribute('content', initial === 'dark' ? DARK : LIGHT);
+      }
+    </script><title>工作台 · SparkOps Agent 手册</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/SparkOpsDoc/_astro/_slug_.Dpv8rF1B.css"></head> <body> <header class="site-header"> <div class="wrap site-header__inner"> <a class="brand" href="/SparkOpsDoc/"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-text"> <span class="brand-name">SparkOps Agent</span> <span class="brand-sub">User Guide</span> </span> </a> <div class="header-actions"> <a class="header-link header-link--hide-sm" href="/SparkOpsDoc/#chapters">章节目录</a> <a class="header-link header-link--hide-sm" href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">
+源码仓库 ↗
+</a> <button type="button" class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"></path> <circle cx="12" cy="12" r="3.6"></circle> </svg> </button> </div> </div> </header> <main>  <div class="doc-shell wrap"> <div class="doc-layout"> <nav class="doc-sidebar" aria-label="章节目录"> <div class="doc-sidebar__toggle"> <input type="checkbox" id="doc-nav-toggle" class="doc-sidebar__toggle-input"> <label class="doc-sidebar__toggle-label" for="doc-nav-toggle"> <span>章节目录</span> <span class="doc-sidebar__toggle-current"> 03 · 工作台 </span> <span class="doc-sidebar__toggle-icon" aria-hidden="true"></span> </label> </div> <p class="doc-sidebar__title">全部章节</p> <ul class="doc-nav"> <li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/01-overview/"> <span class="doc-nav__num">01</span> <span>平台概览</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-nav__num">02</span> <span>快速开始</span> </a> </li><li> <a class="doc-nav__link is-active" href="/SparkOpsDoc/guide/03-workbench/" aria-current="page"> <span class="doc-nav__num">03</span> <span>工作台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-nav__num">04</span> <span>项目</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-nav__num">05</span> <span>智能体与知识库</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-nav__num">06</span> <span>产品、迭代与发布计划</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-nav__num">07</span> <span>交付与运行</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-nav__num">08</span> <span>Kubernetes 插件</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-nav__num">09</span> <span>文件中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-nav__num">10</span> <span>配置与集成</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/11-observability/"> <span class="doc-nav__num">11</span> <span>观测与通知</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-nav__num">12</span> <span>管理控制台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/13-platform-ops/"> <span class="doc-nav__num">13</span> <span>平台运营中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-nav__num">14</span> <span>常见问题</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/15-glossary/"> <span class="doc-nav__num">15</span> <span>术语表</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/16-appendix/"> <span class="doc-nav__num">16</span> <span>附录</span> </a> </li> </ul> </nav> <article class="doc-main"> <nav class="doc-breadcrumb" aria-label="面包屑"> <a href="/SparkOpsDoc/">手册</a> <span aria-hidden="true">/</span> <span>第 03 章</span> </nav> <header class="doc-head"> <p class="eyebrow"> Chapter 03 </p> <h1>03. 工作台</h1> <p>用一分钟完成日常巡检：看指标、处理待办、跟进迭代并确认业务空间。</p> </header> <div class="prose"><p>工作台地址为 <code>/dashboard/workplace</code>，也是登录后的默认落点。它不是完整的数据报表，而是一张<strong>今日行动清单</strong>：先确认工作区，再看项目状态，最后处理迭代、发布和异常变更。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-workbench-overview.png" alt="工作台概览"></figure>
+<p><em>工作台从上到下依次展示四个指标、需要关注的项目、业务空间和进行中的迭代；右上角可以直接创建项目。</em></p>
+<h3 id="一分钟巡检顺序">一分钟巡检顺序</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>看到什么</th>
+<th>该做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>业务空间</td>
+<td>确认当前工作区，避免在错误空间操作</td>
+</tr>
+<tr>
+<td>2</td>
+<td>可发布项目</td>
+<td>决定是否进入项目执行发布</td>
+</tr>
+<tr>
+<td>3</td>
+<td>需要关注</td>
+<td>处理审核中、已驳回或配置中的项目</td>
+</tr>
+<tr>
+<td>4</td>
+<td>进行中的迭代与发布计划</td>
+<td>跟进工作项、审批或执行状态</td>
+</tr>
+<tr>
+<td>5</td>
+<td>最近变更</td>
+<td>排查失败或未完成的操作</td>
+</tr>
+</tbody></table></div>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-workplace.png" alt="工作台核心功能区域"></figure>
+<p><em>工作台核心区域把四项指标、需要关注、业务空间和进行中的迭代放在同一屏。点击项目或迭代名称进入详情，点击业务空间卡片切换工作区。</em></p>
+<h2 id="31-先看四个指标">3.1 先看四个指标</h2>
+<p>顶部指标用于快速判断当前工作区的交付负载：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>含义</th>
+<th>数量大于 0 时</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>项目</td>
+<td>当前工作区的项目总数</td>
+<td>进入项目管理查看状态分布</td>
+</tr>
+<tr>
+<td>可发布</td>
+<td>已通过审核、可以部署的项目数</td>
+<td>确认发布窗口和目标集群后执行发布</td>
+</tr>
+<tr>
+<td>进行中迭代</td>
+<td>当前处于进行中状态的迭代数</td>
+<td>进入产品迭代检查工作项进度</td>
+</tr>
+<tr>
+<td>发布计划</td>
+<td>规划中、待审批或执行中的发布计划数</td>
+<td>进入发布计划处理审批或执行</td>
+</tr>
+</tbody></table></div>
+<p>指标始终跟随当前工作区变化。数据加载期间可能暂时显示 <code>—</code>，这不表示数量为零；等待加载完成或点击顶栏刷新按钮后再判断。</p>
+<p>右上角「创建项目」会打开项目创建向导。创建前先确认当前工作区，项目创建后不能在页面中直接迁移到其他工作区。</p>
+<h2 id="32-处理需要关注">3.2 处理需要关注</h2>
+<p>「需要关注」集中展示当前需要采取动作的项目。点击项目名称即可进入详情继续处理。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目状态</th>
+<th>含义</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>配置中</code></td>
+<td>项目第 2、3 步尚未完成</td>
+<td>点击「继续配置」补齐 Git、运行资源和模板</td>
+</tr>
+<tr>
+<td><code>审核中</code></td>
+<td>已提交，等待审核</td>
+<td>审核员进入项目执行审核；提交人等待结果</td>
+</tr>
+<tr>
+<td><code>已驳回</code></td>
+<td>审核未通过</td>
+<td>阅读审核意见，修改后重新提交</td>
+</tr>
+<tr>
+<td><code>可发布</code></td>
+<td>审核通过，尚未部署</td>
+<td>确认集群和密钥后执行发布</td>
+</tr>
+</tbody></table></div>
+<p>如果没有需要特别处理的状态，该区域可能显示为「项目」，用于快速访问当前项目，而不是表示系统异常。</p>
+<h2 id="33-切换业务空间">3.3 切换业务空间</h2>
+<p>「业务空间」列出当前账号有权进入的工作区，当前工作区会高亮显示。点击其他可写工作区后，项目、指标、迭代和发布计划会一起切换。</p>
+<p>切换前请注意：</p>
+<ul>
+<li>目标工作区必须处于可写状态；只读工作区会禁用；</li>
+<li>页面切换后先核对高亮工作区，再创建项目或执行发布；</li>
+<li>没有可用工作区时显示「暂无可用工作区」，应联系组织管理员邀请或创建工作区。</li>
+</ul>
+<blockquote>
+<p>工作台切换适合日常操作。需要查看组织成员、配额或所有工作区时，请进入<strong>个人设置 → 组织与工作区</strong>。</p>
+</blockquote>
+<h2 id="34-跟进迭代与发布">3.4 跟进迭代与发布</h2>
+<p>「进行中的迭代」展示迭代名称、所属产品、工作项数量和完成情况。点击迭代可进入对应产品，继续查看看板和工作项。</p>
+<p>有进行中的发布计划时，工作台还会展示计划名称、所属产品、关联迭代和当前状态。点击后进入发布计划详情。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>区域状态</th>
+<th>含义</th>
+<th>建议动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>有进行中迭代</td>
+<td>团队仍有工作项在推进</td>
+<td>检查阻塞项和完成率</td>
+</tr>
+<tr>
+<td>迭代区域为空</td>
+<td>当前工作区没有进行中的迭代</td>
+<td>无需处理，或到产品中创建/启动迭代</td>
+</tr>
+<tr>
+<td>有待审批发布计划</td>
+<td>发布尚未进入执行阶段</td>
+<td>审核范围、检查项和目标环境</td>
+</tr>
+<tr>
+<td>有执行中发布计划</td>
+<td>发布流程正在运行</td>
+<td>打开详情跟踪步骤状态</td>
+</tr>
+</tbody></table></div>
+<h2 id="35-查看最近变更">3.5 查看最近变更</h2>
+<p>「最近变更」展示近期创建、更新或删除操作，并标明对象、完成状态和时间。</p>
+<ul>
+<li>状态为成功：用于确认操作已经落地；</li>
+<li>状态为「未完成」：进入<strong>管理控制台 → 操作日志</strong>查看失败原因；</li>
+<li>记录不属于预期操作：核对操作人、工作区和对象，必要时联系管理员审计。</li>
+</ul>
+<p>最近变更用于快速发现异常，不替代完整审计日志。需要按操作人、资源类型或时间检索时，应使用操作日志。</p>
+<h2 id="36-区分两个-Dashboard">3.6 区分两个 Dashboard</h2>
+<p><code>/dashboard/workplace</code> 和 <code>/dashboard</code> 名称接近，但用途不同：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>地址</th>
+<th>页面定位</th>
+<th>适合完成</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/dashboard/workplace</code></td>
+<td>日常工作台</td>
+<td>查看指标、待办、迭代和业务空间</td>
+</tr>
+<tr>
+<td><code>/dashboard</code></td>
+<td>项目管理页</td>
+<td>筛选项目、查看 Workspace 与账号统计、创建项目</td>
+</tr>
+</tbody></table></div>
+<p>没有工作区时，<code>/dashboard</code> 会显示组织与工作区初始化引导。访问 <code>/dashboard?create=1</code> 会自动打开项目创建向导。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-dashboard.png" alt="项目管理页"></figure>
+<p><em>项目管理页以项目列表和筛选为核心；需要处理单个项目时从这里进入，需要判断今日待办时返回工作台。</em></p>
+<hr>
+</div> <nav class="doc-pager" aria-label="章节翻页"> <a class="doc-pager__link" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-pager__eyebrow">← 上一章</span> <span class="doc-pager__title">02. 快速开始</span> </a> <a class="doc-pager__link doc-pager__link--next" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-pager__eyebrow">下一章 →</span> <span class="doc-pager__title">04. 项目</span> </a> </nav> </article> <aside class="doc-toc" aria-label="本页目录"> <p class="doc-toc__title">本页目录</p> <nav> <a class="toc-link toc-link--3" href="#一分钟巡检顺序" data-toc-id="一分钟巡检顺序"> 一分钟巡检顺序 </a><a class="toc-link" href="#31-先看四个指标" data-toc-id="31-先看四个指标"> 3.1 先看四个指标 </a><a class="toc-link" href="#32-处理需要关注" data-toc-id="32-处理需要关注"> 3.2 处理需要关注 </a><a class="toc-link" href="#33-切换业务空间" data-toc-id="33-切换业务空间"> 3.3 切换业务空间 </a><a class="toc-link" href="#34-跟进迭代与发布" data-toc-id="34-跟进迭代与发布"> 3.4 跟进迭代与发布 </a><a class="toc-link" href="#35-查看最近变更" data-toc-id="35-查看最近变更"> 3.5 查看最近变更 </a><a class="toc-link" href="#36-区分两个-Dashboard" data-toc-id="36-区分两个-Dashboard"> 3.6 区分两个 Dashboard </a> </nav> </aside> <script type="module">const c=[...document.querySelectorAll(".toc-link")];if(c.length>0){const i=new Map(c.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=[...document.querySelectorAll(".prose h2[id], .prose h3[id]")].filter(e=>i.has(e.id)),s=e=>{c.forEach(o=>{const n=decodeURIComponent(o.hash.slice(1))===e;o.classList.toggle("is-active",n),n?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})};if(t.length>0){s(t[0].id);const e=()=>{const d=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?t[t.length-1]:t.reduce((l,r)=>r.getBoundingClientRect().top<=120?r:l,t[0]);s(d.id)};e();const o=new IntersectionObserver(e,{rootMargin:"-100px 0px -68% 0px",threshold:[0,1]});t.forEach(n=>o.observe(n)),window.addEventListener("scroll",e,{passive:!0})}}</script> </div> </div>  </main> <footer class="site-footer wrap"> <span>© 2026 Boyang Wang · SparkOps Agent</span> <span> <a href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">GitHub</a>
+·
+<a href="/SparkOpsDoc/">手册首页</a> </span> </footer> <script type="module">const t="#0d1422",o="#f5f7fb",c=document.querySelector("#theme-toggle");c?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("sparkops-theme",e?"dark":"light"),document.querySelector("#theme-color")?.setAttribute("content",e?t:o)});</script></body></html>

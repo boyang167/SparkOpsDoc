@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="构建中心、定时构建、运行实例与 Kubernetes 插件入口。"><meta id="theme-color" name="theme-color" content="#f5f7fb"><script>
+      {
+        const LIGHT = '#f5f7fb';
+        const DARK = '#0d1422';
+        const initial = localStorage.getItem('sparkops-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', initial === 'dark');
+        document.querySelector('#theme-color')?.setAttribute('content', initial === 'dark' ? DARK : LIGHT);
+      }
+    </script><title>交付与运行 · SparkOps Agent 手册</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/SparkOpsDoc/_astro/_slug_.Dpv8rF1B.css"></head> <body> <header class="site-header"> <div class="wrap site-header__inner"> <a class="brand" href="/SparkOpsDoc/"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-text"> <span class="brand-name">SparkOps Agent</span> <span class="brand-sub">User Guide</span> </span> </a> <div class="header-actions"> <a class="header-link header-link--hide-sm" href="/SparkOpsDoc/#chapters">章节目录</a> <a class="header-link header-link--hide-sm" href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">
+源码仓库 ↗
+</a> <button type="button" class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"></path> <circle cx="12" cy="12" r="3.6"></circle> </svg> </button> </div> </div> </header> <main>  <div class="doc-shell wrap"> <div class="doc-layout"> <nav class="doc-sidebar" aria-label="章节目录"> <div class="doc-sidebar__toggle"> <input type="checkbox" id="doc-nav-toggle" class="doc-sidebar__toggle-input"> <label class="doc-sidebar__toggle-label" for="doc-nav-toggle"> <span>章节目录</span> <span class="doc-sidebar__toggle-current"> 07 · 交付与运行 </span> <span class="doc-sidebar__toggle-icon" aria-hidden="true"></span> </label> </div> <p class="doc-sidebar__title">全部章节</p> <ul class="doc-nav"> <li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/01-overview/"> <span class="doc-nav__num">01</span> <span>平台概览</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-nav__num">02</span> <span>快速开始</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-nav__num">03</span> <span>工作台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-nav__num">04</span> <span>项目</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-nav__num">05</span> <span>智能体与知识库</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-nav__num">06</span> <span>产品、迭代与发布计划</span> </a> </li><li> <a class="doc-nav__link is-active" href="/SparkOpsDoc/guide/07-delivery-runtime/" aria-current="page"> <span class="doc-nav__num">07</span> <span>交付与运行</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-nav__num">08</span> <span>Kubernetes 插件</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-nav__num">09</span> <span>文件中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-nav__num">10</span> <span>配置与集成</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/11-observability/"> <span class="doc-nav__num">11</span> <span>观测与通知</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-nav__num">12</span> <span>管理控制台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/13-platform-ops/"> <span class="doc-nav__num">13</span> <span>平台运营中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-nav__num">14</span> <span>常见问题</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/15-glossary/"> <span class="doc-nav__num">15</span> <span>术语表</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/16-appendix/"> <span class="doc-nav__num">16</span> <span>附录</span> </a> </li> </ul> </nav> <article class="doc-main"> <nav class="doc-breadcrumb" aria-label="面包屑"> <a href="/SparkOpsDoc/">手册</a> <span aria-hidden="true">/</span> <span>第 07 章</span> </nav> <header class="doc-head"> <p class="eyebrow"> Chapter 07 </p> <h1>07. 交付与运行</h1> <p>构建中心、定时构建、运行实例与 Kubernetes 插件入口。</p> </header> <div class="prose"><h1 id="交付与运行">交付与运行</h1>
+<p>本章介绍构建中心、定时构建、运行实例和 Kubernetes 插件。页面中的 Mock 数据仅用于演示交互，不能据此判断生产集群的实际资源或状态。</p>
+<h2 id="71-构建中心">7.1 构建中心</h2>
+<p>地址：<code>/delivery/builds</code>（标题「构建中心」）。</p>
+<p>该页面通常从部署记录、站内信通知或直接输入地址进入。</p>
+<ul>
+<li>选择项目、填写分支后，可点「触发构建」。</li>
+<li>构建卡片显示构建号、分支、时间、Jenkins Job 和状态。</li>
+<li>点构建卡片进入详情，可查看状态、开始与结束时间、耗时和控制台日志。</li>
+<li>运行中的构建可中止；成功构建可作为回滚目标。</li>
+<li>控制台日志可复制或下载。</li>
+</ul>
+<p>若本地环境使用 Mock 交付驱动，页面日志是演示数据，不会真正调用 Jenkins。</p>
+<h2 id="72-定时构建">7.2 定时构建</h2>
+<p>地址：<code>/cronjobs</code>（标题「定时构建」）。</p>
+<p>页面顶部是项目选择器。选择项目后，可点「新建 CronJob」创建定时构建任务；当前项目没有任务时，页面显示空状态「暂无定时构建任务」。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-delivery-cronjobs.png" alt="定时构建 · 项目选择与空状态"></figure>
+<p>新建定时构建时填写：</p>
+<ul>
+<li>名称</li>
+<li>Cron 表达式</li>
+<li>分支</li>
+</ul>
+<p>已有任务会显示名称、Schedule、分支和操作入口。删除任务前会要求确认。</p>
+<h2 id="73-运行实例">7.3 运行实例</h2>
+<p>地址：<code>/runtime/pods</code>，页面标题为「K8s Pod」。</p>
+<p>截至 2026-11-30，当前页面明确标注为 <strong>Mock 集群</strong>，Pod 列表也是 Mock K8s 数据。选择项目 <code>test-repo</code> 后，可以看到状态为 <code>Running</code> 的 Pod；表格列为：</p>
+<ul>
+<li>名称</li>
+<li>命名空间</li>
+<li>状态</li>
+<li>节点</li>
+<li>镜像</li>
+<li>重启</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-runtime-pods.png" alt="运行实例 · Mock K8s Pod"></figure>
+<p>点 Pod 行可查看概览、日志和控制台等信息。Mock 页面适合确认产品交互和字段展示，但 <strong>Mock 视图不等于生产集群事实</strong>：其中的 Pod 名称、状态、节点、镜像、日志和终端内容都不能作为生产环境的运行依据。</p>
+<p>需要核对真实集群时，请进入 Kubernetes 插件，选择已接入的集群和命名空间后查看工作负载。</p>
+<h2 id="74-Kubernetes-插件">7.4 Kubernetes 插件</h2>
+<p>Kubernetes 插件通过 BFF 访问已接入集群。使用前先在页面右上选择集群；没有可用集群时，页面会提示先接入或选择集群。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-k8s-workloads-current.png" alt="Kubernetes 工作负载 · 已接入集群"></figure>
+<p>工作负载视图反映所选集群接口返回的资源，是核对真实集群状态的入口，与本章前述 Mock 运行实例不同。完整的集群、工作负载、网络、存储、安全、运维与扩展能力说明见 <a href="../08-kubernetes-plugin/">第 8 章《Kubernetes 插件》</a>。</p>
+<h2 id="75-交付实验页面">7.5 交付实验页面</h2>
+<p>Pipeline、Profile、Fleet 等实验页面使用前端 Mock 数据，用于演示概念和交互。部分修改只保存在当前浏览器或会话中，刷新或更换浏览器后可能恢复。</p>
+<p>日常交付请优先使用「项目 → 发布」或「产品 → 发布计划」，不要把实验页面数据当作实际发布记录。</p>
+</div> <nav class="doc-pager" aria-label="章节翻页"> <a class="doc-pager__link" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-pager__eyebrow">← 上一章</span> <span class="doc-pager__title">06. 产品、迭代与发布计划</span> </a> <a class="doc-pager__link doc-pager__link--next" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-pager__eyebrow">下一章 →</span> <span class="doc-pager__title">08. Kubernetes 插件</span> </a> </nav> </article> <aside class="doc-toc" aria-label="本页目录"> <p class="doc-toc__title">本页目录</p> <nav> <a class="toc-link" href="#71-构建中心" data-toc-id="71-构建中心"> 7.1 构建中心 </a><a class="toc-link" href="#72-定时构建" data-toc-id="72-定时构建"> 7.2 定时构建 </a><a class="toc-link" href="#73-运行实例" data-toc-id="73-运行实例"> 7.3 运行实例 </a><a class="toc-link" href="#74-Kubernetes-插件" data-toc-id="74-Kubernetes-插件"> 7.4 Kubernetes 插件 </a><a class="toc-link" href="#75-交付实验页面" data-toc-id="75-交付实验页面"> 7.5 交付实验页面 </a> </nav> </aside> <script type="module">const c=[...document.querySelectorAll(".toc-link")];if(c.length>0){const i=new Map(c.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=[...document.querySelectorAll(".prose h2[id], .prose h3[id]")].filter(e=>i.has(e.id)),s=e=>{c.forEach(o=>{const n=decodeURIComponent(o.hash.slice(1))===e;o.classList.toggle("is-active",n),n?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})};if(t.length>0){s(t[0].id);const e=()=>{const d=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?t[t.length-1]:t.reduce((l,r)=>r.getBoundingClientRect().top<=120?r:l,t[0]);s(d.id)};e();const o=new IntersectionObserver(e,{rootMargin:"-100px 0px -68% 0px",threshold:[0,1]});t.forEach(n=>o.observe(n)),window.addEventListener("scroll",e,{passive:!0})}}</script> </div> </div>  </main> <footer class="site-footer wrap"> <span>© 2026 Boyang Wang · SparkOps Agent</span> <span> <a href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">GitHub</a>
+·
+<a href="/SparkOpsDoc/">手册首页</a> </span> </footer> <script type="module">const t="#0d1422",o="#f5f7fb",c=document.querySelector("#theme-toggle");c?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("sparkops-theme",e?"dark":"light"),document.querySelector("#theme-color")?.setAttribute("content",e?t:o)});</script></body></html>

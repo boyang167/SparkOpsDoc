@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Kubernetes 集群、工作负载、网络、存储、安全、运维与扩展能力。"><meta id="theme-color" name="theme-color" content="#f5f7fb"><script>
+      {
+        const LIGHT = '#f5f7fb';
+        const DARK = '#0d1422';
+        const initial = localStorage.getItem('sparkops-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', initial === 'dark');
+        document.querySelector('#theme-color')?.setAttribute('content', initial === 'dark' ? DARK : LIGHT);
+      }
+    </script><title>Kubernetes 插件 · SparkOps Agent 手册</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/SparkOpsDoc/_astro/_slug_.Dpv8rF1B.css"></head> <body> <header class="site-header"> <div class="wrap site-header__inner"> <a class="brand" href="/SparkOpsDoc/"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-text"> <span class="brand-name">SparkOps Agent</span> <span class="brand-sub">User Guide</span> </span> </a> <div class="header-actions"> <a class="header-link header-link--hide-sm" href="/SparkOpsDoc/#chapters">章节目录</a> <a class="header-link header-link--hide-sm" href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">
+源码仓库 ↗
+</a> <button type="button" class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"></path> <circle cx="12" cy="12" r="3.6"></circle> </svg> </button> </div> </div> </header> <main>  <div class="doc-shell wrap"> <div class="doc-layout"> <nav class="doc-sidebar" aria-label="章节目录"> <div class="doc-sidebar__toggle"> <input type="checkbox" id="doc-nav-toggle" class="doc-sidebar__toggle-input"> <label class="doc-sidebar__toggle-label" for="doc-nav-toggle"> <span>章节目录</span> <span class="doc-sidebar__toggle-current"> 08 · Kubernetes 插件 </span> <span class="doc-sidebar__toggle-icon" aria-hidden="true"></span> </label> </div> <p class="doc-sidebar__title">全部章节</p> <ul class="doc-nav"> <li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/01-overview/"> <span class="doc-nav__num">01</span> <span>平台概览</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-nav__num">02</span> <span>快速开始</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-nav__num">03</span> <span>工作台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-nav__num">04</span> <span>项目</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-nav__num">05</span> <span>智能体与知识库</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-nav__num">06</span> <span>产品、迭代与发布计划</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-nav__num">07</span> <span>交付与运行</span> </a> </li><li> <a class="doc-nav__link is-active" href="/SparkOpsDoc/guide/08-kubernetes-plugin/" aria-current="page"> <span class="doc-nav__num">08</span> <span>Kubernetes 插件</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-nav__num">09</span> <span>文件中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-nav__num">10</span> <span>配置与集成</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/11-observability/"> <span class="doc-nav__num">11</span> <span>观测与通知</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-nav__num">12</span> <span>管理控制台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/13-platform-ops/"> <span class="doc-nav__num">13</span> <span>平台运营中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-nav__num">14</span> <span>常见问题</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/15-glossary/"> <span class="doc-nav__num">15</span> <span>术语表</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/16-appendix/"> <span class="doc-nav__num">16</span> <span>附录</span> </a> </li> </ul> </nav> <article class="doc-main"> <nav class="doc-breadcrumb" aria-label="面包屑"> <a href="/SparkOpsDoc/">手册</a> <span aria-hidden="true">/</span> <span>第 08 章</span> </nav> <header class="doc-head"> <p class="eyebrow"> Chapter 08 </p> <h1>08. Kubernetes 插件</h1> <p>Kubernetes 集群、工作负载、网络、存储、安全、运维与扩展能力。</p> </header> <div class="prose"><h1 id="Kubernetes-插件">Kubernetes 插件</h1>
+<p>Kubernetes 插件用于查看和管理当前工作区已获授权的 Kubernetes 集群。本章覆盖插件侧边栏中的全部功能，包括核心资源、终端与诊断工具，以及 OpenKruise、KubeBlocks、KubeVela 等扩展能力。</p>
+<p>插件页面读取的是所选集群的实际资源，不是第 7 章「运行实例」中的 Mock 数据。资源是否可见、按钮是否可用，取决于当前账号权限、工作区授权、集群版本和已安装的 CRD 或控制器。</p>
+<h2 id="81-使用前准备与集群选择">8.1 使用前准备与集群选择</h2>
+<p>使用插件前，需要完成以下准备：</p>
+<ol>
+<li>平台超级管理员在「平台运营中心 → 集群管理」接入集群。</li>
+<li>将集群授权给当前工作区。</li>
+<li>工作区管理员在「管理控制台 → 工作区插件」确认 Kubernetes 插件已启用。</li>
+<li>当前用户具备相应菜单和接口权限；AI Chat 等功能还要求 <code>governance:admin</code>。</li>
+</ol>
+<p>大多数页面顶部都有集群选择器。切换集群后，页面中的命名空间和资源列表会重新加载；涉及命名空间资源时，还需要选择 Namespace。未选择集群或没有授权集群时，页面不会查询资源。</p>
+<blockquote>
+<p>集群 ID、API Server、KubeConfig、Token、证书、Secret 内容和内部地址都属于敏感信息。不要把它们复制到文档、聊天记录或问题单；本章截图已遮盖相关值。</p>
+</blockquote>
+<h2 id="82-集群管理">8.2 集群管理</h2>
+<p>地址：<code>/plugins/kubernetes/clusters</code>。</p>
+<p>集群管理列出当前工作区登记的 Kubernetes 集群，显示名称、连接状态和 Prometheus 配置状态。可按名称查询，页面提供新增和批量删除入口；每个集群还可执行：</p>
+<ul>
+<li><strong>授权</strong>：把集群使用权分配给用户或角色。</li>
+<li><strong>关联</strong>：关联 KubeVela / Velaux 集群。</li>
+<li><strong>变更</strong>：修改接入和扩展配置。</li>
+<li><strong>删除</strong>：移除平台中的集群登记。</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-clusters.png" alt="Kubernetes 集群管理 · 列表与操作"></figure>
+<p>新增或变更时可能涉及 KubeConfig、Token、API Server、Prometheus、Velaux 和 LLM 参数，应只在受控页面填写。删除前先确认工作区内没有发布计划、工作负载或运维流程继续依赖该集群。删除平台登记不等于安全地下线集群中的资源。</p>
+<h2 id="83-工作负载">8.3 工作负载</h2>
+<p>地址：<code>/plugins/kubernetes/workloads</code>。</p>
+<p>工作负载页面按 Namespace 查看：</p>
+<ul>
+<li>Deployments</li>
+<li>DaemonSets</li>
+<li>StatefulSets</li>
+<li>Jobs</li>
+<li>CronJobs</li>
+<li>Pods</li>
+</ul>
+<p>页面支持名称查询、重置、查看 YAML 和新增资源。列表会显示名称、命名空间、副本或状态、存活时间以及可用操作；具备权限时可编辑或删除资源。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-workloads.png" alt="Kubernetes 工作负载 · Deployment 列表"></figure>
+<p>Pod 相关入口还可提供日志、文件浏览、终端和监控。页面顶部的 CloudShell 与 AI 助手会继承当前集群上下文。</p>
+<p>编辑 YAML、缩放副本、删除控制器或进入 Pod 终端都可能影响线上服务。操作前应核对集群、Namespace 和资源名；Job、CronJob 与控制器创建的 Pod 不应只按 Pod 名单独判断业务状态。</p>
+<h2 id="84-节点管理">8.4 节点管理</h2>
+<p>地址：<code>/plugins/kubernetes/nodes</code>。</p>
+<p>节点管理展示节点 Ready 状态、角色、CPU / 内存用量、Kubernetes 版本、容器运行时、操作系统和存活时间。页面支持名称查询，并提供：</p>
+<ul>
+<li>标签与污点管理</li>
+<li>节点详情和编辑</li>
+<li>调度、封锁或排空相关操作</li>
+<li>节点 Shell / CloudShell</li>
+<li>节点监控和 AI 助手</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-nodes.png" alt="Kubernetes 节点管理 · 状态与资源使用率"></figure>
+<p>监控指标需要集群可访问 Metrics API 或已配置的监控能力。没有指标时不代表节点离线，应同时查看 Ready 状态和集群事件。</p>
+<p>封锁或排空节点会改变工作负载调度，节点 Shell 可直接影响宿主机。这些操作只应由集群管理员在完成容量和 PodDisruptionBudget 评估后执行。</p>
+<h2 id="85-命名空间">8.5 命名空间</h2>
+<p>地址：<code>/plugins/kubernetes/namespaces</code>。</p>
+<p>命名空间页面显示 Namespace 名称、标签、状态和存活时间，支持查询、重置、新建、编辑和删除，也可从该页进入 CloudShell。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-namespaces.png" alt="Kubernetes 命名空间 · 列表与标签"></figure>
+<p>Namespace 是多数资源查询的范围边界。新建后是否可用还取决于 ResourceQuota、LimitRange、网络策略和 RBAC。删除 Namespace 会级联删除其中的工作负载、配置和存储声明，属于高风险操作；系统命名空间不应作为普通业务空间修改或删除。</p>
+<h2 id="86-网络资源与-Gateway">8.6 网络资源与 Gateway</h2>
+<h3 id="网络资源">网络资源</h3>
+<p>地址：<code>/plugins/kubernetes/networks</code>。</p>
+<p>网络资源页面包含以下标签：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>资源</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Services</td>
+<td>为 Pod 提供稳定访问入口和服务发现</td>
+</tr>
+<tr>
+<td>Ingress</td>
+<td>按域名或路径把 HTTP(S) 流量转发到 Service</td>
+</tr>
+<tr>
+<td>Endpoints</td>
+<td>展示 Service 对应的实际后端端点</td>
+</tr>
+<tr>
+<td>Network Policies</td>
+<td>限制 Pod 的入站和出站网络流量</td>
+</tr>
+</tbody></table></div>
+<p>页面可按 Namespace 和名称筛选，并提供 YAML、新增、编辑和删除入口。Service 列表会展示类型、ClusterIP、ExternalIP、内部端点、外部端点和选择器。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-networks.png" alt="Kubernetes 网络资源 · Service 列表"></figure>
+<p>修改 Service 选择器、端口、Ingress 路由或 NetworkPolicy 可能立即中断流量。ClusterIP 和内部端点属于内部网络信息，本章截图已遮盖。</p>
+<h3 id="Gateway">Gateway</h3>
+<p>地址：<code>/plugins/kubernetes/gateway</code>。</p>
+<p>Gateway 页面用于查询 Gateway API 资源：</p>
+<ul>
+<li>GatewayClass</li>
+<li>Gateway</li>
+<li>HTTPRoute</li>
+<li>GRPCRoute</li>
+<li>TCPRoute</li>
+<li>TLSRoute</li>
+<li>UDPRoute</li>
+</ul>
+<p>可选择资源类型，并按名称、命名空间或 YAML / JSON 内容搜索。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-gateway.png" alt="Kubernetes Gateway API · CRD 未安装状态"></figure>
+<p>截至 2026-11-30，当前演示集群查询 GatewayClass 时返回 HTTP 404，页面提示 Gateway API CRD 不可用。这表示目标集群尚未安装相应 CRD，或控制器未正常提供资源接口。应由集群管理员安装与集群版本兼容的 Gateway API CRD 和控制器后再使用，不应把该空态当成“当前没有 Gateway 资源”。</p>
+<h2 id="87-配置与存储">8.7 配置与存储</h2>
+<h3 id="配置管理">配置管理</h3>
+<p>地址：<code>/plugins/kubernetes/configs</code>。</p>
+<p>配置管理包含：</p>
+<ul>
+<li>ConfigMaps</li>
+<li>Secrets</li>
+<li>ResourceQuotas</li>
+<li>LimitRanges</li>
+<li>HPA</li>
+<li>Pod Disruption Budget</li>
+</ul>
+<p>页面支持 Namespace、名称、YAML、新增、编辑和删除。ConfigMap 用于非敏感配置；Secret 用于敏感数据；ResourceQuota 和 LimitRange 控制命名空间资源配额；HPA 根据指标调整副本；PDB 约束自愿中断时允许不可用的 Pod 数量。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-configs.png" alt="Kubernetes 配置管理 · 资源标签与 ConfigMap"></figure>
+<p>查看或编辑 Secret 时不得在截图和日志中暴露解码后的值。HPA 依赖可用的指标源；配额、限制和 PDB 修改可能导致调度、扩缩容或节点维护失败。</p>
+<h3 id="存储管理">存储管理</h3>
+<p>地址：<code>/plugins/kubernetes/storages</code>。</p>
+<p>存储页面包含：</p>
+<ul>
+<li>PersistentVolumeClaims</li>
+<li>PersistentVolumes</li>
+<li>StorageClasses</li>
+</ul>
+<p>PVC 列表展示状态、Namespace、绑定 Volume、容量、存储类型、VolumeMode 和存活时间。页面还提供查询、新增、编辑、删除、CloudShell 和 AI 助手。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-storages.png" alt="Kubernetes 存储管理 · PVC 状态列表"></figure>
+<p>当前页面存在多个 <code>Pending</code> PVC，表示声明尚未完成绑定；应检查 StorageClass、动态供应器、访问模式、容量和节点约束，不能仅通过反复创建 PVC 解决。</p>
+<p>删除 PVC 或 PV 可能触发底层卷回收，实际结果由 StorageClass 的 reclaimPolicy 决定。操作前必须确认数据备份、挂载关系和回收策略。</p>
+<h2 id="88-访问控制与终端审计">8.8 访问控制与终端审计</h2>
+<h3 id="访问控制">访问控制</h3>
+<p>地址：<code>/plugins/kubernetes/access-controls</code>。</p>
+<p>访问控制页面提供：</p>
+<ul>
+<li>ServiceAccounts</li>
+<li>Roles</li>
+<li>RoleBindings</li>
+<li>ClusterRoles</li>
+<li>ClusterRoleBindings</li>
+<li>Pod Security Policies</li>
+</ul>
+<p>可按 Namespace 和名称查询，并在权限允许时新增、编辑或删除资源。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-access-controls.png" alt="Kubernetes 访问控制 · ServiceAccount 与 RBAC 标签"></figure>
+<p>Role 和 RoleBinding 只在 Namespace 内生效；ClusterRole 与 ClusterRoleBinding 可影响整个集群。授权时应遵循最小权限原则，避免通配资源、通配动作和不必要的集群级绑定。PodSecurityPolicy 在较新的 Kubernetes 版本中已移除，页面是否可用取决于集群版本。</p>
+<h3 id="终端审计">终端审计</h3>
+<p>地址：<code>/plugins/kubernetes/records</code>。</p>
+<p>终端审计记录通过 Pod 终端、节点终端等入口建立的会话。列表包含记录 ID、集群、Namespace、Pod、容器、会话类型和创建时间，可按 Pod 名查询、播放记录或删除审计记录。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-records.png" alt="Kubernetes 终端审计 · 会话记录"></figure>
+<p>回放用于追溯终端操作，不代表命令仍可安全重放。审计记录可能包含命令、路径和资源名称，导出或转发前应脱敏。删除审计记录会降低追溯能力，应遵循平台保留策略。</p>
+<h2 id="89-运维工具">8.9 运维工具</h2>
+<h3 id="应用诊断">应用诊断</h3>
+<p>地址：<code>/plugins/kubernetes/diagnosis</code>。</p>
+<p>应用诊断面向 Java 容器。依次选择集群、Namespace、Pod、Container 和 Java 进程后，可安装或连接 Arthas，并查看：</p>
+<ul>
+<li>控制面板、线程清单和 JVM 信息</li>
+<li>性能计数器和系统信息</li>
+<li>线程堆栈、火焰图</li>
+<li>方法追踪、方法监测和方法监控</li>
+<li>源码查看和静态属性</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-diagnosis.png" alt="Kubernetes 应用诊断 · 非 Java 容器提示"></figure>
+<p>当前演示选择的容器不具备 Java 环境，因此页面返回 <code>PLUGIN_ARTHAS_JAVA_UNAVAILABLE</code>。这是目标容器不满足前置条件，不是诊断数据为空。安装 Arthas 会改变目标容器运行状态，应确认业务许可，并避免在高负载时执行火焰图或高频方法追踪。</p>
+<h3 id="CloudTTY">CloudTTY</h3>
+<p>地址：<code>/plugins/kubernetes/cloudtty</code>。</p>
+<p>CloudTTY 用于为所选 Namespace、Pod 和 Container 创建临时终端会话，并展示后端返回的安全入口。只有完成 Pod 和容器选择后，才能创建会话。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-cloudtty.png" alt="Kubernetes CloudTTY · 会话创建入口"></figure>
+<p>CloudTTY 具有容器内命令执行能力。不得在文档采集时创建会话或执行命令；实际使用时应限制访问范围、设置会话时效，并结合终端审计追踪操作。</p>
+<h3 id="Velero-备份">Velero 备份</h3>
+<p>地址：<code>/plugins/kubernetes/backup</code>。</p>
+<p>Velero 页面可查询：</p>
+<ul>
+<li>Backup</li>
+<li>Restore</li>
+<li>Schedule</li>
+</ul>
+<p>选择资源类型和 Namespace 后，可以按名称、命名空间或 YAML / JSON 内容搜索并刷新列表。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-backup.png" alt="Kubernetes Velero 备份 · 资源类型与命名空间前置条件"></figure>
+<p>该功能依赖目标集群已安装并正确配置 Velero 及其 CRD、对象存储和卷快照能力。Restore 会向集群写入资源，删除 Backup 还可能影响远端备份对象；恢复前应确认目标集群、Namespace、冲突策略和备份完整性。</p>
+<h3 id="AI-Chat">AI Chat</h3>
+<p>地址：<code>/plugins/kubernetes/chat</code>。</p>
+<p>AI Chat 通过后端 Kubernetes Chat API 发起流式问答，可用于解释资源状态、生成排查思路或辅助理解 Kubernetes 对象。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-ai-chat.png" alt="Kubernetes AI Chat · 权限提示与输入区"></figure>
+<p>当前页面明确提示需要选择集群并具备 <code>governance:admin</code> 权限。未满足条件时输入和发送不可用。</p>
+<p>AI 输出属于辅助建议，不应直接视为集群事实或变更指令。涉及删除、扩缩容、权限、网络和存储的建议，必须先结合实际 YAML、事件、日志和审批流程人工确认。</p>
+<h2 id="810-扩展能力">8.10 扩展能力</h2>
+<p>以下页面读取扩展组件提供的 CRD。通常需要先选择 Namespace；如果控制器或 CRD 未安装，页面会返回不可用提示或空列表，不能据此认定资源确实为零。</p>
+<h3 id="OpenKruise">OpenKruise</h3>
+<p>地址：<code>/plugins/kubernetes/openkruise</code>。</p>
+<p>OpenKruise 页面查询：</p>
+<ul>
+<li>CloneSet</li>
+<li>AdvancedCronJob</li>
+<li>SidecarSet</li>
+<li>BroadcastJob</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-openkruise.png" alt="Kubernetes OpenKruise · 资源类型与命名空间前置条件"></figure>
+<p>这些资源用于增强工作负载发布、定时任务、Sidecar 管理和节点级批处理。使用前需要安装与 Kubernetes 版本兼容的 OpenKruise 控制器和 CRD。修改 CloneSet 或 SidecarSet 可能触发批量 Pod 更新。</p>
+<h3 id="Kruise-Rollouts">Kruise Rollouts</h3>
+<p>地址：<code>/plugins/kubernetes/kruise-rollouts</code>。</p>
+<p>Kruise Rollouts 页面查询：</p>
+<ul>
+<li>Rollout</li>
+<li>BatchRelease</li>
+<li>TrafficRouting</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-kruise-rollouts.png" alt="Kubernetes Kruise Rollouts · 渐进式发布资源"></figure>
+<p>该功能用于金丝雀、分批和流量控制等渐进式发布，依赖 Kruise Rollouts 控制器以及兼容的流量提供方。调整步骤、批次或 TrafficRouting 会影响线上流量，必须与发布计划和回滚策略保持一致。</p>
+<h3 id="KubeBlocks">KubeBlocks</h3>
+<p>地址：<code>/plugins/kubernetes/kubeblocks</code>。</p>
+<p>KubeBlocks 页面查看数据库集群 <code>Cluster</code> 和组件定义 <code>ComponentDefinition</code>。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-kubeblocks.png" alt="Kubernetes KubeBlocks · 数据库资源查询入口"></figure>
+<p>使用前需安装 KubeBlocks 控制器和对应 CRD。数据库集群变更可能涉及持久卷、主从拓扑、备份和故障转移，不应把普通工作负载的编辑方式直接套用到 KubeBlocks Cluster。</p>
+<h3 id="KubeVela">KubeVela</h3>
+<p>地址：<code>/plugins/kubernetes/kubevela</code>。</p>
+<p>KubeVela 页面按 Namespace 查询 <code>Application</code> 资源，可通过名称、命名空间或 YAML / JSON 内容搜索。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-kubernetes-plugin-kubevela.png" alt="Kubernetes KubeVela · Application 查询入口"></figure>
+<p>页面依赖目标集群已安装 KubeVela 控制器和 Application CRD。Application 可能编排多个工作负载和运维特征，修改前应先查看完整定义及其关联环境。</p>
+<h3 id="Velaux">Velaux</h3>
+<p>地址：<code>/plugins/kubernetes/velaux</code>。</p>
+<p>Velaux 通过 SparkOps BFF 同源代理在隔离 iframe 中打开，不向浏览器暴露后端地址或密钥。平台需要先把当前集群关联到已安装 Velaux 插件的 KubeVela 环境，建议使用 KubeVela 1.9 或更高版本。</p>
+<p>截至 2026-11-30，当前演示环境的 iframe 无法正确重定向，代理目标不可达。应由平台管理员检查集群关联、Velaux 服务和 BFF 代理配置；不要通过在文档中公开后端 URL 或凭据来绕过同源代理。</p>
+</div> <nav class="doc-pager" aria-label="章节翻页"> <a class="doc-pager__link" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-pager__eyebrow">← 上一章</span> <span class="doc-pager__title">07. 交付与运行</span> </a> <a class="doc-pager__link doc-pager__link--next" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-pager__eyebrow">下一章 →</span> <span class="doc-pager__title">09. 文件中心</span> </a> </nav> </article> <aside class="doc-toc" aria-label="本页目录"> <p class="doc-toc__title">本页目录</p> <nav> <a class="toc-link" href="#81-使用前准备与集群选择" data-toc-id="81-使用前准备与集群选择"> 8.1 使用前准备与集群选择 </a><a class="toc-link" href="#82-集群管理" data-toc-id="82-集群管理"> 8.2 集群管理 </a><a class="toc-link" href="#83-工作负载" data-toc-id="83-工作负载"> 8.3 工作负载 </a><a class="toc-link" href="#84-节点管理" data-toc-id="84-节点管理"> 8.4 节点管理 </a><a class="toc-link" href="#85-命名空间" data-toc-id="85-命名空间"> 8.5 命名空间 </a><a class="toc-link" href="#86-网络资源与-Gateway" data-toc-id="86-网络资源与-Gateway"> 8.6 网络资源与 Gateway </a><a class="toc-link toc-link--3" href="#网络资源" data-toc-id="网络资源"> 网络资源 </a><a class="toc-link toc-link--3" href="#Gateway" data-toc-id="Gateway"> Gateway </a><a class="toc-link" href="#87-配置与存储" data-toc-id="87-配置与存储"> 8.7 配置与存储 </a><a class="toc-link toc-link--3" href="#配置管理" data-toc-id="配置管理"> 配置管理 </a><a class="toc-link toc-link--3" href="#存储管理" data-toc-id="存储管理"> 存储管理 </a><a class="toc-link" href="#88-访问控制与终端审计" data-toc-id="88-访问控制与终端审计"> 8.8 访问控制与终端审计 </a><a class="toc-link toc-link--3" href="#访问控制" data-toc-id="访问控制"> 访问控制 </a><a class="toc-link toc-link--3" href="#终端审计" data-toc-id="终端审计"> 终端审计 </a><a class="toc-link" href="#89-运维工具" data-toc-id="89-运维工具"> 8.9 运维工具 </a><a class="toc-link toc-link--3" href="#应用诊断" data-toc-id="应用诊断"> 应用诊断 </a><a class="toc-link toc-link--3" href="#CloudTTY" data-toc-id="CloudTTY"> CloudTTY </a><a class="toc-link toc-link--3" href="#Velero-备份" data-toc-id="Velero-备份"> Velero 备份 </a><a class="toc-link toc-link--3" href="#AI-Chat" data-toc-id="AI-Chat"> AI Chat </a><a class="toc-link" href="#810-扩展能力" data-toc-id="810-扩展能力"> 8.10 扩展能力 </a><a class="toc-link toc-link--3" href="#OpenKruise" data-toc-id="OpenKruise"> OpenKruise </a><a class="toc-link toc-link--3" href="#Kruise-Rollouts" data-toc-id="Kruise-Rollouts"> Kruise Rollouts </a><a class="toc-link toc-link--3" href="#KubeBlocks" data-toc-id="KubeBlocks"> KubeBlocks </a><a class="toc-link toc-link--3" href="#KubeVela" data-toc-id="KubeVela"> KubeVela </a><a class="toc-link toc-link--3" href="#Velaux" data-toc-id="Velaux"> Velaux </a> </nav> </aside> <script type="module">const c=[...document.querySelectorAll(".toc-link")];if(c.length>0){const i=new Map(c.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=[...document.querySelectorAll(".prose h2[id], .prose h3[id]")].filter(e=>i.has(e.id)),s=e=>{c.forEach(o=>{const n=decodeURIComponent(o.hash.slice(1))===e;o.classList.toggle("is-active",n),n?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})};if(t.length>0){s(t[0].id);const e=()=>{const d=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?t[t.length-1]:t.reduce((l,r)=>r.getBoundingClientRect().top<=120?r:l,t[0]);s(d.id)};e();const o=new IntersectionObserver(e,{rootMargin:"-100px 0px -68% 0px",threshold:[0,1]});t.forEach(n=>o.observe(n)),window.addEventListener("scroll",e,{passive:!0})}}</script> </div> </div>  </main> <footer class="site-footer wrap"> <span>© 2026 Boyang Wang · SparkOps Agent</span> <span> <a href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">GitHub</a>
+·
+<a href="/SparkOpsDoc/">手册首页</a> </span> </footer> <script type="module">const t="#0d1422",o="#f5f7fb",c=document.querySelector("#theme-toggle");c?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("sparkops-theme",e?"dark":"light"),document.querySelector("#theme-color")?.setAttribute("content",e?t:o)});</script></body></html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="平台配置要点与接入新集群的标准流程。"><meta id="theme-color" name="theme-color" content="#f5f7fb"><script>
+      {
+        const LIGHT = '#f5f7fb';
+        const DARK = '#0d1422';
+        const initial = localStorage.getItem('sparkops-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', initial === 'dark');
+        document.querySelector('#theme-color')?.setAttribute('content', initial === 'dark' ? DARK : LIGHT);
+      }
+    </script><title>平台运营中心 · SparkOps Agent 手册</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/SparkOpsDoc/_astro/_slug_.Dpv8rF1B.css"></head> <body> <header class="site-header"> <div class="wrap site-header__inner"> <a class="brand" href="/SparkOpsDoc/"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-text"> <span class="brand-name">SparkOps Agent</span> <span class="brand-sub">User Guide</span> </span> </a> <div class="header-actions"> <a class="header-link header-link--hide-sm" href="/SparkOpsDoc/#chapters">章节目录</a> <a class="header-link header-link--hide-sm" href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">
+源码仓库 ↗
+</a> <button type="button" class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换深色模式"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"></path> <circle cx="12" cy="12" r="3.6"></circle> </svg> </button> </div> </div> </header> <main>  <div class="doc-shell wrap"> <div class="doc-layout"> <nav class="doc-sidebar" aria-label="章节目录"> <div class="doc-sidebar__toggle"> <input type="checkbox" id="doc-nav-toggle" class="doc-sidebar__toggle-input"> <label class="doc-sidebar__toggle-label" for="doc-nav-toggle"> <span>章节目录</span> <span class="doc-sidebar__toggle-current"> 13 · 平台运营中心 </span> <span class="doc-sidebar__toggle-icon" aria-hidden="true"></span> </label> </div> <p class="doc-sidebar__title">全部章节</p> <ul class="doc-nav"> <li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/01-overview/"> <span class="doc-nav__num">01</span> <span>平台概览</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/02-quick-start/"> <span class="doc-nav__num">02</span> <span>快速开始</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/03-workbench/"> <span class="doc-nav__num">03</span> <span>工作台</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/04-projects/"> <span class="doc-nav__num">04</span> <span>项目</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/05-agents-knowledge/"> <span class="doc-nav__num">05</span> <span>智能体与知识库</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/06-products-releases/"> <span class="doc-nav__num">06</span> <span>产品、迭代与发布计划</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/07-delivery-runtime/"> <span class="doc-nav__num">07</span> <span>交付与运行</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/08-kubernetes-plugin/"> <span class="doc-nav__num">08</span> <span>Kubernetes 插件</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/09-file-center/"> <span class="doc-nav__num">09</span> <span>文件中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/10-config-integration/"> <span class="doc-nav__num">10</span> <span>配置与集成</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/11-observability/"> <span class="doc-nav__num">11</span> <span>观测与通知</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-nav__num">12</span> <span>管理控制台</span> </a> </li><li> <a class="doc-nav__link is-active" href="/SparkOpsDoc/guide/13-platform-ops/" aria-current="page"> <span class="doc-nav__num">13</span> <span>平台运营中心</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-nav__num">14</span> <span>常见问题</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/15-glossary/"> <span class="doc-nav__num">15</span> <span>术语表</span> </a> </li><li> <a class="doc-nav__link" href="/SparkOpsDoc/guide/16-appendix/"> <span class="doc-nav__num">16</span> <span>附录</span> </a> </li> </ul> </nav> <article class="doc-main"> <nav class="doc-breadcrumb" aria-label="面包屑"> <a href="/SparkOpsDoc/">手册</a> <span aria-hidden="true">/</span> <span>第 13 章</span> </nav> <header class="doc-head"> <p class="eyebrow"> Chapter 13 </p> <h1>13. 平台运营中心</h1> <p>平台配置要点与接入新集群的标准流程。</p> </header> <div class="prose"><p>平台运营中心用于管理跨组织、跨工作区的平台级资源，仅面向超级管理员。实际侧边栏包含：</p>
+<ol>
+<li>平台账号</li>
+<li>平台组织</li>
+<li>集群管理</li>
+<li>插件管理</li>
+<li>平台审计</li>
+<li>平台配置</li>
+</ol>
+<h2 id="121-与管理控制台的权限边界">12.1 与管理控制台的权限边界</h2>
+<p>平台运营中心和工作区管理控制台的职责不同：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>管理范围</th>
+<th>典型操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>平台运营中心</td>
+<td>全平台、跨组织和跨工作区</td>
+<td>管理平台账号与组织、接入集群、上传和部署插件、查看平台审计、配置平台能力</td>
+</tr>
+<tr>
+<td>管理控制台</td>
+<td>当前组织或工作区</td>
+<td>邀请成员、绑定角色、配置权限策略、发布公告、启停已部署插件、查看组织审计</td>
+</tr>
+</tbody></table></div>
+<p>工作区管理员不能接入平台集群或上传插件包；平台超级管理员也应按职责操作，不应绕过工作区的角色与授权流程代替日常管理。</p>
+<blockquote>
+<p>平台页面可能包含集群凭据、单点登录参数、许可证信息和内部服务地址。文档只描述字段用途与操作流程，不记录实际值；截图和问题单也必须先脱敏。</p>
+</blockquote>
+<h2 id="122-平台账号">12.2 平台账号</h2>
+<p>平台账号用于管理全平台用户。可执行新增、编辑、启用或停用、授予或取消超级管理员、重置密码和软删除等操作。</p>
+<p>授予超级管理员会扩大用户的全平台权限，应遵循最小权限原则并保留审批、审计记录。停用、重置密码或删除前，应确认该账号是否仍承担平台运维职责。</p>
+<h2 id="123-平台组织">12.3 平台组织</h2>
+<p>平台组织用于查看和管理全部组织，包括已软删除的记录。可创建组织、启用或停用组织、转让 Owner，以及按界面约束执行删除。</p>
+<p>组织操作可能影响其下所有工作区。停用、转让或删除前，应先确认 Owner、成员及业务影响；工作区内部的成员、角色和公告仍在「管理控制台」处理。</p>
+<h2 id="124-集群管理">12.4 集群管理</h2>
+<p>集群由平台统一接入，再按工作区授权。接入信息属于平台敏感配置，不应复制到用户文档。</p>
+<p>标准流程：</p>
+<ol>
+<li>在「平台运营中心 → 集群管理」接入集群并保存所需凭据。</li>
+<li>为目标工作区授予该集群的使用权限。</li>
+<li>切换到对应工作区，在项目运行环境或 Kubernetes 相关页面确认集群可见。</li>
+<li>不再使用时先评估工作负载影响，再撤销工作区授权或移除平台登记。</li>
+</ol>
+<p>同一集群可以按需授权给不同工作区；授权关系决定工作区是否可见和使用该集群，不等于把平台级集群管理权限下放给工作区。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-platform-clusters.png" alt="平台运营中心 · 集群管理"></figure>
+<blockquote>
+<p>上图中的地址已遮挡。制作新截图时也应隐藏 API 地址、证书、Token、KubeConfig 和其他连接信息。</p>
+</blockquote>
+<h2 id="125-插件管理">12.5 插件管理</h2>
+<p>插件管理负责插件包的全平台生命周期：</p>
+<ul>
+<li>上传 ZIP 插件包。</li>
+<li>根据实际交付进度标记「已合并」或「已部署」。</li>
+<li>对不再使用的插件执行卸载。</li>
+</ul>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-platform-plugins.png" alt="平台运营中心 · 插件管理"></figure>
+<p>平台完成部署后，工作区管理员才能在「管理控制台 → 工作区插件」中启用或停用对应插件。工作区启停不会替代平台部署，平台卸载则可能影响所有使用该插件的工作区。</p>
+<p>上传前应校验插件来源、版本和兼容性；ZIP 包及其配置中不得夹带明文凭据。卸载前应确认是否仍有工作区依赖该插件。</p>
+<h2 id="126-平台审计">12.6 平台审计</h2>
+<p>平台审计用于查看跨租户、跨组织的平台级操作与配置变更，例如账号权限、组织、集群、插件和平台配置的调整。</p>
+<p>组织内部的日常管理记录应在工作区「管理控制台 → 操作日志 / 组织审计」查看。导出或转发审计信息时，应继续隐藏内部地址、身份凭据和敏感请求参数。</p>
+<h2 id="127-平台配置">12.7 平台配置</h2>
+<p>平台配置分为四个标签：</p>
+<ul>
+<li>功能模块</li>
+<li>单点登录</li>
+<li>许可证</li>
+<li>工作区覆盖</li>
+</ul>
+<p>截至 2026-11-30，当前演示环境的功能模块为 <strong>7/7 启用</strong>。这是当前环境快照，实际可用模块仍取决于部署版本、许可证和工作区覆盖配置。</p>
+<figure class="figure"><img src="/SparkOpsDoc/guide-images/guide-platform-config.png" alt="平台运营中心 · 平台配置"></figure>
+<h3 id="功能模块">功能模块</h3>
+<p>功能模块控制平台开放的业务能力及相关入口。调整后应验证工作区菜单和实际访问权限，避免只看到入口却无法使用，或关闭入口后仍保留不必要的授权。</p>
+<h3 id="单点登录">单点登录</h3>
+<p>单点登录用于配置平台身份认证方式。应在受控环境中完成连接测试后再启用，并准备可用的管理员回退登录方式。</p>
+<p>文档和截图不得记录客户端密钥、绑定密码、内部回调地址、目录服务地址或其他真实连接参数。</p>
+<h3 id="许可证">许可证</h3>
+<p>许可证决定可用版本和能力范围。更新许可证前应核对有效期与授权范围，不应把许可证正文、序列号或签名内容复制到文档或问题单。</p>
+<h3 id="工作区覆盖">工作区覆盖</h3>
+<p>工作区覆盖可针对单个工作区调整平台能力，适合灰度开放或限制特定模块。覆盖项应记录业务原因和影响范围，并在变更后到目标工作区验证结果。</p>
+<p>工作区覆盖只改变能力可用性，不授予平台运营权限；成员仍需通过工作区角色获得相应菜单、接口和数据权限。</p>
+</div> <nav class="doc-pager" aria-label="章节翻页"> <a class="doc-pager__link" href="/SparkOpsDoc/guide/12-admin-console/"> <span class="doc-pager__eyebrow">← 上一章</span> <span class="doc-pager__title">12. 管理控制台</span> </a> <a class="doc-pager__link doc-pager__link--next" href="/SparkOpsDoc/guide/14-faq/"> <span class="doc-pager__eyebrow">下一章 →</span> <span class="doc-pager__title">14. 常见问题</span> </a> </nav> </article> <aside class="doc-toc" aria-label="本页目录"> <p class="doc-toc__title">本页目录</p> <nav> <a class="toc-link" href="#121-与管理控制台的权限边界" data-toc-id="121-与管理控制台的权限边界"> 12.1 与管理控制台的权限边界 </a><a class="toc-link" href="#122-平台账号" data-toc-id="122-平台账号"> 12.2 平台账号 </a><a class="toc-link" href="#123-平台组织" data-toc-id="123-平台组织"> 12.3 平台组织 </a><a class="toc-link" href="#124-集群管理" data-toc-id="124-集群管理"> 12.4 集群管理 </a><a class="toc-link" href="#125-插件管理" data-toc-id="125-插件管理"> 12.5 插件管理 </a><a class="toc-link" href="#126-平台审计" data-toc-id="126-平台审计"> 12.6 平台审计 </a><a class="toc-link" href="#127-平台配置" data-toc-id="127-平台配置"> 12.7 平台配置 </a><a class="toc-link toc-link--3" href="#功能模块" data-toc-id="功能模块"> 功能模块 </a><a class="toc-link toc-link--3" href="#单点登录" data-toc-id="单点登录"> 单点登录 </a><a class="toc-link toc-link--3" href="#许可证" data-toc-id="许可证"> 许可证 </a><a class="toc-link toc-link--3" href="#工作区覆盖" data-toc-id="工作区覆盖"> 工作区覆盖 </a> </nav> </aside> <script type="module">const c=[...document.querySelectorAll(".toc-link")];if(c.length>0){const i=new Map(c.map(e=>[decodeURIComponent(e.hash.slice(1)),e])),t=[...document.querySelectorAll(".prose h2[id], .prose h3[id]")].filter(e=>i.has(e.id)),s=e=>{c.forEach(o=>{const n=decodeURIComponent(o.hash.slice(1))===e;o.classList.toggle("is-active",n),n?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})};if(t.length>0){s(t[0].id);const e=()=>{const d=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?t[t.length-1]:t.reduce((l,r)=>r.getBoundingClientRect().top<=120?r:l,t[0]);s(d.id)};e();const o=new IntersectionObserver(e,{rootMargin:"-100px 0px -68% 0px",threshold:[0,1]});t.forEach(n=>o.observe(n)),window.addEventListener("scroll",e,{passive:!0})}}</script> </div> </div>  </main> <footer class="site-footer wrap"> <span>© 2026 Boyang Wang · SparkOps Agent</span> <span> <a href="https://github.com/boyang167/SparkOpsAgent" target="_blank" rel="noreferrer noopener">GitHub</a>
+·
+<a href="/SparkOpsDoc/">手册首页</a> </span> </footer> <script type="module">const t="#0d1422",o="#f5f7fb",c=document.querySelector("#theme-toggle");c?.addEventListener("click",()=>{const e=document.documentElement.classList.toggle("dark");localStorage.setItem("sparkops-theme",e?"dark":"light"),document.querySelector("#theme-color")?.setAttribute("content",e?t:o)});</script></body></html>
